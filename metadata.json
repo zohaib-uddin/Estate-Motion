@@ -1,0 +1,6 @@
+{
+  "name": "EstateMotion",
+  "description": "Premium real estate visual media and AI property visualization agency for agents, owners, and Airbnb hosts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
