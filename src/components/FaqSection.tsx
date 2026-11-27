@@ -10,25 +10,22 @@ export const FaqSection: React.FC = () => {
   };
 
   return (
-    <section className="py-20 bg-[#0B0D10] relative border-t border-white/5">
+    <section className="py-20 bg-[#0B0D10] relative border-t border-white/10">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
         <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#161920] border border-[#D4AF37]/30 text-[#D4AF37] text-xs font-semibold uppercase tracking-wider mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#13161C] border border-[#D4AF37]/30 text-[#D4AF37] text-xs font-semibold uppercase tracking-wider mb-3">
             <HelpCircle className="w-3.5 h-3.5" />
-            <span>FREQUENTLY ASKED QUESTIONS</span>
+            <span>FAQ</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Everything You Need to Know
+            Frequently Asked Questions
           </h2>
-          <p className="mt-3 text-gray-400 text-sm sm:text-base">
-            Have questions about working with EstateMotion? Here are clear answers regarding our process, AI engine, and deliverables.
+          <p className="mt-3 text-[#9CA3AF] text-sm sm:text-base">
+            Clear answers on per-property pricing, turnaround times, and commercial licensing.
           </p>
         </div>
 
-        {/* Accordion List */}
-        <div className="space-y-4">
+        <div className="space-y-3">
           {FAQ_DATA.map((faq) => {
             const isOpen = openFaqId === faq.id;
             return (
@@ -36,16 +33,17 @@ export const FaqSection: React.FC = () => {
                 key={faq.id}
                 className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
                   isOpen
-                    ? 'bg-[#161920] border-[#D4AF37]/50 shadow-lg'
-                    : 'bg-[#0F1115] border-white/10 hover:border-white/20'
+                    ? 'bg-[#13161C] border-[#D4AF37]/50'
+                    : 'bg-[#13161C]/60 border-white/10 hover:border-white/20'
                 }`}
               >
                 <button
+                  type="button"
                   onClick={() => toggleFaq(faq.id)}
                   className="w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-white focus:outline-none cursor-pointer"
                 >
                   <span className="flex items-center gap-3">
-                    <span className="px-2 py-0.5 rounded bg-white/5 text-[10px] text-[#D4AF37] uppercase font-mono font-bold">
+                    <span className="px-2 py-0.5 rounded bg-[#0B0D10] border border-white/10 text-[10px] text-[#D4AF37] uppercase font-mono font-bold shrink-0">
                       {faq.category}
                     </span>
                     <span>{faq.question}</span>
@@ -58,7 +56,7 @@ export const FaqSection: React.FC = () => {
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 pb-5 text-gray-300 text-xs sm:text-sm leading-relaxed border-t border-white/5 pt-3 animate-fade-in">
+                  <div className="px-5 pb-5 text-[#9CA3AF] text-xs sm:text-sm leading-relaxed border-t border-white/10 pt-3">
                     {faq.answer}
                   </div>
                 )}
@@ -66,7 +64,6 @@ export const FaqSection: React.FC = () => {
             );
           })}
         </div>
-
       </div>
     </section>
   );

@@ -1,21 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { IntroSection } from './components/IntroSection';
 import { BeforeAfterSlider } from './components/BeforeAfterSlider';
 import { DemoShowcase } from './components/DemoShowcase';
 import { ServicesSection } from './components/ServicesSection';
-import { PropertyTypesSection } from './components/PropertyTypesSection';
 import { HowItWorks } from './components/HowItWorks';
-import { TargetAudience } from './components/TargetAudience';
-import { AiHumanCreative } from './components/AiHumanCreative';
-import { SocialMediaReels } from './components/SocialMediaReels';
 import { PricingSection } from './components/PricingSection';
-import { WhyUsSection } from './components/WhyUsSection';
-import { TestimonialSection } from './components/TestimonialSection';
-import { AboutSection } from './components/AboutSection';
 import { FaqSection } from './components/FaqSection';
-import { FinalCtaBanner } from './components/FinalCtaBanner';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { PackageEstimatorModal } from './components/PackageEstimatorModal';
@@ -34,7 +25,6 @@ import { NotFoundPage } from './components/NotFoundPage';
 import { Toast } from './components/Toast';
 import { ScrollToTop } from './components/ScrollToTop';
 import { MobileStickyCTA } from './components/MobileStickyCTA';
-import { SelectedWorkSection } from './components/SelectedWorkSection';
 import { SEOHead } from './components/SEOHead';
 import { NavTab, DemoProject } from './types';
 
@@ -46,7 +36,6 @@ export default function App() {
   const [preselectedPackage, setPreselectedPackage] = useState<string | undefined>(undefined);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  // Hash-based client-side routing sync
   useEffect(() => {
     const parseHash = () => {
       const hash = window.location.hash.replace(/^#\/?/, '').trim();
@@ -74,7 +63,7 @@ export default function App() {
         }
       } else if (primary === 'portfolio') {
         if (secondary) {
-          const match = PORTFOLIO_PROJECTS.find(p => p.slug === secondary);
+          const match = PORTFOLIO_PROJECTS.find((p) => p.slug === secondary);
           if (match) {
             setActiveTab('project-detail');
             setSubSlug(secondary);
@@ -131,14 +120,18 @@ export default function App() {
     setDemoModalOpen(true);
   };
 
-  const handleTabChange = (tab: NavTab, secondarySlug?: string, pkg?: string, service?: string) => {
+  const handleTabChange = (
+    tab: NavTab,
+    secondarySlug?: string,
+    pkg?: string,
+    service?: string
+  ) => {
     if (pkg) setPreselectedPackage(pkg);
     if (service) setPreselectedService(service);
 
     setActiveTab(tab);
     setSubSlug(secondarySlug);
 
-    // Update Hash for URL deep linking
     if (tab === 'home') {
       window.location.hash = '';
     } else if (tab === 'service-detail' && secondarySlug) {
@@ -156,234 +149,141 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
-    <div className="min-h-screen bg-[#0B0D10] text-[#F3F4F6] font-['Plus_Jakarta_Sans',sans-serif] selection:bg-[#D4AF37]/30 selection:text-[#FFF8E7] antialiased relative overflow-x-hidden">
-      
-      {/* Global Default SEO Meta */}
+    <div className="min-h-screen bg-[#0B0D10] text-[#F3F4F6] font-['Plus_Jakarta_Sans',sans-serif] selection:bg-[#D4AF37]/30 selection:text-[#FFF8E7] antialiased relative overflow-x-clip">
       {activeTab === 'home' && (
         <SEOHead
           title="EstateMotion | Real Estate Visual Media & AI Property Marketing"
-          description="EstateMotion provides cinematic property walkthroughs, AI real estate videos, 3D visualization, land tours, and virtual staging for realtors, hosts, and property sellers."
+          description="EstateMotion creates 4K property walkthroughs starting at $200 per property, plus AI property videos, 3D floor plans, aerial land tours, and virtual staging."
           canonicalUrl="https://estatemotion.com/"
         />
       )}
 
-      {/* Navigation Header */}
       <Navbar
-        activeTab={activeTab === 'service-detail' ? 'services' : activeTab === 'project-detail' ? 'portfolio' : activeTab}
+        activeTab={
+          activeTab === 'service-detail'
+            ? 'services'
+            : activeTab === 'project-detail'
+            ? 'portfolio'
+            : activeTab
+        }
         setActiveTab={(tab) => handleTabChange(tab)}
         onOpenDemoModal={handleOpenDemoModal}
       />
 
-      {/* Main Content Area */}
       <main id="main-content">
         {activeTab === 'services' ? (
-          /* Dedicated Services Overview Page */
           <ServicesPage
             onOpenDemoModal={(service) => handleOpenDemoModal(service)}
             onNavigateTab={(tab, slug) => handleTabChange(tab, slug)}
           />
         ) : activeTab === 'service-detail' && subSlug ? (
-          /* Sub-route for Individual Services (/services/[service-slug]) */
           <ServiceDetailPage
             slug={subSlug}
             onNavigate={(tab, slug) => handleTabChange(tab, slug)}
             onOpenDemoModal={(service) => handleOpenDemoModal(service)}
           />
         ) : activeTab === 'portfolio' ? (
-          /* Dedicated Portfolio Page */
           <PortfolioPage
             onOpenDemoModal={(service) => handleOpenDemoModal(service)}
             onNavigateTab={(tab, slug) => handleTabChange(tab, slug)}
           />
         ) : activeTab === 'project-detail' && subSlug ? (
-          /* Sub-route for Individual Portfolio Projects (/portfolio/[project-slug]) */
           <ProjectDetailPage
             slug={subSlug}
             onNavigate={(tab, slug) => handleTabChange(tab, slug)}
             onOpenDemoModal={(service) => handleOpenDemoModal(service)}
           />
         ) : activeTab === 'demos' ? (
-          /* Dedicated Demo Reel Showcase Page */
           <div className="pt-20">
             <SEOHead
               title="Interactive Property Demos & Video Showcase | EstateMotion"
-              description="Watch 4K AI property walkthroughs, aerial land flyovers, and virtual staging samples in our interactive demo gallery."
+              description="Watch 4K AI property walkthroughs, aerial land flyovers, and virtual staging samples in our expandable demo gallery."
               canonicalUrl="https://estatemotion.com/demos"
             />
             <DemoShowcase onSelectProjectForDemo={handleSelectProjectForDemo} />
           </div>
         ) : activeTab === 'pricing' ? (
-          /* Dedicated Pricing Page */
           <PricingPage
-            onNavigate={(tab, slug) => handleTabChange(tab, slug)}
+            onNavigate={(tab) => handleTabChange(tab)}
             onOpenDemoModal={(service) => handleOpenDemoModal(service)}
           />
         ) : activeTab === 'about' ? (
-          /* Dedicated About Page */
           <AboutPage
-            onNavigate={(tab, slug) => handleTabChange(tab, slug)}
+            onNavigate={(tab) => handleTabChange(tab)}
             onOpenDemoModal={(service) => handleOpenDemoModal(service)}
           />
         ) : activeTab === 'contact' ? (
-          /* Dedicated Contact & Inquiry Page */
           <ContactPage
-            onNavigate={(tab, slug) => handleTabChange(tab, slug)}
+            onNavigate={(tab) => handleTabChange(tab)}
             preselectedPackage={preselectedPackage}
             preselectedService={preselectedService}
           />
         ) : activeTab === 'privacy' ? (
-          /* Dedicated Privacy Policy Page */
-          <PrivacyPolicyPage
-            onNavigate={(tab, slug) => handleTabChange(tab, slug)}
-          />
+          <PrivacyPolicyPage onNavigate={(tab) => handleTabChange(tab)} />
         ) : activeTab === 'terms' ? (
-          /* Dedicated Terms of Service Page */
-          <TermsPage
-            onNavigate={(tab, slug) => handleTabChange(tab, slug)}
-          />
+          <TermsPage onNavigate={(tab) => handleTabChange(tab)} />
         ) : activeTab === 'demo-landing' ? (
-          /* Dedicated Cold Outreach Landing Page */
           <DemoLandingPage
             onNavigate={(tab, slug, pkg, service) => handleTabChange(tab, slug, pkg, service)}
             onOpenDemoModal={(service) => handleOpenDemoModal(service)}
             onShowToast={showToast}
           />
         ) : activeTab === 'not-found' ? (
-          /* Custom 404 Page */
-          <NotFoundPage
-            onNavigate={(tab, slug) => handleTabChange(tab, slug)}
-          />
+          <NotFoundPage onNavigate={(tab) => handleTabChange(tab)} />
         ) : (
-          /* Main Homepage Flow */
+          /* Concise, High-Impact Homepage Flow (8 sections) */
           <>
-            {/* Hero Section */}
+            {/* 1. Scroll-Pinned 3D Architectural Estate & Drone Hero */}
             <Hero
               onOpenDemoModal={() => handleOpenDemoModal()}
-              onExploreWork={() => {
-                handleTabChange('portfolio');
-              }}
+              onExploreWork={() => handleTabChange('portfolio')}
             />
 
-            {/* Intro Section - Why EstateMotion & Core Value */}
-            <IntroSection
-              onRequestDemo={() => handleOpenDemoModal()}
-              onExploreServices={() => handleTabChange('services')}
-            />
-
-            {/* Visual Transformation Before/After Comparison */}
+            {/* 2. Interactive Virtual Staging & Day-to-Dusk Transformation */}
             <BeforeAfterSlider />
 
-            {/* Interactive Demo Showcase ("See What EstateMotion Can Do") */}
-            <DemoShowcase
-              onSelectProjectForDemo={handleSelectProjectForDemo}
-            />
+            {/* 3. Interactive Expandable Video Demo Showcase */}
+            <DemoShowcase onSelectProjectForDemo={handleSelectProjectForDemo} />
 
-            {/* Selected Work Portfolio Section */}
-            <SelectedWorkSection
-              onViewFullPortfolio={() => handleTabChange('portfolio')}
-              onSelectProject={(projectSlug) => handleTabChange('project-detail', projectSlug)}
-            />
-
-            {/* Agency Services Overview */}
+            {/* 4. Core Real Estate Media & AI Services */}
             <ServicesSection
               onSelectService={(serviceTitle) => handleOpenDemoModal(serviceTitle)}
             />
 
-            {/* Tailored Solutions per Property Type */}
-            <PropertyTypesSection
-              onRequestDemoWithContext={(propertyType) => handleOpenDemoModal(propertyType)}
-            />
+            {/* 5. 4-Step Production Workflow & Proof Metrics */}
+            <HowItWorks onRequestDemo={() => handleOpenDemoModal()} />
 
-            {/* Streamlined 4-Step Workflow */}
-            <HowItWorks
-              onRequestDemo={() => handleOpenDemoModal()}
-            />
-
-            {/* Tailored Audience Personas */}
-            <TargetAudience
-              onOpenDemoModal={(role) => handleOpenDemoModal(role)}
-            />
-
-            {/* AI Powered + Human Creative Direction */}
-            <AiHumanCreative
-              onRequestDemo={() => handleOpenDemoModal()}
-            />
-
-            {/* Short-Form Vertical Social Reels (9:16) */}
-            <SocialMediaReels
-              onRequestDemo={() => handleOpenDemoModal()}
-            />
-
-            {/* Transparent Pricing & Custom Packages */}
+            {/* 6. Transparent Per-Property Pricing ($200 Base) */}
             <PricingSection
               onSelectPlanForDemo={(planName) => handleOpenDemoModal(planName)}
             />
 
-            {/* Proven Benefits - Why Choose EstateMotion */}
-            <WhyUsSection
-              onRequestDemo={() => handleOpenDemoModal()}
-            />
-
-            {/* Verified Feedback & Satisfaction Guarantee */}
-            <TestimonialSection
-              onRequestDemo={() => handleOpenDemoModal()}
-            />
-
-            {/* About EstateMotion & Philosophy */}
-            <AboutSection />
-
-            {/* FAQ Accordion */}
+            {/* 7. FAQ Accordion */}
             <FaqSection />
 
-            {/* Pre-Footer High-Impact CTA Banner */}
-            <FinalCtaBanner
-              onRequestDemo={() => handleOpenDemoModal()}
-              onContactClick={() => {
-                handleTabChange('contact');
-              }}
-            />
-
-            {/* Direct Contact & Inquiry Form */}
+            {/* 8. Direct Inquiry Form */}
             <ContactSection />
           </>
         )}
       </main>
 
-      {/* Agency Footer */}
       <Footer
         onNavigate={(tab, slug) => handleTabChange(tab, slug)}
         onOpenDemoModal={(service) => handleOpenDemoModal(service)}
       />
 
-      {/* Floating Scroll To Top Button */}
       <ScrollToTop />
 
-      {/* Mobile Sticky CTA Bar */}
-      <MobileStickyCTA
-        onOpenDemoModal={() => handleOpenDemoModal()}
-      />
+      <MobileStickyCTA onOpenDemoModal={() => handleOpenDemoModal()} />
 
-      {/* Global Toast Notification */}
-      <Toast
-        message={toastMessage}
-        onClose={() => setToastMessage(null)}
-      />
+      <Toast message={toastMessage} onClose={() => setToastMessage(null)} />
 
-      {/* Interactive Demo Request & Estimate Builder Modal */}
       <PackageEstimatorModal
         isOpen={demoModalOpen}
         onClose={() => setDemoModalOpen(false)}
         initialService={preselectedService}
       />
-
     </div>
   );
 }

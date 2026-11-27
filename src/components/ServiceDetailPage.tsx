@@ -1,29 +1,25 @@
-import React from 'react';
-import { 
-  Sparkles, 
-  ArrowRight, 
-  CheckCircle2, 
-  Video, 
-  Clock, 
-  Sliders, 
-  ShieldCheck, 
-  Play, 
-  Layers, 
-  Building2, 
-  Compass, 
-  Smartphone, 
-  Moon, 
-  Box, 
-  Award,
-  ChevronRight,
-  HelpCircle
+import React, { useState } from 'react';
+import {
+  Sparkles,
+  ArrowRight,
+  CheckCircle2,
+  Video,
+  Clock,
+  Sliders,
+  Compass,
+  Smartphone,
+  Moon,
+  Box,
+  HelpCircle,
+  X,
 } from 'lucide-react';
 import { NavTab } from '../types';
 import { Breadcrumbs } from './Breadcrumbs';
 import { SEOHead } from './SEOHead';
 import { PORTFOLIO_PROJECTS } from '../data/portfolioData';
 import { BeforeAfterSlider } from './BeforeAfterSlider';
-import { trackEvent } from '../utils/analytics';
+import { LOCAL_ASSETS } from '../data/assets';
+import { CinematicVideoPlayer } from './CinematicVideoPlayer';
 
 export interface ServiceDetailConfig {
   slug: string;
@@ -47,68 +43,84 @@ export const SERVICE_DETAILS_MAP: Record<string, ServiceDetailConfig> = {
   'property-walkthroughs': {
     slug: 'property-walkthroughs',
     title: 'Property Walkthroughs & Video Tours',
-    seoTitle: 'Real Estate Property Walkthrough Videos | EstateMotion',
-    metaDesc: '4K Ultra HD cinematic property walkthroughs designed to guide prospective buyers through luxury estates and residential listings.',
-    subtitle: 'Seamless, Motion-Synthesized 4K Cinematic Walkthroughs',
-    heroImage: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=85',
+    seoTitle: 'Real Estate Property Walkthrough Videos ($200/Property) | EstateMotion',
+    metaDesc:
+      '4K Ultra HD cinematic property walkthroughs starting at $200/property to guide prospective buyers through residential listings and luxury estates.',
+    subtitle: 'Motion-Synthesized 4K Walkthroughs Starting at $200 / Property',
+    heroImage: LOCAL_ASSETS.luxuryVillaTwilight,
     icon: Video,
-    turnaround: '24–48 Hours',
+    turnaround: '24 Hours',
     idealFor: 'Residential Listings, Luxury Estates, Model Homes, New Construction',
     deliverables: [
-      '1x 4K Ultra HD Widescreen Walkthrough (16:9)',
+      '1x 60s 4K Ultra HD Widescreen Walkthrough (16:9)',
       '1x Vertical Social Reel (9:16) with Captions',
       'Licensed Cinematic Soundtrack',
       'Custom Agent Lower-Third Branding',
-      'MLS & Zillow Compliant Unbranded Versions'
+      'MLS & Zillow Compliant Unbranded Versions',
     ],
-    overview: 'EstateMotion Property Walkthroughs generate a continuous, fluid camera motion that replicates an expensive Hollywood steadicam rig. Prospective buyers experience the spatial flow of the foyer, kitchen, primary suites, and outdoor entertainment zones.',
-    approach: 'We apply spatial depth mapping, lighting temperature stabilization, and rhythmic editing synchronized to licensed instrumental soundtracks.',
+    overview:
+      'EstateMotion Property Walkthroughs generate a continuous, fluid camera motion that conveys room layout, architectural flow, and exterior living spaces.',
+    approach:
+      'We apply spatial depth mapping, lighting temperature stabilization, and rhythmic editing synchronized to licensed instrumental soundtracks.',
     whyChooseUs: [
-      '403% higher inquiry volume on listings featuring video walkthroughs',
-      '24 to 48-hour delivery engine formatted for MLS and social media',
-      'Includes both 16:9 widescreen and 9:16 vertical social formats'
+      'Flat $200 per property starting price with zero hidden subscriptions',
+      '24-hour delivery formatted for MLS and social feeds',
+      'Includes both 16:9 widescreen and 9:16 vertical social formats',
     ],
     faqs: [
-      { q: 'Can I provide existing photos or video clips?', a: 'Yes! You can upload raw camera photos, smartphone video snippets, or drone clips. Our AI motion synthesis engine processes them into a smooth 4K walkthrough.' },
-      { q: 'Is the final video formatted for MLS?', a: 'Yes. We deliver unbranded versions required by MLS guidelines along with branded versions for social media.' }
+      {
+        q: 'Can I provide existing photos or video clips?',
+        a: 'Yes. Upload camera photos, phone clips, or drone shots and our engine turns them into a cohesive 4K walkthrough.',
+      },
+      {
+        q: 'Is the final video formatted for MLS?',
+        a: 'Yes. Every order includes an unbranded MLS-compliant export and a branded social version.',
+      },
     ],
-    categoryFilter: 'Walkthrough'
+    categoryFilter: 'Walkthrough',
   },
   'ai-property-videos': {
     slug: 'ai-property-videos',
     title: 'AI Real Estate Property Videos',
     seoTitle: 'AI Real Estate Property Videos | EstateMotion',
-    metaDesc: 'Generate high-impact property video showcases from existing imagery using neural spatial motion synthesis.',
+    metaDesc:
+      'Generate high-impact property video showcases from existing photography using neural spatial motion synthesis.',
     subtitle: 'AI-Generated Motion Visuals for Instant Listing Impact',
-    heroImage: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=85',
+    heroImage: LOCAL_ASSETS.modernLivingStaged,
     icon: Sparkles,
     turnaround: '24 Hours',
     idealFor: 'Realtors, Remote Listings, Fast Market Turnarounds',
     deliverables: [
-      '1x AI Motion Video Showcase (1080p / 4K)',
+      '1x AI Motion Video Showcase (4K 16:9)',
       'AI Lighting & Twilight Enhancement',
       'Custom Music Selection & Agent Overlay',
-      '1x 9:16 Short Teaser Clip'
+      '1x 9:16 Short Teaser Clip',
     ],
-    overview: 'Our AI Property Video service uses neural spatial synthesis to convert standard property photos into continuous, cinematic video motion. Perfect for listings where a full video crew was not hired.',
-    approach: 'Neural models estimate room geometry, extrapolate camera panning angles, and synthesize continuous parallax motion.',
+    overview:
+      'Our AI Property Video service uses neural spatial synthesis to convert static property photos into continuous, cinematic video motion.',
+    approach:
+      'Depth-aware models estimate room geometry and synthesize smooth camera dollies and atmospheric light transitions.',
     whyChooseUs: [
-      'Fast 24-hour turnaround',
-      'Extremely cost-effective compared to traditional videography',
-      'Pops in social feeds and MLS carousels'
+      'Fast 24-hour turnaround starting at $200/property',
+      'Zero reshoots required when using existing photos',
+      'Higher click-through rates across social feeds and listing portals',
     ],
     faqs: [
-      { q: 'How many photos are needed to generate an AI property video?', a: 'We recommend at least 10–15 high-res photos covering key interior rooms and exterior elevations.' }
+      {
+        q: 'How many photos are needed?',
+        a: '10–15 high-resolution photos covering key interior rooms and exteriors is ideal.',
+      },
     ],
-    categoryFilter: 'AI Visuals'
+    categoryFilter: 'AI Visuals',
   },
   'land-tours': {
     slug: 'land-tours',
     title: 'Land & Acreage Tour Videos',
     seoTitle: 'Land & Acreage Tour Videos | EstateMotion',
-    metaDesc: 'Showcase acreage boundaries, topographical contours, and surrounding view corridors with digital aerial land tour videos.',
+    metaDesc:
+      'Showcase acreage boundaries, topographical contours, and surrounding view corridors with digital aerial land tour videos.',
     subtitle: 'Digital Boundary Line Graphics & Topographical Aerial Flyovers',
-    heroImage: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=85',
+    heroImage: LOCAL_ASSETS.aerialRanchLand,
     icon: Compass,
     turnaround: '48 Hours',
     idealFor: 'Land Brokers, Ranches, Acreage Parcels, Development Sites',
@@ -116,132 +128,161 @@ export const SERVICE_DETAILS_MAP: Record<string, ServiceDetailConfig> = {
       '1x Aerial Flyover Video with Digital Property Line Overlays',
       'Topographical Elevation & Viewpoint Graphics',
       '3x High-Altitude Drone Stills',
-      'Social Media Clip Crop'
+      'Social Media Clip Crop',
     ],
-    overview: 'Selling acreage requires showing property boundaries, access roads, and view corridors clearly. EstateMotion land tour videos layer clean vector lines and topo markers over drone imagery to clarify boundaries for remote buyers.',
-    approach: 'We align GPS parcel coordinates with aerial drone perspectives, generating clear graphic overlays that move smoothly with the video flight path.',
+    overview:
+      'Selling acreage requires showing boundaries, access roads, and view corridors clearly with crisp vector lines over drone imagery.',
+    approach:
+      'We align county GIS parcel boundaries with aerial perspectives for clear graphic overlays that track smoothly with flight motion.',
     whyChooseUs: [
-      'Reduces buyer confusion on acreage dimensions',
-      'Essential for out-of-state buyers purchasing remote land',
-      'Professional vector graphics and elevation callouts'
+      'Eliminates buyer confusion on parcel dimensions',
+      'Ideal for out-of-state land investors',
+      'Crisp vector graphics and elevation callouts',
     ],
     faqs: [
-      { q: 'How accurate are the digital property line overlays?', a: 'Our team aligns boundary overlays based on county GIS maps and surveyor plat drawings for visual representation.' }
+      {
+        q: 'How accurate are the digital property line overlays?',
+        a: 'Overlays are aligned using county GIS maps and survey plat drawings for clear illustrative visualization.',
+      },
     ],
-    categoryFilter: 'Land'
+    categoryFilter: 'Land',
   },
   '3d-visualization': {
     slug: '3d-visualization',
     title: '3D Property & Layout Visualization',
     seoTitle: 'Real Estate 3D Visualization Services | EstateMotion',
-    metaDesc: 'Interactive 3D isometric floor plan renders and spatial visualization for unbuilt developments and complex layouts.',
+    metaDesc:
+      'Interactive 3D isometric floor plan renders and spatial visualization for developments and complex multi-level homes.',
     subtitle: 'Interactive 3D Dimensional Renders & Spatial Floor Plans',
-    heroImage: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1600&q=85',
+    heroImage: LOCAL_ASSETS.modernLivingStaged,
     icon: Box,
     turnaround: '24–48 Hours',
-    idealFor: 'Unbuilt Developments, Complex Multi-Level Floor Plans, Out-of-State Buyers',
+    idealFor: 'Unbuilt Developments, Multi-Level Homes, Out-of-State Buyers',
     deliverables: [
       '3D Isometric Floor Plan Renders',
       '2D Dimensioned Floorplan PDF Export',
       'Interactive Web Viewer Link',
-      'Print-Ready Brochure Files'
+      'Print-Ready Brochure Files',
     ],
-    overview: 'Help buyers immediately grasp the room dimensions, wall flow, and architectural layout of the home with clean 3D isometric visual models.',
-    approach: 'We convert 2D architectural blueprints or laser measurements into a fully textured 3D dimensional render.',
+    overview:
+      'Give remote buyers instant clarity on room dimensions, circulation, and layout with 3D isometric architectural models.',
+    approach:
+      'We convert 2D floor plans or sketches into textured 3D dimensional visuals with clear room labeling.',
     whyChooseUs: [
-      'Eliminates spatial guesswork for remote buyers',
-      'High-impact addition to luxury print listing brochures',
-      'Crucial for pre-construction marketing'
+      'Clarifies floor flow before physical showings',
+      'Print and web ready formats included',
+      'Fast 24–48h production turnaround',
     ],
     faqs: [
-      { q: 'What input files are required for 3D floorplans?', a: 'A standard 2D blueprint, architectural floor plan drawing, or dimensional sketch is sufficient.' }
+      {
+        q: 'What input files are required for 3D floorplans?',
+        a: 'Any 2D blueprint, marketing sketch, or laser floor plan works.',
+      },
     ],
-    categoryFilter: '3D'
+    categoryFilter: '3D',
   },
   'virtual-staging': {
     slug: 'virtual-staging',
     title: 'Virtual Staging & Image Enhancement',
     seoTitle: 'Virtual Staging & Property Visualization | EstateMotion',
-    metaDesc: 'Transform vacant, cold rooms into beautifully furnished luxury interiors with AI virtual staging.',
-    subtitle: 'Generative Interior Staging & Day-to-Dusk Twilight Conversions',
-    heroImage: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=85',
+    metaDesc:
+      'Transform vacant rooms into modern furnished luxury interiors with photorealistic AI virtual staging.',
+    subtitle: 'Generative Interior Staging & Day-to-Dusk Conversions',
+    heroImage: LOCAL_ASSETS.modernLivingStaged,
     icon: Sliders,
     turnaround: '24 Hours',
-    idealFor: 'Vacant Homes, Fixer-Uppers, Model Units, Rental Property Listings',
+    idealFor: 'Vacant Homes, Fixer-Uppers, Model Units, Rental Listings',
     deliverables: [
       'High-Res Virtually Staged Room Images',
-      'Day-to-Dusk Virtual Twilight Exterior Conversions',
-      'Lawn Greening, Sky Replacement & De-cluttering',
-      'Multiple Interior Decor Style Choices'
+      'Day-to-Dusk Virtual Twilight Conversions',
+      'Sky Replacement & De-cluttering',
+      'Multiple Interior Style Options',
     ],
-    overview: 'Vacant rooms lack warm emotional connection and look smaller in photographs. Our AI virtual staging populates empty spaces with modern, realistic designer furniture while preserving exact wall and window proportions.',
-    approach: 'Generative interior fill combined with realistic lighting reflection models creates natural furniture depth and floor shadows.',
+    overview:
+      'Populate empty rooms with curated designer furniture, warm shadows, and realistic textures while keeping structural proportions exact.',
+    approach:
+      'Architectural fidelity preservation combined with matched directional lighting ensures natural, trustworthy staging results.',
     whyChooseUs: [
-      'Costs a fraction of physical furniture staging ($10,000+ savings)',
+      'Fraction of the cost of physical furniture staging',
       'Delivered in 24 hours',
-      'Proven to increase online listing clicks by up to 80%'
+      'Increases buyer inquiries on vacant listings',
     ],
     faqs: [
-      { q: 'Can I choose the interior design style?', a: 'Yes! Options include Modern Minimalist, Scandinavian, Luxury Contemporary, Industrial, and Coastal.' }
+      {
+        q: 'Can I choose the design style?',
+        a: 'Yes—Modern Minimalist, Scandinavian, Contemporary Luxury, or Coastal styles are available.',
+      },
     ],
-    categoryFilter: 'Virtual Staging'
+    categoryFilter: 'Virtual Staging',
   },
   'property-images': {
     slug: 'property-images',
     title: 'AI & Enhanced Property Images',
-    seoTitle: 'AI Real Estate Photography & Image Enhancements | EstateMotion',
-    metaDesc: 'Day-to-dusk twilight conversions, HDR lighting correction, sky replacement, and lawn touch-ups.',
+    seoTitle: 'Day-to-Dusk Twilight & Property Image Enhancement | EstateMotion',
+    metaDesc:
+      'Day-to-dusk twilight conversions, HDR lighting correction, sky replacement, and lawn touch-ups.',
     subtitle: 'Virtual Twilight Conversions & HDR Light Enhancements',
-    heroImage: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=85',
+    heroImage: LOCAL_ASSETS.luxuryVillaTwilight,
     icon: Moon,
     turnaround: '24 Hours',
     idealFor: 'MLS Hero Cover Photos, Marketing Materials, Social Carousels',
     deliverables: [
       'Virtual Twilight Day-to-Dusk Conversions',
       'HDR Tone Balancing & Exposure Correction',
-      'Lawn Greening & De-cluttering',
-      'Window Light Illumination'
+      'Lawn Greening & Object Removal',
+      'Warm Interior Window Illumination',
     ],
-    overview: 'The first thumbnail image on Zillow or MLS dictates whether a buyer clicks or scrolls past. Our image enhancement suite transforms flat midday photos into glowing twilight cover shots.',
-    approach: 'Adjusts ambient color temperature, converts blue skies to golden hour dusk gradients, and illuminates interior windows.',
+    overview:
+      'Transform overcast midday photos into glowing twilight hero cover shots that stop buyers scrolling on MLS and Zillow.',
+    approach:
+      'Balanced dusk sky gradients, accurate exterior window glow, and natural reflection grading.',
     whyChooseUs: [
-      'Crucial for maximizing MLS thumbnail CTR',
-      'Fast 24-hour turnaround',
-      'Clean, natural, non-overprocessed look'
+      'Boosts primary cover thumbnail click-through rate',
+      'Fast 24-hour delivery',
+      'Natural, architectural color balance',
     ],
     faqs: [
-      { q: 'Will the twilight image look natural?', a: 'Yes. We carefully balance window illumination and sky color gradients so the photo looks photorealistic.' }
+      {
+        q: 'Will the twilight conversion look realistic?',
+        a: 'Yes. We balance window light warmth and ambient reflections to look naturally photographed at dusk.',
+      },
     ],
-    categoryFilter: 'AI Visuals'
+    categoryFilter: 'AI Visuals',
   },
   'social-media-content': {
     slug: 'social-media-content',
     title: 'Social Media Property Content (9:16)',
-    seoTitle: 'Real Estate Social Media Video Content | EstateMotion',
-    metaDesc: 'High-engagement vertical 9:16 property reels tailored for Instagram, TikTok, and YouTube Shorts algorithms.',
+    seoTitle: 'Real Estate Social Media Reels (9:16) | EstateMotion',
+    metaDesc:
+      'Vertical 9:16 property reels tailored for Instagram, TikTok, and YouTube Shorts.',
     subtitle: 'Fast-Paced Vertical 9:16 Reels for Instagram, TikTok & Shorts',
-    heroImage: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1600&q=85',
+    heroImage: LOCAL_ASSETS.coastalAirbnbPool,
     icon: Smartphone,
     turnaround: '24 Hours',
-    idealFor: 'Social-First Realtors, Instagram Lead Generation, Viral Property Teasers',
+    idealFor: 'Social-First Realtors, Airbnb Hosts, Viral Property Teasers',
     deliverables: [
-      '1x 15-30s High-Impact Vertical Video (9:16)',
-      'Animated Subtitles & Caption File',
-      'Trending Audio Syncing',
-      'Agent Contact Endscreen Branding'
+      '1x 15–30s Vertical Reel (9:16)',
+      'Animated Captions & Lower Thirds',
+      'Beat-Synced Licensed Audio',
+      'Agent Contact Endscreen Branding',
     ],
-    overview: 'Modern buyers spend hours on Instagram Reels and TikTok. Our social media property reels are edited with snappy transitions, animated text captions, and audio sync designed to hook viewers in under 3 seconds.',
-    approach: 'Uses vertical framing, rhythmic cuts, lower-third agent callouts, and audio beatsyncing.',
+    overview:
+      'Short-form vertical reels edited with crisp transitions, captions, and rhythmic music designed to hook mobile viewers.',
+    approach:
+      'Vertical reframing, fast-paced opening hooks, and clean typographic overlays built for social discovery.',
     whyChooseUs: [
-      'Optimized specifically for vertical video recommendation algorithms',
-      'Positions you as an innovative digital marketing realtor',
-      'Ready for immediate upload'
+      'Tailored for mobile-first vertical algorithms',
+      'Included with every $200 Walkthrough package',
+      'Commercial music license included',
     ],
     faqs: [
-      { q: 'Are audio licenses included?', a: 'Yes. We use royalty-free licensed trending tracks appropriate for commercial marketing.' }
+      {
+        q: 'Are audio licenses included?',
+        a: 'Yes, royalty-free commercial audio tracks are included for social distribution.',
+      },
     ],
-    categoryFilter: 'Social Reels'
-  }
+    categoryFilter: 'Social Reels',
+  },
 };
 
 interface ServiceDetailPageProps {
@@ -257,9 +298,13 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
 }) => {
   const config = SERVICE_DETAILS_MAP[slug] || SERVICE_DETAILS_MAP['property-walkthroughs'];
   const Icon = config.icon;
+  const [theaterOpen, setTheaterOpen] = useState(false);
 
-  const relatedProjects = PORTFOLIO_PROJECTS.filter(p => 
-    p.categoryGroup === config.categoryFilter || p.tags.includes(config.categoryFilter) || p.category.includes(config.categoryFilter)
+  const relatedProjects = PORTFOLIO_PROJECTS.filter(
+    (p) =>
+      p.categoryGroup === config.categoryFilter ||
+      p.tags.includes(config.categoryFilter) ||
+      p.category.includes(config.categoryFilter)
   ).slice(0, 3);
 
   const jsonLd = {
@@ -273,34 +318,30 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
     },
     description: config.metaDesc,
     serviceType: config.title,
-    areaServed: 'United States',
+    areaServed: 'US',
   };
 
   return (
-    <div className="pt-24 pb-20 bg-[#0B0D10] text-gray-100 min-h-screen">
+    <div className="pt-24 pb-20 bg-[#0B0D10] text-[#F3F4F6] min-h-screen">
       <SEOHead
         title={config.seoTitle}
         description={config.metaDesc}
         canonicalUrl={`https://estatemotion.com/services/${config.slug}`}
+        ogImage={config.heroImage}
         jsonLd={jsonLd}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Breadcrumbs */}
         <Breadcrumbs
-          items={[
-            { label: 'Services', tab: 'services' },
-            { label: config.title }
-          ]}
+          items={[{ label: 'Services', tab: 'services' }, { label: config.title }]}
           onNavigate={onNavigate}
         />
 
-        {/* Hero Banner */}
-        <section className="relative rounded-3xl overflow-hidden border border-white/10 mb-16 bg-[#12151C]">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center p-8 sm:p-12">
-            <div className="space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#161920] border border-[#D4AF37]/30 text-[#D4AF37] text-xs font-semibold uppercase tracking-wider">
+        {/* Hero + Playable Preview */}
+        <section className="rounded-3xl overflow-hidden border border-white/10 mb-16 bg-[#13161C] p-6 sm:p-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+            <div className="space-y-5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0B0D10] border border-[#D4AF37]/30 text-[#D4AF37] text-xs font-semibold uppercase tracking-wider">
                 <Icon className="w-3.5 h-3.5" />
                 <span>{config.turnaround} Turnaround</span>
               </div>
@@ -309,172 +350,164 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
                 {config.title}
               </h1>
 
-              <p className="text-lg text-[#D4AF37] font-medium leading-relaxed">
-                {config.subtitle}
-              </p>
+              <p className="text-base sm:text-lg text-[#D4AF37] font-semibold">{config.subtitle}</p>
+              <p className="text-sm sm:text-base text-[#9CA3AF] leading-relaxed">{config.overview}</p>
 
-              <p className="text-sm sm:text-base text-gray-300 font-light leading-relaxed">
-                {config.overview}
-              </p>
-
-              <div className="flex flex-col sm:flex-row items-center gap-4 pt-2">
+              <div className="flex flex-col sm:flex-row items-center gap-3 pt-2">
                 <button
-                  onClick={() => {
-                    onOpenDemoModal(config.title);
-                    trackEvent('service_cta_click', { service: config.title });
-                  }}
-                  className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#B89225] text-black font-semibold text-sm shadow-xl hover:scale-105 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  type="button"
+                  onClick={() => onOpenDemoModal(config.title)}
+                  className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] text-[#0B0D10] font-bold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <span>Request Demo for This Service</span>
+                  <span>Book Demo ($200+)</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
 
                 <button
+                  type="button"
                   onClick={() => onNavigate('pricing')}
-                  className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#161920] border border-white/10 text-white font-medium text-sm hover:bg-white/10 transition-colors cursor-pointer"
+                  className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#0B0D10] border border-white/15 text-white font-semibold text-sm hover:border-[#D4AF37] transition-colors cursor-pointer"
                 >
-                  View Packages & Pricing
+                  View Per-Property Pricing
                 </button>
               </div>
             </div>
 
-            <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl aspect-video lg:aspect-square">
-              <img
-                src={config.heroImage}
-                alt={config.title}
-                className="w-full h-full object-cover"
+            <div className="rounded-2xl overflow-hidden border border-white/10 bg-[#0B0D10]">
+              <CinematicVideoPlayer
+                title={config.title}
+                poster={config.heroImage}
+                slides={[config.heroImage, LOCAL_ASSETS.luxuryVillaTwilight, LOCAL_ASSETS.modernLivingStaged]}
+                highlights={config.deliverables.slice(0, 3)}
+                autoPlay
+                allowCustomVideoInput
+                onExpandClick={() => setTheaterOpen(true)}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-6">
-                <div className="flex items-center gap-3 text-xs text-gray-300 bg-black/60 backdrop-blur-md px-3 py-2 rounded-xl border border-white/10">
-                  <Clock className="w-4 h-4 text-[#D4AF37]" />
-                  <span>Turnaround: {config.turnaround}</span>
-                  <span className="text-gray-600">|</span>
-                  <span>Ideal for: {config.idealFor}</span>
-                </div>
-              </div>
             </div>
           </div>
         </section>
 
-        {/* Deliverables Scope */}
-        <section className="my-16">
-          <div className="text-center mb-10">
-            <span className="text-xs font-bold text-[#D4AF37] uppercase tracking-widest block mb-2">Scope & Output</span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white">What You Receive in This Service</h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Deliverables */}
+        <section className="my-14">
+          <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6">Included Deliverables</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {config.deliverables.map((item, idx) => (
-              <div key={idx} className="bg-[#12151C] p-6 rounded-2xl border border-white/10 flex items-start gap-3 hover:border-[#D4AF37]/30 transition-all">
+              <div
+                key={idx}
+                className="bg-[#13161C] p-5 rounded-2xl border border-white/10 flex items-start gap-3"
+              >
                 <CheckCircle2 className="w-5 h-5 text-[#D4AF37] shrink-0 mt-0.5" />
-                <span className="text-sm font-medium text-gray-200">{item}</span>
+                <span className="text-sm font-medium text-[#F3F4F6]">{item}</span>
               </div>
             ))}
           </div>
         </section>
 
-        {/* Interactive Before/After if Staging or Images */}
-        {(config.slug === 'virtual-staging' || config.slug === 'property-images' || config.slug === 'ai-property-videos') && (
-          <section className="my-16">
+        {(config.slug === 'virtual-staging' ||
+          config.slug === 'property-images' ||
+          config.slug === 'ai-property-videos') && (
+          <section className="my-14">
             <BeforeAfterSlider />
           </section>
         )}
 
-        {/* Why Choose This Service */}
-        <section className="my-16 bg-[#12151C] rounded-3xl p-8 sm:p-12 border border-white/10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-            <div className="space-y-4">
-              <span className="text-xs font-bold text-[#D4AF37] uppercase tracking-widest block">Core Impact</span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-white">Why Property Professionals Choose {config.title}</h2>
-              <p className="text-sm text-gray-300 font-light leading-relaxed">{config.approach}</p>
-            </div>
-            
-            <div className="space-y-4">
-              {config.whyChooseUs.map((benefit, idx) => (
-                <div key={idx} className="flex items-start gap-3 bg-[#161920] p-4 rounded-xl border border-white/5">
-                  <Sparkles className="w-5 h-5 text-[#D4AF37] shrink-0 mt-0.5" />
-                  <span className="text-sm text-gray-200 font-medium">{benefit}</span>
+        {/* Approach & FAQs */}
+        <section className="my-14 bg-[#13161C] rounded-3xl p-6 sm:p-10 border border-white/10 grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="space-y-3">
+            <span className="text-xs font-bold text-[#D4AF37] uppercase tracking-widest block">
+              Production Approach
+            </span>
+            <h2 className="text-2xl font-bold text-white">Why Choose {config.title}</h2>
+            <p className="text-sm text-[#9CA3AF] leading-relaxed">{config.approach}</p>
+            <div className="space-y-2 pt-2">
+              {config.whyChooseUs.map((b, i) => (
+                <div key={i} className="flex items-start gap-2.5 text-sm text-[#F3F4F6]">
+                  <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
+                  <span>{b}</span>
                 </div>
               ))}
             </div>
           </div>
+
+          <div className="space-y-3">
+            <div className="flex items-center gap-2 text-[#D4AF37]">
+              <HelpCircle className="w-4 h-4" />
+              <span className="text-xs font-bold uppercase tracking-widest">Service FAQs</span>
+            </div>
+            {config.faqs.map((faq, idx) => (
+              <div key={idx} className="bg-[#0B0D10] p-4 rounded-xl border border-white/10 space-y-1">
+                <h3 className="text-sm font-bold text-white">{faq.q}</h3>
+                <p className="text-xs text-[#9CA3AF] leading-relaxed">{faq.a}</p>
+              </div>
+            ))}
+          </div>
         </section>
 
-        {/* Related Portfolio Work */}
         {relatedProjects.length > 0 && (
-          <section className="my-16">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
-              <div>
-                <span className="text-xs font-bold text-[#D4AF37] uppercase tracking-widest block mb-1">See It In Action</span>
-                <h2 className="text-2xl font-bold text-white">Related Examples for {config.title}</h2>
-              </div>
+          <section className="my-14">
+            <div className="flex items-center justify-between mb-6">
+              <h2 className="text-2xl font-bold text-white">Related Examples</h2>
               <button
+                type="button"
                 onClick={() => onNavigate('portfolio')}
-                className="text-xs font-semibold text-[#D4AF37] hover:underline flex items-center gap-1"
+                className="text-xs font-semibold text-[#D4AF37] hover:underline flex items-center gap-1 cursor-pointer"
               >
-                <span>View Full Portfolio</span>
+                <span>View Portfolio</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
-
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {relatedProjects.map((p) => (
-                <div 
-                  key={p.id} 
+                <div
+                  key={p.id}
                   onClick={() => onNavigate('portfolio', p.slug)}
-                  className="bg-[#12151C] rounded-2xl overflow-hidden border border-white/10 hover:border-[#D4AF37]/50 transition-all cursor-pointer group"
+                  className="bg-[#13161C] rounded-2xl overflow-hidden border border-white/10 hover:border-[#D4AF37]/50 transition-all cursor-pointer group"
                 >
                   <div className="aspect-video relative overflow-hidden bg-black">
-                    <img src={p.thumbnail} alt={p.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md text-[10px] text-[#D4AF37] border border-[#D4AF37]/30 font-semibold uppercase">
-                      {p.badgeType}
-                    </span>
+                    <img
+                      src={p.thumbnail}
+                      alt={p.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
                   </div>
-                  <div className="p-5 space-y-2">
-                    <h3 className="text-base font-bold text-white group-hover:text-[#D4AF37] transition-colors">{p.title}</h3>
-                    <p className="text-xs text-gray-400 line-clamp-2">{p.shortDesc}</p>
+                  <div className="p-5 space-y-1.5">
+                    <h3 className="text-base font-bold text-white group-hover:text-[#D4AF37] transition-colors">
+                      {p.title}
+                    </h3>
+                    <p className="text-xs text-[#9CA3AF] line-clamp-2">{p.shortDesc}</p>
                   </div>
                 </div>
               ))}
             </div>
           </section>
         )}
-
-        {/* FAQs */}
-        {config.faqs.length > 0 && (
-          <section className="my-16 bg-[#12151C] p-8 rounded-3xl border border-white/10">
-            <div className="mb-6 flex items-center gap-2 text-[#D4AF37]">
-              <HelpCircle className="w-5 h-5" />
-              <h2 className="text-xl font-bold text-white">Service FAQs</h2>
-            </div>
-            <div className="space-y-4">
-              {config.faqs.map((faq, idx) => (
-                <div key={idx} className="bg-[#161920] p-5 rounded-2xl border border-white/5 space-y-1">
-                  <h3 className="text-sm font-bold text-white">{faq.q}</h3>
-                  <p className="text-xs text-gray-300 leading-relaxed font-light">{faq.a}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* CTA Banner */}
-        <section className="mt-16 bg-gradient-to-r from-[#141720] via-[#1A1E29] to-[#141720] rounded-3xl p-10 border border-[#D4AF37]/30 text-center">
-          <h2 className="text-2xl sm:text-3xl font-bold text-white mb-3">
-            Ready to Elevate Your Listing with {config.title}?
-          </h2>
-          <p className="text-sm text-gray-300 font-light max-w-xl mx-auto mb-6">
-            Contact us or request a sample concept demo for your property today.
-          </p>
-          <button
-            onClick={() => onOpenDemoModal(config.title)}
-            className="px-8 py-3.5 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#B89225] text-black font-semibold text-sm hover:scale-105 transition-all shadow-xl cursor-pointer"
-          >
-            Get a Property Demo
-          </button>
-        </section>
-
       </div>
+
+      {theaterOpen && (
+        <div className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="max-w-6xl w-full bg-[#13161C] rounded-2xl border border-[#D4AF37]/40 overflow-hidden shadow-2xl">
+            <div className="px-5 py-3.5 bg-[#0B0D10] border-b border-white/10 flex items-center justify-between">
+              <span className="text-sm font-bold text-white">{config.title} — Theater View</span>
+              <button
+                type="button"
+                onClick={() => setTheaterOpen(false)}
+                className="p-1.5 rounded-lg bg-white/10 text-gray-300 hover:text-white cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="p-2 sm:p-4 bg-[#0B0D10]">
+              <CinematicVideoPlayer
+                title={config.title}
+                poster={config.heroImage}
+                slides={[config.heroImage, LOCAL_ASSETS.luxuryVillaTwilight, LOCAL_ASSETS.modernLivingStaged]}
+                autoPlay
+                isExpandedModal
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

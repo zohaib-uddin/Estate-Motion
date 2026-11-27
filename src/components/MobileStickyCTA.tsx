@@ -11,20 +11,22 @@ export const MobileStickyCTA: React.FC<MobileStickyCTAProps> = ({ onOpenDemoModa
   if (dismissed) return null;
 
   return (
-    <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 p-3 bg-[#0B0D10]/95 border-t border-[#D4AF37]/30 backdrop-blur-md shadow-2xl flex items-center justify-between gap-2 pb-safe">
+    <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 px-3 py-2.5 bg-[#0B0D10]/95 border-t border-white/15 backdrop-blur-md flex items-center justify-between gap-2">
       <button
+        type="button"
         onClick={onOpenDemoModal}
-        className="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#B89225] text-black font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-[#D4AF37]/20 active:scale-98 transition-all"
+        className="flex-1 py-2.5 px-4 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] text-[#0B0D10] font-bold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
       >
-        <Sparkles className="w-3.5 h-3.5 fill-black" />
-        <span>Get a Property Demo</span>
+        <Sparkles className="w-3.5 h-3.5" />
+        <span>Get Property Demo ($200)</span>
         <ArrowRight className="w-3.5 h-3.5" />
       </button>
 
       <button
+        type="button"
         onClick={() => setDismissed(true)}
-        className="p-2.5 rounded-xl bg-[#161920] border border-white/10 text-gray-400 hover:text-white"
-        aria-label="Dismiss sticky CTA"
+        className="p-2 rounded-xl bg-[#13161C] border border-white/10 text-[#9CA3AF] hover:text-white cursor-pointer"
+        aria-label="Dismiss quick action bar"
       >
         <X className="w-4 h-4" />
       </button>

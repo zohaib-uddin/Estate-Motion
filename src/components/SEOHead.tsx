@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { LOCAL_ASSETS } from '../data/assets';
 
 export interface SEOProps {
   title: string;
@@ -14,15 +15,18 @@ export const SEOHead: React.FC<SEOProps> = ({
   description,
   canonicalUrl = 'https://estatemotion.com/',
   ogType = 'website',
-  ogImage = 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80',
+  ogImage = LOCAL_ASSETS.luxuryVillaTwilight,
   jsonLd,
 }) => {
   useEffect(() => {
-    // Update Title
     document.title = title;
 
-    // Helper to update or create meta element
-    const setMetaTag = (selector: string, attributeName: string, attributeValue: string, content: string) => {
+    const setMetaTag = (
+      selector: string,
+      attributeName: string,
+      attributeValue: string,
+      content: string
+    ) => {
       let element = document.querySelector(selector);
       if (!element) {
         element = document.createElement('meta');
@@ -32,22 +36,24 @@ export const SEOHead: React.FC<SEOProps> = ({
       element.setAttribute('content', content);
     };
 
-    // Description
-    setMetaTag('meta[name="description"]', 'name', 'description', description);
+    const resolvedOgImage = ogImage.startsWith('http')
+      ? ogImage
+      : `${window.location.origin}${ogImage.startsWith('/') ? '' : '/'}${ogImage}`;
 
-    // Open Graph Tags
+    setMetaTag('meta[name="description"]', 'name', 'description', description);
+    setMetaTag('meta[name="robots"]', 'name', 'robots', 'index, follow');
+
     setMetaTag('meta[property="og:title"]', 'property', 'og:title', title);
     setMetaTag('meta[property="og:description"]', 'property', 'og:description', description);
     setMetaTag('meta[property="og:type"]', 'property', 'og:type', ogType);
     setMetaTag('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
-    setMetaTag('meta[property="og:image"]', 'property', 'og:image', ogImage);
+    setMetaTag('meta[property="og:image"]', 'property', 'og:image', resolvedOgImage);
 
-    // Twitter Tags
+    setMetaTag('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image');
     setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', title);
     setMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', description);
-    setMetaTag('meta[name="twitter:image"]', 'name', 'twitter:image', ogImage);
+    setMetaTag('meta[name="twitter:image"]', 'name', 'twitter:image', resolvedOgImage);
 
-    // Canonical link
     let canonicalLink = document.querySelector('link[rel="canonical"]');
     if (!canonicalLink) {
       canonicalLink = document.createElement('link');
@@ -56,22 +62,33 @@ export const SEOHead: React.FC<SEOProps> = ({
     }
     canonicalLink.setAttribute('href', canonicalUrl);
 
-    // JSON-LD Structured Data Injection
+    const defaultJsonLd = {
+      '@context': 'https://schema.org',
+      '@type': 'ProfessionalService',
+      name: 'EstateMotion',
+      url: 'https://estatemotion.com/',
+      description:
+        'Real estate visual media and AI property visualization agency providing 4K walkthrough videos, virtual staging, 3D floor plans, and aerial land tours starting at $200 per property.',
+      priceRange: '$200 - $550 per property',
+      areaServed: 'US',
+      serviceType: [
+        'Real Estate Video Walkthrough',
+        'AI Property Visualization',
+        'Virtual Staging',
+        '3D Architectural Floor Plans',
+        'Aerial Land Tours',
+      ],
+    };
+
     const scriptId = 'json-ld-structured-data';
     let scriptTag = document.getElementById(scriptId) as HTMLScriptElement | null;
-    
-    if (jsonLd) {
-      if (!scriptTag) {
-        scriptTag = document.createElement('script');
-        scriptTag.id = scriptId;
-        scriptTag.type = 'application/ld+json';
-        document.head.appendChild(scriptTag);
-      }
-      scriptTag.text = JSON.stringify(jsonLd);
-    } else if (scriptTag) {
-      scriptTag.remove();
+    if (!scriptTag) {
+      scriptTag = document.createElement('script');
+      scriptTag.id = scriptId;
+      scriptTag.type = 'application/ld+json';
+      document.head.appendChild(scriptTag);
     }
-
+    scriptTag.text = JSON.stringify(jsonLd || defaultJsonLd);
   }, [title, description, canonicalUrl, ogType, ogImage, jsonLd]);
 
   return null;

@@ -1,5 +1,5 @@
 import React from 'react';
-import { HOW_IT_WORKS_STEPS } from '../data/mockData';
+import { HOW_IT_WORKS_STEPS, WHY_CHOOSE_BENEFITS } from '../data/mockData';
 import { Upload, Sliders, Wand2, CheckCircle2, ArrowRight, ShieldCheck } from 'lucide-react';
 
 interface HowItWorksProps {
@@ -10,74 +10,60 @@ export const HowItWorks: React.FC<HowItWorksProps> = ({ onRequestDemo }) => {
   const getIcon = (iconName: string) => {
     switch (iconName) {
       case 'Upload':
-        return <Upload className="w-6 h-6" />;
+        return <Upload className="w-5 h-5" />;
       case 'Sliders':
-        return <Sliders className="w-6 h-6" />;
+        return <Sliders className="w-5 h-5" />;
       case 'Wand2':
-        return <Wand2 className="w-6 h-6" />;
+        return <Wand2 className="w-5 h-5" />;
       default:
-        return <CheckCircle2 className="w-6 h-6" />;
+        return <CheckCircle2 className="w-5 h-5" />;
     }
   };
 
   return (
-    <section id="how-it-works" className="py-24 bg-slate-950 text-white relative border-t border-slate-800">
-      {/* Background glow */}
-      <div className="absolute top-1/3 right-0 w-80 h-80 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-semibold uppercase tracking-wider">
+    <section id="how-it-works" className="py-20 lg:py-24 bg-[#0B0D10] text-white relative border-t border-white/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-14">
+        <div className="text-center max-w-3xl mx-auto space-y-3">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#13161C] border border-[#D4AF37]/30 text-[#D4AF37] text-xs font-semibold uppercase tracking-wider">
             <Wand2 className="w-3.5 h-3.5" />
             <span>Streamlined Workflow</span>
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white">
-            How EstateMotion Works
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+            From Raw Assets to <span className="text-[#D4AF37]">Market-Ready Video</span>
           </h2>
-          <p className="text-slate-400 text-lg">
-            From raw photos or property details to cinema-grade video walkthroughs and staged visuals in 4 simple steps.
+          <p className="text-[#9CA3AF] text-base sm:text-lg">
+            Four clear steps with 24–48 hour turnaround and transparent per-property rates.
           </p>
         </div>
 
-        {/* Steps Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
-          {HOW_IT_WORKS_STEPS.map((step, index) => (
+        {/* 4 Steps Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {HOW_IT_WORKS_STEPS.map((step) => (
             <div
               key={step.stepNumber}
-              className="bg-slate-900/90 border border-slate-800 hover:border-amber-500/40 rounded-2xl p-6 transition-all duration-300 flex flex-col justify-between group relative"
+              className="bg-[#13161C] border border-white/10 hover:border-[#D4AF37]/40 rounded-2xl p-6 transition-all duration-300 flex flex-col justify-between group"
             >
-              {/* Connector line for desktop */}
-              {index < HOW_IT_WORKS_STEPS.length - 1 && (
-                <div className="hidden lg:block absolute top-12 -right-4 w-8 h-[2px] bg-gradient-to-r from-slate-800 to-amber-500/30 z-20" />
-              )}
-
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-lg group-hover:scale-110 transition-transform">
+                  <div className="w-11 h-11 rounded-xl bg-[#0B0D10] border border-[#D4AF37]/30 text-[#D4AF37] flex items-center justify-center">
                     {getIcon(step.iconName)}
                   </div>
-                  <span className="font-serif text-3xl font-bold text-slate-700 group-hover:text-amber-400/40 transition-colors">
+                  <span className="font-mono text-2xl font-bold text-white/25 group-hover:text-[#D4AF37]/60 transition-colors tabular-nums">
                     {step.stepNumber}
                   </span>
                 </div>
 
                 <div>
-                  <span className="text-xs font-semibold text-amber-400 uppercase tracking-wider block mb-1">
+                  <span className="text-[11px] font-semibold text-[#D4AF37] uppercase tracking-wider block mb-1">
                     {step.subtitle}
                   </span>
-                  <h3 className="text-xl font-bold text-white font-serif">
-                    {step.title}
-                  </h3>
+                  <h3 className="text-lg font-bold text-white">{step.title}</h3>
                 </div>
 
-                <p className="text-slate-400 text-sm leading-relaxed">
-                  {step.description}
-                </p>
+                <p className="text-[#9CA3AF] text-sm leading-relaxed">{step.description}</p>
               </div>
 
-              <div className="pt-6 border-t border-slate-800/80 mt-6 flex items-center justify-between text-xs text-amber-300 font-semibold">
+              <div className="pt-4 border-t border-white/10 mt-6 flex items-center justify-between text-xs text-[#D4AF37] font-semibold">
                 <span>{step.actionText}</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </div>
@@ -85,31 +71,47 @@ export const HowItWorks: React.FC<HowItWorksProps> = ({ onRequestDemo }) => {
           ))}
         </div>
 
+        {/* Concise Why Us Proof Strip */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {WHY_CHOOSE_BENEFITS.map((item) => (
+            <div
+              key={item.id}
+              className="p-6 rounded-2xl bg-[#13161C] border border-white/10 flex flex-col justify-between space-y-2"
+            >
+              <span className="text-xs font-bold text-[#D4AF37] uppercase tracking-wider tabular-nums">
+                {item.highlightStat}
+              </span>
+              <h4 className="text-base font-bold text-white">{item.title}</h4>
+              <p className="text-xs text-[#9CA3AF] leading-relaxed">{item.description}</p>
+            </div>
+          ))}
+        </div>
+
         {/* Bottom CTA Box */}
-        <div className="p-8 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-950 to-slate-900 border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="p-6 sm:p-8 rounded-2xl bg-[#13161C] border border-white/10 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <div className="p-3 rounded-xl bg-amber-500/10 text-amber-400 shrink-0 hidden sm:block">
-              <ShieldCheck className="w-8 h-8" />
+            <div className="p-3 rounded-xl bg-[#0B0D10] border border-[#D4AF37]/30 text-[#D4AF37] shrink-0 hidden sm:block">
+              <ShieldCheck className="w-7 h-7" />
             </div>
             <div>
-              <h4 className="text-lg font-bold text-white font-serif">
-                Ready to transform your property listing?
+              <h4 className="text-lg font-bold text-white">
+                Ready to elevate your next listing?
               </h4>
-              <p className="text-sm text-slate-400 mt-0.5">
-                Share your property address or photos to receive a tailored demo walkthrough preview.
+              <p className="text-sm text-[#9CA3AF] mt-0.5">
+                Share your listing link or property photos to receive a tailored walkthrough demo starting at $200.
               </p>
             </div>
           </div>
 
           <button
+            type="button"
             onClick={onRequestDemo}
-            className="px-6 py-3.5 rounded-lg bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 font-bold hover:brightness-110 transition shadow-lg shadow-amber-500/20 flex items-center gap-2 whitespace-nowrap cursor-pointer text-sm"
+            className="px-6 py-3.5 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] text-[#0B0D10] font-bold transition flex items-center gap-2 whitespace-nowrap cursor-pointer text-sm shrink-0"
           >
-            <span>Talk About Your Property</span>
+            <span>Get a Property Demo</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
-
       </div>
     </section>
   );

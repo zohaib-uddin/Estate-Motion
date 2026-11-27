@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { DEMO_WORKFLOW_LIBRARY, DemoWorkflowItem } from '../../data/portfolioData';
-import { Layers, Play, Sparkles, ArrowRight, ShieldCheck, CheckCircle2, ChevronRight } from 'lucide-react';
+import { Layers, Sparkles, ChevronRight, X } from 'lucide-react';
+import { CinematicVideoPlayer } from '../CinematicVideoPlayer';
+import { LOCAL_ASSETS } from '../../data/assets';
 
 interface DemoLibrarySectionProps {
   onRequestDemo: (serviceName?: string) => void;
@@ -8,150 +10,153 @@ interface DemoLibrarySectionProps {
 
 export const DemoLibrarySection: React.FC<DemoLibrarySectionProps> = ({ onRequestDemo }) => {
   const [selectedWorkflow, setSelectedWorkflow] = useState<DemoWorkflowItem>(DEMO_WORKFLOW_LIBRARY[0]);
+  const [theaterOpen, setTheaterOpen] = useState(false);
 
   return (
-    <section id="demos" className="py-24 bg-[#0F1115] border-t border-white/10 relative">
+    <section id="demos" className="py-20 bg-[#0B0D10] border-t border-white/10 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        
-        {/* Header */}
-        <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#161920] border border-[#D4AF37]/30 text-[#D4AF37] text-xs font-bold uppercase tracking-wider">
+        <div className="text-center space-y-3 max-w-3xl mx-auto">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#13161C] border border-[#D4AF37]/30 text-[#D4AF37] text-xs font-bold uppercase tracking-wider">
             <Layers className="w-3.5 h-3.5" />
-            <span>DEMO LIBRARY & WORKFLOW PROCESS</span>
+            <span>Production Workflows</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white font-serif">
-            See How Raw Photos Become Market-Ready Media
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
+            How Raw Assets Become Market-Ready Video
           </h2>
-          <p className="text-gray-300 text-base sm:text-lg">
-            Select a service workflow below to inspect the original input, AI process, and final polished deliverable formats.
+          <p className="text-[#9CA3AF] text-base">
+            Select a workflow to preview the live motion output and transformation steps.
           </p>
         </div>
 
-        {/* Workflow Grid + Inspector Container */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
-          {/* Left Column: 8 Workflow Selector Buttons (5 cols) */}
-          <div className="lg:col-span-5 space-y-3">
-            <span className="text-xs font-bold text-gray-400 uppercase tracking-wider block px-1">
-              SELECT DEMO WORKFLOW:
+          <div className="lg:col-span-4 space-y-3">
+            <span className="text-xs font-bold text-[#9CA3AF] uppercase tracking-wider block px-1">
+              Select Workflow
             </span>
-
             <div className="space-y-2">
               {DEMO_WORKFLOW_LIBRARY.map((item) => {
                 const isSelected = selectedWorkflow.id === item.id;
                 return (
                   <button
+                    type="button"
                     key={item.id}
                     onClick={() => setSelectedWorkflow(item)}
-                    className={`w-full p-4 rounded-2xl text-left transition-all duration-200 border cursor-pointer flex items-center justify-between gap-4 ${
+                    className={`w-full p-4 rounded-2xl text-left transition-all border cursor-pointer flex items-center justify-between gap-4 ${
                       isSelected
-                        ? 'bg-[#161920] border-[#D4AF37] text-white shadow-xl shadow-[#D4AF37]/10'
-                        : 'bg-[#0B0D10] border-white/10 text-gray-400 hover:text-white hover:bg-white/5'
+                        ? 'bg-[#13161C] border-[#D4AF37] text-white'
+                        : 'bg-[#13161C]/50 border-white/10 text-[#9CA3AF] hover:text-white'
                     }`}
                   >
                     <div>
                       <span className="text-[10px] font-bold text-[#D4AF37] uppercase tracking-wider block">
                         {item.category}
                       </span>
-                      <h4 className="text-sm font-bold text-white font-serif mt-0.5">
-                        {item.title}
-                      </h4>
+                      <h4 className="text-sm font-bold text-white mt-0.5">{item.title}</h4>
                     </div>
-                    <ChevronRight className={`w-5 h-5 shrink-0 transition-transform ${isSelected ? 'translate-x-1 text-[#D4AF37]' : 'text-gray-600'}`} />
+                    <ChevronRight
+                      className={`w-4 h-4 shrink-0 transition-transform ${
+                        isSelected ? 'translate-x-1 text-[#D4AF37]' : 'text-white/30'
+                      }`}
+                    />
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Right Column: Workflow Detail & Input -> Output Pipeline (7 cols) */}
-          <div className="lg:col-span-7 bg-[#161920] rounded-3xl p-6 sm:p-8 border border-[#D4AF37]/30 shadow-2xl space-y-6">
-            
-            {/* Header info */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
+          <div className="lg:col-span-8 bg-[#13161C] rounded-3xl p-6 border border-white/10 shadow-2xl space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-4">
               <div>
-                <span className="px-2.5 py-1 rounded bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[#D4AF37] text-xs font-bold uppercase">
-                  {selectedWorkflow.category}
-                </span>
-                <h3 className="text-2xl font-bold text-white font-serif mt-2">
-                  {selectedWorkflow.title}
-                </h3>
+                <span className="text-xs font-bold text-[#D4AF37] uppercase">{selectedWorkflow.category}</span>
+                <h3 className="text-2xl font-bold text-white mt-1">{selectedWorkflow.title}</h3>
               </div>
-
-              <div className="text-xs text-gray-400">
+              <div className="text-xs text-[#9CA3AF]">
                 Format: <strong className="text-white">{selectedWorkflow.format}</strong>
               </div>
             </div>
 
-            {/* Thumbnail / Video */}
-            <div className="relative aspect-video rounded-2xl overflow-hidden bg-black border border-white/10">
-              <img
-                src={selectedWorkflow.thumbnail}
-                alt={selectedWorkflow.title}
-                className="w-full h-full object-cover"
+            <div className="rounded-2xl overflow-hidden border border-white/10 bg-[#0B0D10]">
+              <CinematicVideoPlayer
+                title={selectedWorkflow.title}
+                poster={selectedWorkflow.thumbnail}
+                videoUrl={selectedWorkflow.videoUrl}
+                slides={[
+                  selectedWorkflow.thumbnail,
+                  LOCAL_ASSETS.luxuryVillaTwilight,
+                  LOCAL_ASSETS.modernLivingStaged,
+                ]}
+                highlights={[
+                  selectedWorkflow.originalInput,
+                  selectedWorkflow.aiProcess,
+                  selectedWorkflow.finalOutput,
+                ]}
+                autoPlay
+                allowCustomVideoInput
+                onExpandClick={() => setTheaterOpen(true)}
               />
-              <div className="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/80 text-[#D4AF37] text-[10px] font-bold uppercase border border-[#D4AF37]/30">
-                Demo Process
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div className="p-3.5 rounded-xl bg-[#0B0D10] border border-white/10 space-y-1">
+                <span className="text-[10px] font-bold text-[#9CA3AF] uppercase">01. Input</span>
+                <p className="text-white font-semibold">{selectedWorkflow.originalInput}</p>
+              </div>
+
+              <div className="p-3.5 rounded-xl bg-[#0B0D10] border border-[#D4AF37]/30 space-y-1">
+                <span className="text-[10px] font-bold text-[#D4AF37] uppercase">02. AI Synthesis</span>
+                <p className="text-white font-semibold">{selectedWorkflow.aiProcess}</p>
+              </div>
+
+              <div className="p-3.5 rounded-xl bg-[#0B0D10] border border-white/10 space-y-1">
+                <span className="text-[10px] font-bold text-[#9CA3AF] uppercase">03. Deliverable</span>
+                <p className="text-white font-semibold">{selectedWorkflow.finalOutput}</p>
               </div>
             </div>
 
-            {/* Input -> Transformation -> Output Pipeline Breakdown */}
-            <div className="space-y-4">
-              <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider">
-                PRODUCTION PIPELINE STEPS:
-              </h4>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                {/* Step 1: Input */}
-                <div className="p-3.5 rounded-xl bg-[#0B0D10] border border-white/10 space-y-1">
-                  <span className="text-[10px] font-bold text-gray-500 uppercase">01. ORIGINAL INPUT</span>
-                  <p className="text-gray-200 font-semibold">{selectedWorkflow.originalInput}</p>
-                </div>
-
-                {/* Step 2: AI Process */}
-                <div className="p-3.5 rounded-xl bg-[#0B0D10] border border-[#D4AF37]/30 space-y-1">
-                  <span className="text-[10px] font-bold text-[#D4AF37] uppercase">02. AI + CREATIVE SYNTHESIS</span>
-                  <p className="text-gray-200 font-semibold">{selectedWorkflow.aiProcess}</p>
-                </div>
-
-                {/* Step 3: Output */}
-                <div className="p-3.5 rounded-xl bg-[#0B0D10] border border-white/10 space-y-1">
-                  <span className="text-[10px] font-bold text-gray-500 uppercase">03. FINAL DELIVERABLE</span>
-                  <p className="text-gray-200 font-semibold">{selectedWorkflow.finalOutput}</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Potential Use Cases */}
-            <div className="space-y-2 border-t border-white/10 pt-4">
-              <span className="text-xs font-bold text-gray-400 uppercase tracking-wider block">
-                Potential Marketing Use Cases:
-              </span>
-              <div className="flex flex-wrap gap-2">
-                {selectedWorkflow.potentialUseCases.map((uc, i) => (
-                  <span key={i} className="px-3 py-1 rounded-full bg-[#0B0D10] border border-white/10 text-gray-300 text-xs font-semibold">
-                    {uc}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* CTA */}
             <div className="pt-2 border-t border-white/10 flex justify-end">
               <button
+                type="button"
                 onClick={() => onRequestDemo(selectedWorkflow.serviceName)}
-                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#E6C687] to-[#B89225] text-black font-extrabold text-xs hover:brightness-110 transition shadow-lg shadow-[#D4AF37]/20 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] text-[#0B0D10] font-bold text-xs transition flex items-center justify-center gap-2 cursor-pointer"
               >
-                <Sparkles className="w-4 h-4 fill-black" />
-                <span>Request Similar Demo for Your Property</span>
+                <Sparkles className="w-4 h-4" />
+                <span>Request Similar Package</span>
               </button>
             </div>
-
           </div>
-
         </div>
-
       </div>
+
+      {theaterOpen && (
+        <div className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="max-w-6xl w-full bg-[#13161C] rounded-2xl border border-[#D4AF37]/40 overflow-hidden shadow-2xl">
+            <div className="px-5 py-3.5 bg-[#0B0D10] border-b border-white/10 flex items-center justify-between">
+              <span className="text-sm font-bold text-white">{selectedWorkflow.title} — Theater View</span>
+              <button
+                type="button"
+                onClick={() => setTheaterOpen(false)}
+                className="p-1.5 rounded-lg bg-white/10 text-gray-300 hover:text-white cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="p-2 sm:p-4 bg-[#0B0D10]">
+              <CinematicVideoPlayer
+                title={selectedWorkflow.title}
+                poster={selectedWorkflow.thumbnail}
+                videoUrl={selectedWorkflow.videoUrl}
+                slides={[
+                  selectedWorkflow.thumbnail,
+                  LOCAL_ASSETS.luxuryVillaTwilight,
+                  LOCAL_ASSETS.modernLivingStaged,
+                ]}
+                autoPlay
+                isExpandedModal
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

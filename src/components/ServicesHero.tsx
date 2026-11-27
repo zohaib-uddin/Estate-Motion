@@ -1,5 +1,6 @@
 import React from 'react';
-import { Film, ArrowRight, Sparkles, Video, Play } from 'lucide-react';
+import { Film, ArrowRight, Sparkles, Play } from 'lucide-react';
+import { LOCAL_ASSETS } from '../data/assets';
 
 interface ServicesHeroProps {
   onRequestDemo: () => void;
@@ -8,77 +9,51 @@ interface ServicesHeroProps {
 
 export const ServicesHero: React.FC<ServicesHeroProps> = ({ onRequestDemo, onViewPortfolio }) => {
   return (
-    <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-[#0B0D10] text-white overflow-hidden border-b border-white/10">
-      {/* Background Hero Image with Dark Vignette Overlay */}
+    <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-24 bg-[#0B0D10] text-white overflow-hidden border-b border-white/10">
       <div className="absolute inset-0 z-0">
         <img
-          src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=85"
-          alt="EstateMotion Services Hero Visual"
-          className="w-full h-full object-cover opacity-25 scale-105 transform transition-transform duration-1000"
+          src={LOCAL_ASSETS.luxuryVillaTwilight}
+          alt="EstateMotion Property Visualization Services"
+          className="w-full h-full object-cover opacity-20"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#0B0D10] via-[#0B0D10]/85 to-[#0B0D10]" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0D10] via-transparent to-[#0B0D10]" />
       </div>
 
-      {/* Ambient Lighting Glows */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-[#D4AF37]/10 rounded-full blur-[120px] pointer-events-none z-0" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-8">
-        
-        {/* Eyebrow Badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#161920] border border-[#D4AF37]/40 text-[#D4AF37] text-xs font-bold uppercase tracking-widest shadow-xl shadow-[#D4AF37]/5 animate-pulse">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-7">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#13161C] border border-[#D4AF37]/40 text-[#D4AF37] text-xs font-bold uppercase tracking-widest">
           <Film className="w-3.5 h-3.5" />
-          <span>ESTATEMOTION SERVICES</span>
+          <span>EstateMotion Services</span>
         </div>
 
-        {/* Main Title */}
-        <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-[1.1] font-serif max-w-5xl mx-auto">
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight max-w-4xl mx-auto">
           Visual Content That Makes{' '}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFF8E7] via-[#D4AF37] to-[#B89225] block mt-2">
-            Properties Stand Out.
-          </span>
+          <span className="text-[#D4AF37]">Properties Stand Out.</span>
         </h1>
 
-        {/* Supporting Copy */}
-        <p className="text-gray-300 text-lg sm:text-xl max-w-3xl mx-auto leading-relaxed font-normal">
-          From cinematic walkthroughs to AI-powered property visuals, EstateMotion creates modern content designed to present homes, land, rentals and investment properties with a stronger visual impact.
+        <p className="text-[#9CA3AF] text-base sm:text-xl max-w-3xl mx-auto leading-relaxed">
+          From 4K property walkthroughs starting at $200/property to virtual staging, 3D floor plans, and aerial land tours—crafted in 24 to 48 hours.
         </p>
 
-        {/* CTAs */}
-        <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
+        <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
           <button
+            type="button"
             onClick={onRequestDemo}
-            className="px-8 py-4 rounded-full bg-gradient-to-r from-[#D4AF37] via-[#E6C687] to-[#B89225] text-black font-bold hover:brightness-110 transition-all duration-300 shadow-xl shadow-[#D4AF37]/20 flex items-center gap-2 text-base cursor-pointer transform active:scale-95"
+            className="px-7 py-3.5 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] text-[#0B0D10] font-bold transition-colors flex items-center gap-2 text-sm cursor-pointer"
           >
-            <Sparkles className="w-5 h-5 fill-black" />
+            <Sparkles className="w-4 h-4" />
             <span>Get a Property Demo</span>
-            <ArrowRight className="w-4 h-4 ml-1" />
+            <ArrowRight className="w-4 h-4" />
           </button>
 
           <button
+            type="button"
             onClick={onViewPortfolio}
-            className="px-8 py-4 rounded-full bg-[#161920]/90 hover:bg-[#20242f] border border-white/15 text-white font-semibold transition-all duration-300 backdrop-blur-md flex items-center gap-2 text-base cursor-pointer"
+            className="px-7 py-3.5 rounded-xl bg-[#13161C] hover:border-[#D4AF37] border border-white/15 text-white font-semibold transition-colors flex items-center gap-2 text-sm cursor-pointer"
           >
-            <Play className="w-4 h-4 text-[#D4AF37] fill-[#D4AF37]" />
+            <Play className="w-4 h-4 text-[#D4AF37]" />
             <span>View Portfolio</span>
           </button>
         </div>
-
-        {/* Sub-text tags */}
-        <div className="pt-8 border-t border-white/10 max-w-4xl mx-auto flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm font-medium text-gray-400">
-          <span className="px-3 py-1 rounded-md bg-[#161920]/80 border border-white/5">Homes</span>
-          <span className="text-[#D4AF37]">•</span>
-          <span className="px-3 py-1 rounded-md bg-[#161920]/80 border border-white/5">Land</span>
-          <span className="text-[#D4AF37]">•</span>
-          <span className="px-3 py-1 rounded-md bg-[#161920]/80 border border-white/5">Airbnb</span>
-          <span className="text-[#D4AF37]">•</span>
-          <span className="px-3 py-1 rounded-md bg-[#161920]/80 border border-white/5">Rentals</span>
-          <span className="text-[#D4AF37]">•</span>
-          <span className="px-3 py-1 rounded-md bg-[#161920]/80 border border-white/5">Luxury Properties</span>
-          <span className="text-[#D4AF37]">•</span>
-          <span className="px-3 py-1 rounded-md bg-[#161920]/80 border border-white/5">Investment Properties</span>
-        </div>
-
       </div>
     </section>
   );

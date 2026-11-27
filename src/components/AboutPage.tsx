@@ -1,18 +1,17 @@
 import React from 'react';
-import { 
-  Sparkles, 
-  ArrowRight, 
-  Building2, 
-  Video, 
-  Cpu, 
-  CheckCircle2, 
-  Compass, 
-  Layers, 
-  ShieldCheck, 
-  Target, 
-  Eye
+import {
+  Sparkles,
+  ArrowRight,
+  Building2,
+  Video,
+  Cpu,
+  CheckCircle2,
+  ShieldCheck,
+  Eye,
 } from 'lucide-react';
 import { NavTab } from '../types';
+import { LOCAL_ASSETS } from '../data/assets';
+import { SEOHead } from './SEOHead';
 
 interface AboutPageProps {
   onNavigate: (tab: NavTab) => void;
@@ -23,249 +22,154 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenDemoModa
   const valueCards = [
     {
       title: 'Property First',
-      description: 'Every project begins with understanding the property, its layout, key features, and target audience before camera or AI synthesis begins.',
-      icon: Building2
+      description: 'Every video highlights layout flow, natural light, and architectural proportions accurately.',
+      icon: Building2,
     },
     {
       title: 'Visual Storytelling',
-      description: 'We focus on how a property feels, not just how it looks—creating emotional connection and buyer desire through cinematic rhythm.',
-      icon: Eye
+      description: 'Smooth camera trajectories and balanced dusk grading convey how a home feels.',
+      icon: Eye,
     },
     {
-      title: 'AI-Assisted Creativity',
-      description: 'Modern AI tools expand creative possibilities, enabling virtual staging, atmospheric dusk lighting, and motion synthesis.',
-      icon: Cpu
+      title: 'AI + Human Direction',
+      description: 'Neural spatial synthesis refined frame-by-frame by senior real estate editors.',
+      icon: Cpu,
     },
     {
-      title: 'Flexible Services',
-      description: 'Choose individual services or build custom content packages tailored precisely to your listing requirements.',
-      icon: Layers
+      title: 'Multi-Format Output',
+      description: 'Deliverables sized for 16:9 MLS/Zillow players and 9:16 social feeds.',
+      icon: Video,
     },
-    {
-      title: 'Multi-Format Content',
-      description: 'Receive visual assets formatted for MLS listings, widescreen property websites, and 9:16 vertical social reels.',
-      icon: Video
-    },
-    {
-      title: 'Clear Communication',
-      description: 'Project scope, deliverables, turnaround times, and pricing are discussed and confirmed directly before production begins.',
-      icon: ShieldCheck
-    }
   ];
 
   const aiPrinciples = [
-    'Do not misrepresent actual structural or property conditions.',
-    'Clearly label conceptual or future development renderings.',
-    'Disclose virtually staged interiors to maintain buyer trust.',
-    'Keep AI-enhanced content identifiable where industry guidelines apply.',
-    'Rely on verified property details when spatial accuracy matters.'
+    'Never misrepresent structural walls, room sizes, or surrounding lots.',
+    'Clearly label virtually staged interiors and proposed architectural concepts.',
+    'Deliver unbranded MLS-compliant video exports alongside agent-branded cuts.',
   ];
 
   return (
-    <div className="pt-24 pb-20 bg-[#0B0D10] text-gray-100 min-h-screen">
-      
-      {/* 1. HERO SECTION */}
-      <section className="relative px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pt-10 pb-16 text-center">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#161920] border border-[#D4AF37]/30 text-[#D4AF37] text-xs font-semibold uppercase tracking-widest mb-6">
+    <div className="pt-24 pb-20 bg-[#0B0D10] text-[#F3F4F6] min-h-screen">
+      <SEOHead
+        title="About EstateMotion | Real Estate Media & AI Visualization Studio"
+        description="Learn how EstateMotion combines AI spatial synthesis and human creative direction to craft 4K property walkthroughs starting at $200/property."
+        canonicalUrl="https://estatemotion.com/about"
+      />
+
+      {/* 1. HERO */}
+      <section className="px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto pt-10 pb-12 text-center space-y-6">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#13161C] border border-[#D4AF37]/30 text-[#D4AF37] text-xs font-semibold uppercase tracking-widest">
           <Sparkles className="w-3.5 h-3.5" />
           <span>About EstateMotion</span>
         </div>
-        
-        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-6 max-w-4xl mx-auto leading-tight">
-          We Help Properties Make a <span className="text-[#D4AF37]">Stronger First Impression.</span>
+
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
+          Stronger First Impressions for <span className="text-[#D4AF37]">Every Property.</span>
         </h1>
-        
-        <p className="text-lg sm:text-xl text-gray-300 max-w-3xl mx-auto mb-10 leading-relaxed font-light">
-          EstateMotion combines real estate storytelling, modern visual production and AI-assisted creative workflows to help property professionals present their listings in a more compelling way.
+
+        <p className="text-base sm:text-xl text-[#9CA3AF] max-w-3xl mx-auto leading-relaxed">
+          EstateMotion pairs real estate storytelling with modern AI motion workflows to turn standard listing photos and footage into 4K walkthroughs starting at $200 per property.
         </p>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
           <button
+            type="button"
             onClick={() => onNavigate('services')}
-            className="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#B89225] text-black font-semibold text-base shadow-xl shadow-[#D4AF37]/20 hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-2 group"
+            className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] text-[#0B0D10] font-bold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
           >
-            <span>Explore Our Services</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            <span>Explore Services</span>
+            <ArrowRight className="w-4 h-4" />
           </button>
-          
+
           <button
+            type="button"
             onClick={() => onOpenDemoModal()}
-            className="w-full sm:w-auto px-8 py-4 rounded-full bg-[#161920] border border-white/10 text-white font-medium text-base hover:bg-white/10 transition-colors flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#13161C] border border-white/15 text-white font-semibold text-sm hover:border-[#D4AF37] transition-colors cursor-pointer"
           >
-            <span>Get a Property Demo</span>
+            Get a Property Demo
           </button>
         </div>
       </section>
 
-      {/* CINEMATIC HERO IMAGE BANNER */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto mb-20">
-        <div className="rounded-3xl overflow-hidden border border-white/10 shadow-2xl relative h-80 sm:h-96">
-          <img
-            src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85"
-            alt="EstateMotion Property Visual Studio"
-            className="w-full h-full object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0B0D10] via-[#0B0D10]/40 to-transparent flex items-end p-8">
-            <div className="max-w-2xl">
-              <span className="text-xs font-bold text-[#D4AF37] uppercase tracking-widest block mb-1">Visual Excellence</span>
-              <p className="text-xl sm:text-2xl font-bold text-white">Cinematic Property Presentation for the Modern Real Estate Market.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. BRAND STORY SECTION */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto my-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-7 space-y-6">
-            <span className="text-[#D4AF37] text-xs font-bold uppercase tracking-widest block">The Shift to Visual Discovery</span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-white leading-tight">Why EstateMotion Exists</h2>
-            
-            <p className="text-gray-300 leading-relaxed text-base">
-              The real estate market has shifted permanently toward digital discovery. Homebuyers, vacation renters, land investors, and luxury buyers browse properties across listing portals, social feeds, and digital presentations long before taking a physical tour.
+      {/* 2. STUDIO STORY & STATS */}
+      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto my-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-[#13161C] p-6 sm:p-10 rounded-3xl border border-white/10">
+          <div className="lg:col-span-6 space-y-5">
+            <span className="text-[#D4AF37] text-xs font-bold uppercase tracking-widest block">
+              Built for Modern Discovery
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-bold text-white">Why EstateMotion Exists</h2>
+            <p className="text-[#9CA3AF] leading-relaxed text-sm sm:text-base">
+              Buyers and renters evaluate listings on screens before ever booking a showing. Static photos rarely show spatial flow, pool ambiance, or acreage scale. EstateMotion bridges that gap in 24 to 48 hours without costly multi-day production crews.
             </p>
-
-            <p className="text-gray-300 leading-relaxed text-base">
-              Standard static photography often fails to capture room flow, acreage scale, interior warmth, or architectural presence. EstateMotion was created to bridge this gap—combining motion storytelling, atmospheric lighting enhancements, and AI spatial synthesis to turn standard listing assets into engaging video walkthroughs and high-impact visual media.
-            </p>
-
-            <div className="grid grid-cols-2 gap-4 pt-4 border-t border-white/10">
-              <div className="bg-[#12151C] p-4 rounded-xl border border-white/5">
-                <span className="text-2xl font-bold text-[#D4AF37] block">90%+</span>
-                <span className="text-xs text-gray-400">Buyers search online first</span>
+            <div className="grid grid-cols-2 gap-4 pt-2">
+              <div className="bg-[#0B0D10] p-4 rounded-xl border border-white/10">
+                <span className="text-2xl font-bold text-[#D4AF37] block tabular-nums">$200</span>
+                <span className="text-xs text-[#9CA3AF]">Starting walkthrough per property</span>
               </div>
-              <div className="bg-[#12151C] p-4 rounded-xl border border-white/5">
-                <span className="text-2xl font-bold text-[#D4AF37] block">3x</span>
-                <span className="text-xs text-gray-400">Higher engagement on video listings</span>
+              <div className="bg-[#0B0D10] p-4 rounded-xl border border-white/10">
+                <span className="text-2xl font-bold text-[#D4AF37] block tabular-nums">24–48h</span>
+                <span className="text-xs text-[#9CA3AF]">Guaranteed turnaround</span>
               </div>
             </div>
           </div>
 
-          <div className="lg:col-span-5 relative">
-            <div className="rounded-2xl overflow-hidden border border-white/10 shadow-2xl relative">
+          <div className="lg:col-span-6">
+            <div className="rounded-2xl overflow-hidden border border-white/10 aspect-video bg-[#0B0D10]">
               <img
-                src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80"
-                alt="Real Estate Visual Studio Production"
-                className="w-full h-auto object-cover"
+                src={LOCAL_ASSETS.modernLivingStaged}
+                alt="EstateMotion Virtual Staging Studio"
+                className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-6">
-                <div className="text-xs text-gray-300">
-                  <span className="text-[#D4AF37] font-semibold block">Craft & Precision</span>
-                  Every frame is hand-refined for optimal lighting, spatial flow, and emotional impact.
-                </div>
-              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. MISSION & VISION SECTION */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto my-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          
-          <div className="bg-[#12151C] rounded-3xl p-8 sm:p-10 border border-white/10 relative overflow-hidden space-y-4">
-            <div className="w-12 h-12 rounded-xl bg-[#D4AF37]/10 flex items-center justify-center text-[#D4AF37] mb-2">
-              <Target className="w-6 h-6" />
-            </div>
-            <span className="text-xs font-bold text-[#D4AF37] uppercase tracking-widest block">Our Mission</span>
-            <h3 className="text-2xl font-bold text-white">Capture Attention & Communicate Value</h3>
-            <p className="text-gray-300 text-base leading-relaxed font-light">
-              Our mission is to help property professionals present their spaces, land and projects through modern visual storytelling that captures attention and communicates value clearly.
-            </p>
-          </div>
-
-          <div className="bg-[#12151C] rounded-3xl p-8 sm:p-10 border border-white/10 relative overflow-hidden space-y-4">
-            <div className="w-12 h-12 rounded-xl bg-[#D4AF37]/10 flex items-center justify-center text-[#D4AF37] mb-2">
-              <Compass className="w-6 h-6" />
-            </div>
-            <span className="text-xs font-bold text-[#D4AF37] uppercase tracking-widest block">Our Vision</span>
-            <h3 className="text-2xl font-bold text-white">The Trusted Creative Partner</h3>
-            <p className="text-gray-300 text-base leading-relaxed font-light">
-              To become a trusted creative partner for property professionals who want modern, cinematic and AI-assisted visual content for today's digital real estate market.
-            </p>
-          </div>
-
-        </div>
-      </section>
-
-      {/* 4. WHAT MAKES ESTATEMOTION DIFFERENT (6 VALUE CARDS) */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto my-20">
-        <div className="text-center mb-12">
-          <span className="text-[#D4AF37] text-xs font-bold uppercase tracking-widest block mb-2">Core Values</span>
-          <h2 className="text-3xl font-bold text-white">What Makes EstateMotion Different</h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {/* 3. CORE VALUES */}
+      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto my-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {valueCards.map((card, idx) => {
             const Icon = card.icon;
             return (
               <div
                 key={idx}
-                className="bg-[#12151C] p-8 rounded-2xl border border-white/10 hover:border-[#D4AF37]/40 transition-all duration-300 space-y-4 group"
+                className="bg-[#13161C] p-6 rounded-2xl border border-white/10 space-y-3"
               >
-                <div className="w-12 h-12 rounded-xl bg-[#161920] border border-white/10 flex items-center justify-center text-[#D4AF37] group-hover:scale-110 transition-transform">
-                  <Icon className="w-6 h-6" />
+                <div className="w-10 h-10 rounded-xl bg-[#0B0D10] border border-white/10 flex items-center justify-center text-[#D4AF37]">
+                  <Icon className="w-5 h-5" />
                 </div>
-                <h3 className="text-xl font-bold text-white">{card.title}</h3>
-                <p className="text-sm text-gray-300 leading-relaxed font-light">
-                  {card.description}
-                </p>
+                <h3 className="text-lg font-bold text-white">{card.title}</h3>
+                <p className="text-xs sm:text-sm text-[#9CA3AF] leading-relaxed">{card.description}</p>
               </div>
             );
           })}
         </div>
       </section>
 
-      {/* 5. AI + CREATIVE QUALITY SECTION */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto my-20">
-        <div className="bg-gradient-to-r from-[#141720] via-[#191D28] to-[#141720] rounded-3xl p-8 sm:p-12 border border-[#D4AF37]/30 shadow-2xl">
-          <div className="max-w-3xl">
-            <span className="text-xs font-bold text-[#D4AF37] uppercase tracking-widest block mb-2">Ethics & Quality Standard</span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-6">
-              Technology Is the Tool. <span className="text-[#D4AF37]">The Property Is the Story.</span>
-            </h2>
-            <p className="text-gray-300 text-base leading-relaxed mb-8">
-              While AI unlocks incredible efficiencies in virtual staging, motion interpolation, and sky enhancements, we maintain strict visual integrity and transparency standards across every deliverable:
-            </p>
-
-            <div className="space-y-4">
-              {aiPrinciples.map((principle, idx) => (
-                <div key={idx} className="flex items-start gap-3 bg-[#0B0D10]/60 p-4 rounded-xl border border-white/5">
-                  <CheckCircle2 className="w-5 h-5 text-[#D4AF37] shrink-0 mt-0.5" />
-                  <span className="text-sm text-gray-200 font-medium">{principle}</span>
-                </div>
-              ))}
-            </div>
+      {/* 4. VISUAL INTEGRITY STANDARD */}
+      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto my-16">
+        <div className="bg-[#13161C] rounded-3xl p-8 sm:p-10 border border-[#D4AF37]/30 space-y-6">
+          <div className="flex items-center gap-2 text-[#D4AF37] text-xs font-bold uppercase tracking-widest">
+            <ShieldCheck className="w-4 h-4" />
+            <span>Transparency Standard</span>
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-bold text-white">
+            Accurate Property Representation
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {aiPrinciples.map((principle, idx) => (
+              <div
+                key={idx}
+                className="flex items-start gap-3 bg-[#0B0D10] p-4 rounded-xl border border-white/10"
+              >
+                <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
+                <span className="text-xs sm:text-sm text-[#F3F4F6]">{principle}</span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
-
-      {/* 6. FINAL CALL TO ACTION */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto mt-20">
-        <div className="bg-[#12151C] rounded-3xl p-10 sm:p-16 border border-white/10 text-center relative overflow-hidden">
-          <div className="max-w-2xl mx-auto space-y-6">
-            <h2 className="text-3xl font-bold text-white">Ready to Elevate Your Listing Visuals?</h2>
-            <p className="text-gray-300 text-base font-light">
-              Request a property demo or speak with our visual media team about your upcoming property launch.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-              <button
-                onClick={() => onOpenDemoModal()}
-                className="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#B89225] text-black font-bold text-sm shadow-xl hover:scale-105 transition-all"
-              >
-                Get a Property Demo
-              </button>
-              <button
-                onClick={() => onNavigate('contact')}
-                className="w-full sm:w-auto px-8 py-4 rounded-full bg-[#161920] border border-white/10 text-white font-medium text-sm hover:bg-white/10 transition-colors"
-              >
-                Contact EstateMotion
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
     </div>
   );
 };
