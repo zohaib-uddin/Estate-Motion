@@ -322,7 +322,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
   };
 
   return (
-    <div className="pt-24 pb-20 bg-[#0B0D10] text-[#F3F4F6] min-h-screen">
+    <div className="pt-24 pb-20 bg-[#0B0D10]/74 text-[#F3F4F6] min-h-screen">
       <SEOHead
         title={config.seoTitle}
         description={config.metaDesc}

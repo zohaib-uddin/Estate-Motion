@@ -9,7 +9,7 @@ interface PrivacyPolicyPageProps {
 
 export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate }) => {
   return (
-    <div className="pt-24 pb-20 bg-[#0B0D10] text-[#F3F4F6] min-h-screen">
+    <div className="pt-24 pb-20 bg-[#0B0D10]/74 text-[#F3F4F6] min-h-screen">
       <SEOHead
         title="Privacy Policy | EstateMotion"
         description="EstateMotion Privacy Policy detailing how client inquiries, listing URLs, and property media files are handled and protected."

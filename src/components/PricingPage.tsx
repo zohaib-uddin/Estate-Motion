@@ -84,7 +84,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({ onNavigate, onOpenDemo
   };
 
   return (
-    <div className="pt-24 pb-20 bg-[#0B0D10] text-[#F3F4F6] min-h-screen">
+    <div className="pt-24 pb-20 bg-[#0B0D10]/78 text-[#F3F4F6] min-h-screen">
       <SEOHead
         title="Per-Property Pricing & Packages (From $200) | EstateMotion"
         description="Simple flat per-property pricing starting at $200/property for 4K walkthrough videos, $350/property for Cinematic Pro, and $550/property for Full Estate media suites."

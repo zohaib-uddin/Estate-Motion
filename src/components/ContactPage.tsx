@@ -179,7 +179,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
   };
 
   return (
-    <div className="pt-24 pb-20 bg-[#0B0D10] text-[#F3F4F6] min-h-screen">
+    <div className="pt-24 pb-20 bg-[#0B0D10]/78 text-[#F3F4F6] min-h-screen">
       <SEOHead
         title="Contact EstateMotion | Request Property Media & Custom Quote"
         description="Contact EstateMotion to book 4K property walkthroughs starting at $200/property, virtual staging, 3D floor plans, or aerial land tours."

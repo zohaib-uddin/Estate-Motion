@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { BackgroundTourBackdrop } from './components/BackgroundTourBackdrop';
 import { BeforeAfterSlider } from './components/BeforeAfterSlider';
 import { DemoShowcase } from './components/DemoShowcase';
 import { ServicesSection } from './components/ServicesSection';
@@ -23,87 +24,94 @@ import { TermsPage } from './components/TermsPage';
 import { DemoLandingPage } from './components/DemoLandingPage';
 import { NotFoundPage } from './components/NotFoundPage';
 import { Toast } from './components/Toast';
-import { ScrollToTop } from './components/ScrollToTop';
 import { MobileStickyCTA } from './components/MobileStickyCTA';
 import { SEOHead } from './components/SEOHead';
 import { NavTab, DemoProject } from './types';
 
+function resolvePathToRoute(pathname: string): { tab: NavTab; slug?: string } {
+  const clean = pathname.replace(/^\/+|\/+$/g, '').trim();
+  if (!clean || clean === 'home') {
+    return { tab: 'home' };
+  }
+
+  const parts = clean.split('/');
+  const primary = parts[0];
+  const secondary = parts[1];
+
+  if (primary === 'services') {
+    if (secondary) {
+      return SERVICE_DETAILS_MAP[secondary]
+        ? { tab: 'service-detail', slug: secondary }
+        : { tab: 'not-found' };
+    }
+    return { tab: 'services' };
+  }
+
+  if (primary === 'portfolio') {
+    if (secondary) {
+      const match = PORTFOLIO_PROJECTS.find((p) => p.slug === secondary);
+      return match ? { tab: 'project-detail', slug: secondary } : { tab: 'not-found' };
+    }
+    return { tab: 'portfolio' };
+  }
+
+  if (primary === 'demos') return { tab: 'demos' };
+  if (primary === 'pricing') return { tab: 'pricing' };
+  if (primary === 'about') return { tab: 'about' };
+  if (primary === 'contact') return { tab: 'contact' };
+  if (primary === 'privacy' || primary === 'privacy-policy') return { tab: 'privacy' };
+  if (primary === 'terms') return { tab: 'terms' };
+  if (primary === 'demo-landing') return { tab: 'demo-landing' };
+
+  return { tab: 'not-found' };
+}
+
+function buildPathForRoute(tab: NavTab, secondarySlug?: string): string {
+  if (tab === 'home') return '/';
+  if (tab === 'service-detail' && secondarySlug) return `/services/${secondarySlug}`;
+  if (tab === 'project-detail' && secondarySlug) return `/portfolio/${secondarySlug}`;
+  if (tab === 'privacy') return '/privacy-policy';
+  if (secondarySlug) return `/${tab}/${secondarySlug}`;
+  return `/${tab}`;
+}
+
 export default function App() {
-  const [activeTab, setActiveTab] = useState<NavTab>('home');
-  const [subSlug, setSubSlug] = useState<string | undefined>(undefined);
+  const [activeTab, setActiveTab] = useState<NavTab>(() => {
+    if (window.location.hash.startsWith('#/')) {
+      const legacyPath = window.location.hash.replace(/^#/, '');
+      return resolvePathToRoute(legacyPath).tab;
+    }
+    return resolvePathToRoute(window.location.pathname).tab;
+  });
+
+  const [subSlug, setSubSlug] = useState<string | undefined>(() => {
+    if (window.location.hash.startsWith('#/')) {
+      const legacyPath = window.location.hash.replace(/^#/, '');
+      return resolvePathToRoute(legacyPath).slug;
+    }
+    return resolvePathToRoute(window.location.pathname).slug;
+  });
+
   const [demoModalOpen, setDemoModalOpen] = useState(false);
   const [preselectedService, setPreselectedService] = useState<string | undefined>(undefined);
   const [preselectedPackage, setPreselectedPackage] = useState<string | undefined>(undefined);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   useEffect(() => {
-    const parseHash = () => {
-      const hash = window.location.hash.replace(/^#\/?/, '').trim();
-      if (!hash || hash === 'home') {
-        setActiveTab('home');
-        setSubSlug(undefined);
-        return;
-      }
+    // Normalize any legacy hash URL into a clean SEO path URL
+    if (window.location.hash.startsWith('#/')) {
+      const cleanLegacyPath = window.location.hash.replace(/^#/, '') || '/';
+      window.history.replaceState({}, '', cleanLegacyPath);
+    }
 
-      const parts = hash.split('/');
-      const primary = parts[0];
-      const secondary = parts[1];
-
-      if (primary === 'services') {
-        if (secondary) {
-          if (SERVICE_DETAILS_MAP[secondary]) {
-            setActiveTab('service-detail');
-            setSubSlug(secondary);
-          } else {
-            setActiveTab('not-found');
-          }
-        } else {
-          setActiveTab('services');
-          setSubSlug(undefined);
-        }
-      } else if (primary === 'portfolio') {
-        if (secondary) {
-          const match = PORTFOLIO_PROJECTS.find((p) => p.slug === secondary);
-          if (match) {
-            setActiveTab('project-detail');
-            setSubSlug(secondary);
-          } else {
-            setActiveTab('not-found');
-          }
-        } else {
-          setActiveTab('portfolio');
-          setSubSlug(undefined);
-        }
-      } else if (primary === 'demos') {
-        setActiveTab('demos');
-        setSubSlug(undefined);
-      } else if (primary === 'pricing') {
-        setActiveTab('pricing');
-        setSubSlug(undefined);
-      } else if (primary === 'about') {
-        setActiveTab('about');
-        setSubSlug(undefined);
-      } else if (primary === 'contact') {
-        setActiveTab('contact');
-        setSubSlug(undefined);
-      } else if (primary === 'privacy' || primary === 'privacy-policy') {
-        setActiveTab('privacy');
-        setSubSlug(undefined);
-      } else if (primary === 'terms') {
-        setActiveTab('terms');
-        setSubSlug(undefined);
-      } else if (primary === 'demo-landing') {
-        setActiveTab('demo-landing');
-        setSubSlug(undefined);
-      } else {
-        setActiveTab('not-found');
-        setSubSlug(undefined);
-      }
+    const handlePopState = () => {
+      const resolved = resolvePathToRoute(window.location.pathname);
+      setActiveTab(resolved.tab);
+      setSubSlug(resolved.slug);
     };
 
-    parseHash();
-    window.addEventListener('hashchange', parseHash);
-    return () => window.removeEventListener('hashchange', parseHash);
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
   const showToast = (msg: string) => {
@@ -132,18 +140,9 @@ export default function App() {
     setActiveTab(tab);
     setSubSlug(secondarySlug);
 
-    if (tab === 'home') {
-      window.location.hash = '';
-    } else if (tab === 'service-detail' && secondarySlug) {
-      window.location.hash = `#/services/${secondarySlug}`;
-    } else if (tab === 'project-detail' && secondarySlug) {
-      window.location.hash = `#/portfolio/${secondarySlug}`;
-    } else if (tab === 'privacy') {
-      window.location.hash = '#/privacy-policy';
-    } else if (secondarySlug) {
-      window.location.hash = `#/${tab}/${secondarySlug}`;
-    } else {
-      window.location.hash = `#/${tab}`;
+    const nextPath = buildPathForRoute(tab, secondarySlug);
+    if (window.location.pathname !== nextPath || window.location.hash) {
+      window.history.pushState({}, '', nextPath);
     }
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -153,11 +152,14 @@ export default function App() {
     <div className="min-h-screen bg-[#0B0D10] text-[#F3F4F6] font-['Plus_Jakarta_Sans',sans-serif] selection:bg-[#D4AF37]/30 selection:text-[#FFF8E7] antialiased relative overflow-x-clip">
       {activeTab === 'home' && (
         <SEOHead
-          title="EstateMotion | Real Estate Visual Media & AI Property Marketing"
+          title="EstateMotion | Real Estate Media & AI Property Marketing"
           description="EstateMotion creates 4K property walkthroughs starting at $200 per property, plus AI property videos, 3D floor plans, aerial land tours, and virtual staging."
           canonicalUrl="https://estatemotion.com/"
         />
       )}
+
+      {/* Continuous Ambient Luxury Walkthrough Backdrop while scrolling */}
+      <BackgroundTourBackdrop isHome={activeTab === 'home'} />
 
       <Navbar
         activeTab={
@@ -171,7 +173,7 @@ export default function App() {
         onOpenDemoModal={handleOpenDemoModal}
       />
 
-      <main id="main-content">
+      <main id="main-content" className="relative z-10">
         {activeTab === 'services' ? (
           <ServicesPage
             onOpenDemoModal={(service) => handleOpenDemoModal(service)}
@@ -232,48 +234,33 @@ export default function App() {
         ) : activeTab === 'not-found' ? (
           <NotFoundPage onNavigate={(tab) => handleTabChange(tab)} />
         ) : (
-          /* Concise, High-Impact Homepage Flow (8 sections) */
+          /* High-Impact Homepage Flow (8 sections with continuous tour backdrop) */
           <>
-            {/* 1. Scroll-Pinned 3D Architectural Estate & Drone Hero */}
             <Hero
               onOpenDemoModal={() => handleOpenDemoModal()}
               onExploreWork={() => handleTabChange('portfolio')}
             />
-
-            {/* 2. Interactive Virtual Staging & Day-to-Dusk Transformation */}
             <BeforeAfterSlider />
-
-            {/* 3. Interactive Expandable Video Demo Showcase */}
             <DemoShowcase onSelectProjectForDemo={handleSelectProjectForDemo} />
-
-            {/* 4. Core Real Estate Media & AI Services */}
             <ServicesSection
               onSelectService={(serviceTitle) => handleOpenDemoModal(serviceTitle)}
             />
-
-            {/* 5. 4-Step Production Workflow & Proof Metrics */}
             <HowItWorks onRequestDemo={() => handleOpenDemoModal()} />
-
-            {/* 6. Transparent Per-Property Pricing ($200 Base) */}
             <PricingSection
               onSelectPlanForDemo={(planName) => handleOpenDemoModal(planName)}
             />
-
-            {/* 7. FAQ Accordion */}
             <FaqSection />
-
-            {/* 8. Direct Inquiry Form */}
             <ContactSection />
           </>
         )}
       </main>
 
-      <Footer
-        onNavigate={(tab, slug) => handleTabChange(tab, slug)}
-        onOpenDemoModal={(service) => handleOpenDemoModal(service)}
-      />
-
-      <ScrollToTop />
+      <div className="relative z-10">
+        <Footer
+          onNavigate={(tab, slug) => handleTabChange(tab, slug)}
+          onOpenDemoModal={(service) => handleOpenDemoModal(service)}
+        />
+      </div>
 
       <MobileStickyCTA onOpenDemoModal={() => handleOpenDemoModal()} />
 

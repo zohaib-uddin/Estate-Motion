@@ -22,16 +22,17 @@ export const Navbar: React.FC<NavbarProps> = ({
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks: { id: NavTab; label: string }[] = [
-    { id: 'home', label: 'Home' },
-    { id: 'services', label: 'Services' },
-    { id: 'portfolio', label: 'Portfolio' },
-    { id: 'pricing', label: 'Pricing' },
-    { id: 'about', label: 'About' },
-    { id: 'contact', label: 'Contact' },
+  const navLinks: { id: NavTab; label: string; href: string }[] = [
+    { id: 'home', label: 'Home', href: '/' },
+    { id: 'services', label: 'Services', href: '/services' },
+    { id: 'portfolio', label: 'Portfolio', href: '/portfolio' },
+    { id: 'pricing', label: 'Pricing', href: '/pricing' },
+    { id: 'about', label: 'About', href: '/about' },
+    { id: 'contact', label: 'Contact', href: '/contact' },
   ];
 
-  const handleNavClick = (tabId: NavTab) => {
+  const handleNavClick = (tabId: NavTab, e?: React.MouseEvent) => {
+    if (e) e.preventDefault();
     setActiveTab(tabId);
     setMobileMenuOpen(false);
   };
@@ -40,50 +41,52 @@ export const Navbar: React.FC<NavbarProps> = ({
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
         isScrolled
-          ? 'bg-[#0B0D10]/95 border-b border-white/10 py-3.5'
-          : 'bg-gradient-to-b from-[#0B0D10]/90 via-[#0B0D10]/60 to-transparent py-4'
+          ? 'bg-[#0B0D10]/94 border-b border-white/10 py-3.5'
+          : 'bg-gradient-to-b from-[#0B0D10]/85 via-[#0B0D10]/45 to-transparent py-4'
       }`}
     >
-      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-8">
-        {/* Zone 1: Brand Wordmark pinned far left */}
-        <button
-          type="button"
-          onClick={() => handleNavClick('home')}
-          className="flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] rounded-lg"
+      <div className="w-full px-4 sm:px-6 lg:px-8 flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr] gap-4">
+        {/* Zone 1: Brand Wordmark pinned at far-left corner */}
+        <a
+          href="/"
+          onClick={(e) => handleNavClick('home', e)}
+          className="justify-self-start flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] rounded-lg"
         >
-          <span className="w-8 h-8 rounded-lg bg-[#13161C] border border-[#D4AF37]/40 flex items-center justify-center shrink-0">
+          <span className="w-8 h-8 rounded-lg bg-[#13161C] border border-[#D4AF37]/45 flex items-center justify-center shrink-0">
             <Play className="w-3.5 h-3.5 text-[#D4AF37] fill-[#D4AF37] ml-0.5" />
           </span>
           <span className="text-lg sm:text-xl font-bold tracking-tight text-white">
             Estate<span className="text-[#D4AF37]">Motion</span>
           </span>
-        </button>
+        </a>
 
-        {/* Zone 2 & 3: Right-aligned Navigation Links + Primary CTA */}
-        <div className="hidden md:flex items-center justify-end gap-8 ml-auto">
-          <nav aria-label="Primary Navigation" className="flex items-center gap-6">
-            {navLinks.map((link) => {
-              const isActive = activeTab === link.id;
-              return (
-                <button
-                  type="button"
-                  key={link.id}
-                  onClick={() => handleNavClick(link.id)}
-                  className={`relative py-1 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    isActive
-                      ? 'text-[#D4AF37]'
-                      : 'text-gray-300 hover:text-white'
-                  }`}
-                >
-                  {link.label}
-                  {isActive && (
-                    <span className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#D4AF37]" />
-                  )}
-                </button>
-              );
-            })}
-          </nav>
+        {/* Zone 2: Exact Horizontal Center Navigation Links */}
+        <nav
+          aria-label="Primary Navigation"
+          className="hidden md:flex items-center justify-self-center gap-5 lg:gap-7"
+        >
+          {navLinks.map((link) => {
+            const isActive = activeTab === link.id;
+            return (
+              <a
+                key={link.id}
+                href={link.href}
+                onClick={(e) => handleNavClick(link.id, e)}
+                className={`relative py-1 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  isActive ? 'text-[#D4AF37]' : 'text-gray-200 hover:text-white'
+                }`}
+              >
+                {link.label}
+                {isActive && (
+                  <span className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#D4AF37]" />
+                )}
+              </a>
+            );
+          })}
+        </nav>
 
+        {/* Zone 3: Primary CTA pinned at far-right corner */}
+        <div className="hidden md:flex justify-self-end items-center shrink-0">
           <button
             type="button"
             onClick={() => onOpenDemoModal()}
@@ -99,14 +102,14 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={() => onOpenDemoModal()}
-            className="px-3.5 py-2 rounded-lg bg-[#D4AF37] text-[#0B0D10] text-xs font-bold whitespace-nowrap cursor-pointer"
+            className="px-3.5 py-2 rounded-lg bg-[#D4AF37] text-[#0B0D10] text-xs font-bold whitespace-nowrap cursor-pointer min-h-[40px]"
           >
             Get Demo
           </button>
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="p-2 rounded-lg bg-[#13161C] border border-white/10 text-gray-200 hover:text-white cursor-pointer"
+            className="p-2.5 rounded-lg bg-[#13161C] border border-white/10 text-gray-200 hover:text-white cursor-pointer min-h-[40px] min-w-[40px] flex items-center justify-center"
             aria-label="Toggle navigation menu"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -116,13 +119,13 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#0B0D10] border-b border-white/10 px-4 pt-3 pb-5 mt-2 space-y-2">
+        <div className="md:hidden bg-[#0B0D10]/98 border-b border-white/10 px-4 pt-3 pb-5 mt-2 space-y-2">
           <div className="grid grid-cols-2 gap-2">
             {navLinks.map((link) => (
-              <button
-                type="button"
+              <a
                 key={link.id}
-                onClick={() => handleNavClick(link.id)}
+                href={link.href}
+                onClick={(e) => handleNavClick(link.id, e)}
                 className={`px-4 py-3 rounded-lg text-left text-sm font-medium transition-colors ${
                   activeTab === link.id
                     ? 'bg-[#D4AF37]/15 text-[#D4AF37] border border-[#D4AF37]/40'
@@ -130,7 +133,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }`}
               >
                 {link.label}
-              </button>
+              </a>
             ))}
           </div>
           <button

@@ -39,7 +39,7 @@ export const DemoLandingPage: React.FC<DemoLandingPageProps> = ({
   };
 
   return (
-    <div className="pt-24 pb-20 bg-[#0B0D10] text-[#F3F4F6] min-h-screen">
+    <div className="pt-24 pb-20 bg-[#0B0D10]/74 text-[#F3F4F6] min-h-screen">
       {/* Banner */}
       <div className="bg-[#13161C] border-b border-[#D4AF37]/30 py-3 px-4 text-center">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm">

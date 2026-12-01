@@ -11,7 +11,7 @@ export const MobileStickyCTA: React.FC<MobileStickyCTAProps> = ({ onOpenDemoModa
   if (dismissed) return null;
 
   return (
-    <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 px-3 py-2.5 bg-[#0B0D10]/95 border-t border-white/15 backdrop-blur-md flex items-center justify-between gap-2">
+    <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 px-3 py-2 bg-[#0B0D10]/96 border-t border-white/15 flex items-center justify-between gap-2">
       <button
         type="button"
         onClick={onOpenDemoModal}

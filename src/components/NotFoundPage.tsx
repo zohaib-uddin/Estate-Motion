@@ -8,7 +8,7 @@ interface NotFoundPageProps {
 
 export const NotFoundPage: React.FC<NotFoundPageProps> = ({ onNavigate }) => {
   return (
-    <div className="pt-28 pb-20 bg-[#0B0D10] text-[#F3F4F6] min-h-[80vh] flex items-center justify-center">
+    <div className="pt-28 pb-20 bg-[#0B0D10]/74 text-[#F3F4F6] min-h-[80vh] flex items-center justify-center">
       <div className="px-4 sm:px-6 lg:px-8 max-w-2xl mx-auto text-center space-y-6">
         <div className="w-16 h-16 rounded-2xl bg-[#13161C] border border-[#D4AF37]/30 flex items-center justify-center text-[#D4AF37] mx-auto">
           <Building2 className="w-8 h-8" />

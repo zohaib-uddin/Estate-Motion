@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'motion/react';
 import { PRICING_PLANS } from '../data/mockData';
 import { Check, Clock, ArrowRight } from 'lucide-react';
 
@@ -8,31 +9,42 @@ interface PricingSectionProps {
 
 export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlanForDemo }) => {
   return (
-    <section id="pricing" className="py-20 bg-[#0B0D10] border-t border-white/10">
+    <section id="pricing" className="py-16 sm:py-20 bg-[#0B0D10]/80 border-t border-white/10 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="text-center max-w-2xl mx-auto mb-12 space-y-3"
+        >
           <span className="text-xs font-semibold uppercase tracking-widest text-[#D4AF37] block">
             Per-Property Pricing
           </span>
           <h2
-            className="text-3xl sm:text-4xl font-bold text-white tracking-tight"
+            className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight"
             style={{ textWrap: 'balance' }}
           >
             Transparent Pricing <span className="text-[#D4AF37]">Per Property</span>
           </h2>
-          <p className="text-gray-400 text-sm sm:text-base">
+          <p className="text-gray-300 text-sm sm:text-base">
             No subscriptions or hidden fees. Start with a $200 Walkthrough or choose a complete property suite.
           </p>
-        </div>
+        </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10 items-stretch">
-          {PRICING_PLANS.map((plan) => (
-            <div
+          {PRICING_PLANS.map((plan, idx) => (
+            <motion.div
               key={plan.id}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+              whileHover={{ y: -4 }}
               className={`rounded-2xl p-6 sm:p-8 flex flex-col justify-between relative ${
                 plan.popular
-                  ? 'bg-[#13161C] border border-[#D4AF37]'
-                  : 'bg-[#13161C] border border-white/10'
+                  ? 'bg-[#13161C]/98 border border-[#D4AF37]'
+                  : 'bg-[#13161C]/95 border border-white/10'
               }`}
             >
               <div>
@@ -45,7 +57,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlanForD
                   )}
                 </div>
 
-                <p className="text-gray-400 text-xs leading-relaxed mb-6">
+                <p className="text-gray-300 text-xs leading-relaxed mb-6">
                   {plan.subtitle}
                 </p>
 
@@ -62,8 +74,8 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlanForD
                 </div>
 
                 <ul className="space-y-3 border-t border-white/10 pt-5 mb-8">
-                  {plan.features.map((feature, idx) => (
-                    <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-gray-300">
+                  {plan.features.map((feature, i) => (
+                    <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-gray-300">
                       <Check className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
                       <span className="leading-snug">{feature}</span>
                     </li>
@@ -83,17 +95,23 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlanForD
                 <span>{plan.ctaText}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
-            </div>
+            </motion.div>
           ))}
         </div>
 
         {/* Multi-Property Callout */}
-        <div className="p-6 sm:p-8 rounded-2xl bg-[#13161C] border border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          className="p-6 sm:p-8 rounded-2xl bg-[#13161C]/95 border border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+        >
           <div>
             <h3 className="text-lg font-bold text-white">
               Managing Multiple Properties or a Brokerage Team?
             </h3>
-            <p className="text-gray-400 text-xs sm:text-sm mt-1">
+            <p className="text-gray-300 text-xs sm:text-sm mt-1">
               Request custom volume rates for multi-listing brokerages, builders, and Airbnb portfolios.
             </p>
           </div>
@@ -105,7 +123,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlanForD
           >
             Request Multi-Property Quote
           </button>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

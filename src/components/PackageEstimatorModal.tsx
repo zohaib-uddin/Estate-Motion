@@ -165,7 +165,7 @@ export const PackageEstimatorModal: React.FC<PackageEstimatorModalProps> = ({
     try {
       const response = await submitLeadToServer({
         formType: isPackageBooking ? 'video_booking' : 'demo_request',
-        sourcePage: window.location.hash || 'home',
+        sourcePage: window.location.pathname || '/',
         sourceButton: initialService ? `Package/Service (${initialService})` : 'Get a Demo Modal',
         fullName: formData.name.trim(),
         email: formData.email.trim(),
@@ -193,7 +193,7 @@ export const PackageEstimatorModal: React.FC<PackageEstimatorModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#0B0D10]/92 overflow-y-auto">
       <div className="relative w-full max-w-3xl my-8 bg-[#13161C] rounded-3xl border border-white/15 overflow-hidden shadow-2xl">
         {/* Header */}
         <div className="p-6 bg-[#0B0D10] border-b border-white/10 flex items-center justify-between">

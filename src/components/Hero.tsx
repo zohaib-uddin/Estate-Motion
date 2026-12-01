@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Play, ChevronDown, ChevronRight } from 'lucide-react';
+import { ArrowRight, Play } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { HeroThreeScene } from './HeroThreeScene';
 
@@ -8,51 +8,74 @@ interface HeroProps {
   onExploreWork: () => void;
 }
 
-interface HeroChapter {
-  index: string;
-  label: string;
+interface TourChapter {
+  id: string;
+  start: number;
+  end: number;
   headline: string;
-  highlight: string;
-  description: string;
-  metric: string;
+  accent: string;
+  caption: string;
+  showSecondaryCta?: boolean;
 }
 
-const HERO_CHAPTERS: HeroChapter[] = [
+const TOUR_CHAPTERS: TourChapter[] = [
   {
-    index: '01',
-    label: 'Aerial Approach',
-    headline: 'Make Your Property',
-    highlight: 'Impossible to Ignore.',
-    description:
-      'Cinematic 4K property walkthroughs, AI virtual staging, and aerial tours built to turn passive online browsers into serious buyers.',
-    metric: 'Starting at $200 / property · 24–48h Delivery',
+    id: 'ny-skyline',
+    start: 0.0,
+    end: 0.14,
+    headline: 'New York Estates',
+    accent: 'In 4K Motion',
+    caption: 'Cinematic CGI & drone walkthroughs from $200',
+    showSecondaryCta: true,
   },
   {
-    index: '02',
-    label: '4K Walkthroughs',
-    headline: 'Fluid Drone & Steadicam',
-    highlight: 'Motion Synthesis.',
-    description:
-      'Turn existing listing photos or raw footage into continuous architectural tours with warm twilight grading and licensed scoring.',
-    metric: '403% More Inquiries on Video Listings',
+    id: 'garden-pool',
+    start: 0.14,
+    end: 0.25,
+    headline: 'Heated Pool',
+    accent: '& Manicured Lawn',
+    caption: 'Golden-hour drone sweep over private courtyard & terrace',
   },
   {
-    index: '03',
-    label: 'Virtual Staging',
-    headline: 'Vacant Rooms to',
-    highlight: 'Editorial Interiors.',
-    description:
-      'Day-to-dusk sky conversions and generative interior furnishing that preserve exact architectural lines while evoking lifestyle value.',
-    metric: '82% Higher Buyer Click-Through Rate',
+    id: 'parking-entry',
+    start: 0.25,
+    end: 0.36,
+    headline: 'Motor Court',
+    accent: '& Grand Entry',
+    caption: '3-car glass garage, driveway & double doors opening inside',
   },
   {
-    index: '04',
-    label: '3D & Social Reels',
-    headline: 'Every Format for',
-    highlight: 'MLS, Airbnb & Reels.',
-    description:
-      'Delivered in widescreen 16:9 for Zillow & MLS alongside 9:16 vertical reels engineered for Instagram, TikTok, and YouTube Shorts.',
-    metric: 'Full Commercial Usage Rights Included',
+    id: 'living-dining',
+    start: 0.36,
+    end: 0.54,
+    headline: 'Drawing Room',
+    accent: '& Formal Dining',
+    caption: 'Marble foyer, hearth fireplace & 10-seat chandelier hall',
+  },
+  {
+    id: 'chefs-kitchen',
+    start: 0.54,
+    end: 0.68,
+    headline: 'Chef’s Kitchen',
+    accent: '& Mezzanine',
+    caption: 'Calacatta waterfall island & grand staircase ascent',
+  },
+  {
+    id: 'suites-baths',
+    start: 0.68,
+    end: 0.87,
+    headline: '5 Bedrooms',
+    accent: '& 4 Spa Baths',
+    caption: 'Master soaking suite, rain showers & family wing',
+  },
+  {
+    id: 'terrace-finale',
+    start: 0.87,
+    end: 1.01,
+    headline: 'Terrace Exit',
+    accent: '& Skyline View',
+    caption: 'Full-estate 4K tours & social reels ready in 24–48h',
+    showSecondaryCta: true,
   },
 ];
 
@@ -93,162 +116,90 @@ export const Hero: React.FC<HeroProps> = ({ onOpenDemoModal, onExploreWork }) =>
     };
   }, []);
 
-  const activeStageIndex = Math.min(
-    HERO_CHAPTERS.length - 1,
-    Math.floor(scrollProgress * HERO_CHAPTERS.length)
-  );
-  const currentChapter = HERO_CHAPTERS[activeStageIndex];
+  const currentChapter =
+    TOUR_CHAPTERS.find((c) => scrollProgress >= c.start && scrollProgress < c.end) ||
+    TOUR_CHAPTERS[TOUR_CHAPTERS.length - 1];
 
-  const jumpToStage = (stageIndex: number) => {
-    const el = containerRef.current;
-    if (!el) return;
-    const scrollableDistance = el.offsetHeight - window.innerHeight;
-    const containerTop = el.offsetTop;
-    const targetFraction = (stageIndex + 0.15) / HERO_CHAPTERS.length;
-    const targetY = containerTop + scrollableDistance * Math.min(targetFraction, 0.96);
-    window.scrollTo({ top: targetY, behavior: 'smooth' });
-  };
-
-  const skipHeroToContent = () => {
-    const el = containerRef.current;
-    if (!el) return;
-    const targetY = el.offsetTop + el.offsetHeight - 40;
-    window.scrollTo({ top: targetY, behavior: 'smooth' });
-  };
+  // Smooth dissolve near end of hero so transition into ambient backdrop & next section feels unbroken
+  const exitVeilOpacity = Math.max(0, Math.min(1, (scrollProgress - 0.92) / 0.08)) * 0.55;
 
   return (
     <section
       ref={containerRef}
-      aria-label="EstateMotion 3D Property Showcase"
-      className="relative h-[260vh] md:h-[320vh] bg-[#0B0D10]"
+      aria-label="EstateMotion Continuous 3D New York Estate Tour"
+      className="relative h-[480vh] md:h-[580vh] bg-[#0B0D10]"
     >
-      {/* Sticky Full-Viewport 3D Stage */}
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between">
-        {/* Three.js Architectural Estate & Drone Scene */}
+      {/* Sticky Full-Viewport Real-Time 3D CGI Architectural Tour */}
+      <div className="sticky top-0 h-screen w-full overflow-hidden flex items-end">
         <HeroThreeScene progress={scrollProgress} />
 
-        {/* Foreground Content Overlay (Left-aligned editorial copy keeping 3D centerpiece unobstructed) */}
-        <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-10 pt-24 sm:pt-28 my-auto pointer-events-none">
-          <div className="max-w-xl lg:max-w-2xl space-y-5 pointer-events-auto">
+        {/* Smooth seamless exit blend as hero hands off to continuous page tour backdrop */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[#0B0D10] pointer-events-none transition-opacity duration-200"
+          style={{ opacity: exitVeilOpacity }}
+        />
+
+        {/* Soft bottom-edge dissolve into BeforeAfterSlider */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0B0D10] via-[#0B0D10]/35 to-transparent pointer-events-none"
+        />
+
+        {/* Minimal, Crystal-Clear Floating Typography */}
+        <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12 pb-20 md:pb-14 pointer-events-none">
+          <div className="max-w-lg pointer-events-auto">
             <AnimatePresence mode="wait">
               <motion.div
-                key={currentChapter.index}
-                initial={{ opacity: 0, y: 14 }}
+                key={currentChapter.id}
+                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                className="space-y-4"
+                transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+                className="space-y-2.5"
               >
-                <div className="flex items-center gap-3 text-xs tracking-widest uppercase text-[#D4AF37] font-semibold">
-                  <span className="tabular-nums">Chapter {currentChapter.index}</span>
-                  <span aria-hidden="true" className="text-white/30">·</span>
-                  <span>{currentChapter.label}</span>
-                </div>
-
                 <h1
-                  className="font-bold text-white tracking-tight leading-[1.06]"
-                  style={{ fontSize: 'clamp(2rem, 4.4vw, 3.9rem)', textWrap: 'balance' }}
+                  className="font-bold text-white tracking-tight leading-[1.03] drop-shadow-[0_2px_16px_rgba(0,0,0,0.92)]"
+                  style={{ fontSize: 'clamp(2.05rem, 4.4vw, 3.85rem)', textWrap: 'balance' }}
                 >
                   {currentChapter.headline}{' '}
-                  <span className="font-serif-editorial italic font-normal text-[#D4AF37] block sm:inline">
-                    {currentChapter.highlight}
+                  <span className="font-serif-editorial italic font-semibold text-[#E5C158] block sm:inline">
+                    {currentChapter.accent}
                   </span>
                 </h1>
 
-                <p className="text-sm sm:text-base lg:text-lg text-gray-300 leading-relaxed max-w-xl">
-                  {currentChapter.description}
-                </p>
-
-                <p className="text-xs sm:text-sm text-gray-400 font-medium tabular-nums">
-                  {currentChapter.metric}
+                <p className="text-sm sm:text-base text-white/95 font-medium drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]">
+                  {currentChapter.caption}
                 </p>
               </motion.div>
             </AnimatePresence>
 
-            {/* Primary & Secondary Actions */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+              className="flex flex-wrap items-center gap-3 pt-5"
+            >
               <button
                 type="button"
                 onClick={() => onOpenDemoModal('Property Walkthrough ($200)')}
-                className="px-6 py-3.5 rounded-lg bg-[#D4AF37] hover:bg-[#E5C158] text-[#0B0D10] font-bold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+                className="px-5 py-3 rounded-lg bg-[#D4AF37] hover:bg-[#E5C158] text-[#0B0D10] font-bold text-xs sm:text-sm transition-transform hover:scale-[1.02] flex items-center gap-2 cursor-pointer whitespace-nowrap shadow-xl"
               >
-                <span>Get a Property Demo</span>
+                <span>Get Property Demo</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
-              <button
-                type="button"
-                onClick={onExploreWork}
-                className="px-6 py-3.5 rounded-lg bg-[#13161C]/90 hover:bg-[#1C2029] text-white font-medium text-sm border border-white/15 transition-colors flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
-              >
-                <Play className="w-4 h-4 text-[#D4AF37] fill-[#D4AF37]" />
-                <span>Explore Portfolio</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom Compact Flight Progress & Chapter Dock (Single Horizontal Dock) */}
-        <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-10 pb-6 sm:pb-8">
-          <div className="bg-[#13161C]/90 border border-white/10 rounded-xl px-4 py-3 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
-            {/* Chapter Stepper Buttons */}
-            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-              {HERO_CHAPTERS.map((ch, idx) => {
-                const isActive = idx === activeStageIndex;
-                return (
-                  <button
-                    key={ch.index}
-                    type="button"
-                    onClick={() => jumpToStage(idx)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-1.5 ${
-                      isActive
-                        ? 'bg-[#D4AF37] text-[#0B0D10] font-semibold'
-                        : 'text-gray-400 hover:text-white hover:bg-white/5'
-                    }`}
-                  >
-                    <span className="font-mono tabular-nums">{ch.index}</span>
-                    <span className="hidden sm:inline">{ch.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Progress Bar & Next / Skip Controls */}
-            <div className="flex items-center justify-between md:justify-end gap-4">
-              <div className="flex items-center gap-2.5 flex-1 md:flex-initial">
-                <span className="text-[11px] text-gray-400 whitespace-nowrap hidden sm:inline">
-                  Scroll to Fly Over
-                </span>
-                <div className="w-24 sm:w-32 h-1.5 bg-white/10 rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-[#D4AF37] transition-transform duration-150 origin-left"
-                    style={{ transform: `scaleX(${Math.max(0.06, scrollProgress)})` }}
-                  />
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2 shrink-0">
-                {activeStageIndex < HERO_CHAPTERS.length - 1 ? (
-                  <button
-                    type="button"
-                    onClick={() => jumpToStage(activeStageIndex + 1)}
-                    className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-medium text-white flex items-center gap-1 cursor-pointer whitespace-nowrap"
-                  >
-                    <span>Next View</span>
-                    <ChevronRight className="w-3.5 h-3.5 text-[#D4AF37]" />
-                  </button>
-                ) : null}
-
+              {currentChapter.showSecondaryCta && (
                 <button
                   type="button"
-                  onClick={skipHeroToContent}
-                  className="px-3 py-1.5 rounded-lg text-xs font-medium text-gray-400 hover:text-[#D4AF37] flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                  onClick={onExploreWork}
+                  className="px-5 py-3 rounded-lg bg-[#0B0D10]/72 hover:bg-[#13161C]/90 text-white font-semibold text-xs sm:text-sm border border-white/25 transition-colors flex items-center gap-2 cursor-pointer whitespace-nowrap shadow-xl"
                 >
-                  <span>Explore Below</span>
-                  <ChevronDown className="w-3.5 h-3.5" />
+                  <Play className="w-3.5 h-3.5 text-[#D4AF37] fill-[#D4AF37]" />
+                  <span>Explore Portfolio</span>
                 </button>
-              </div>
-            </div>
+              )}
+            </motion.div>
           </div>
         </div>
       </div>

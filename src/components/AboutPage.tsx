@@ -49,7 +49,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenDemoModa
   ];
 
   return (
-    <div className="pt-24 pb-20 bg-[#0B0D10] text-[#F3F4F6] min-h-screen">
+    <div className="pt-24 pb-20 bg-[#0B0D10]/78 text-[#F3F4F6] min-h-screen">
       <SEOHead
         title="About EstateMotion | Real Estate Media & AI Visualization Studio"
         description="Learn how EstateMotion combines AI spatial synthesis and human creative direction to craft 4K property walkthroughs starting at $200/property."

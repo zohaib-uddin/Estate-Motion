@@ -57,7 +57,7 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
   }, [activeCategory, searchQuery]);
 
   return (
-    <div className="bg-[#0B0D10] text-white min-h-screen">
+    <div className="bg-[#0B0D10]/78 text-white min-h-screen">
       <SEOHead
         title="Real Estate Video & AI Portfolio | EstateMotion"
         description="Explore EstateMotion 4K property walkthroughs, AI virtual staging, aerial land boundary videos, and 3D property layouts."
@@ -83,7 +83,7 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
         totalCount={filteredProjects.length}
       />
 
-      <section className="py-12 bg-[#0B0D10]">
+      <section className="py-12 bg-[#0B0D10]/70">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {filteredProjects.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">

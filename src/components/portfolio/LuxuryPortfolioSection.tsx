@@ -7,7 +7,7 @@ interface LuxuryPortfolioSectionProps {
 
 export const LuxuryPortfolioSection: React.FC<LuxuryPortfolioSectionProps> = ({ onRequestDemo }) => {
   return (
-    <section className="py-24 bg-[#0B0D10] border-t border-white/10 relative overflow-hidden">
+    <section className="py-24 bg-[#0B0D10]/74 border-t border-white/10 relative overflow-hidden">
       
       {/* Background Subtle Gradient */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,#D4AF37_0%,transparent_40%)] opacity-5 pointer-events-none" />

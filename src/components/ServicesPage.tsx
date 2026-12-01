@@ -17,7 +17,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
   onNavigateTab,
 }) => {
   return (
-    <div className="bg-[#0B0D10] text-white min-h-screen">
+    <div className="bg-[#0B0D10]/78 text-white min-h-screen">
       <SEOHead
         title="Real Estate Video, Virtual Staging & 3D Services | EstateMotion"
         description="Explore EstateMotion real estate media services: 4K walkthrough videos from $200/property, virtual staging, 3D floor plans, aerial land tours, and social reels."

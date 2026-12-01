@@ -13,7 +13,7 @@ export const DemoLibrarySection: React.FC<DemoLibrarySectionProps> = ({ onReques
   const [theaterOpen, setTheaterOpen] = useState(false);
 
   return (
-    <section id="demos" className="py-20 bg-[#0B0D10] border-t border-white/10 relative">
+    <section id="demos" className="py-20 bg-[#0B0D10]/74 border-t border-white/10 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="text-center space-y-3 max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#13161C] border border-[#D4AF37]/30 text-[#D4AF37] text-xs font-bold uppercase tracking-wider">

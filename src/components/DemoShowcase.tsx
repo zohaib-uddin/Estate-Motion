@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'motion/react';
 import { DEMO_PROJECTS } from '../data/mockData';
 import { LOCAL_ASSETS } from '../data/assets';
 import { DemoProject } from '../types';
@@ -29,50 +30,61 @@ export const DemoShowcase: React.FC<DemoShowcaseProps> = ({ onSelectProjectForDe
   };
 
   return (
-    <section id="portfolio" className="py-20 bg-[#0B0D10] border-t border-white/10">
+    <section id="portfolio" className="py-16 sm:py-20 bg-[#0B0D10]/78 border-t border-white/10 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10"
+        >
           <div className="space-y-2">
             <span className="text-xs font-semibold uppercase tracking-widest text-[#D4AF37] block">
-              Demo Reel & Walkthroughs
+              Demo Reel &amp; Walkthroughs
             </span>
             <h2
-              className="text-3xl sm:text-4xl font-bold text-white tracking-tight"
+              className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight"
               style={{ textWrap: 'balance' }}
             >
               See What <span className="text-[#D4AF37]">EstateMotion</span> Produces
             </h2>
-            <p className="text-gray-400 text-sm sm:text-base max-w-2xl">
-              Click any property to launch the interactive 4K video player, toggle 16:9 or 9:16 social view, expand fullscreen, or test your own MP4 video.
+            <p className="text-gray-300 text-sm sm:text-base max-w-2xl">
+              Click any property to launch the interactive 4K video player, switch 16:9 or 9:16 social views, expand fullscreen, or test your own MP4 video.
             </p>
           </div>
 
           {/* Interactive Category Filter Tabs */}
-          <div className="flex flex-wrap items-center gap-1.5 bg-[#13161C] p-1 rounded-lg border border-white/10">
+          <div className="flex flex-wrap items-center gap-1.5 bg-[#13161C]/95 p-1 rounded-lg border border-white/10 self-start lg:self-auto">
             {categories.map((cat) => (
               <button
                 type="button"
                 key={cat}
                 onClick={() => setFilter(cat)}
-                className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap cursor-pointer min-h-[36px] ${
                   filter === cat
                     ? 'bg-[#D4AF37] text-[#0B0D10] font-semibold'
-                    : 'text-gray-400 hover:text-white'
+                    : 'text-gray-300 hover:text-white'
                 }`}
               >
                 {cat}
               </button>
             ))}
           </div>
-        </div>
+        </motion.div>
 
         {/* Project Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {filteredProjects.map((project) => (
-            <article
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {filteredProjects.map((project, idx) => (
+            <motion.article
               key={project.id}
-              className="group bg-[#13161C] rounded-xl overflow-hidden border border-white/10 hover:border-[#D4AF37]/40 transition-colors flex flex-col"
+              initial={{ opacity: 0, y: 22 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
+              whileHover={{ y: -4 }}
+              className="group bg-[#13161C]/95 rounded-xl overflow-hidden border border-white/10 hover:border-[#D4AF37]/50 transition-colors flex flex-col"
             >
               {/* Thumbnail */}
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-black">
@@ -81,12 +93,12 @@ export const DemoShowcase: React.FC<DemoShowcaseProps> = ({ onSelectProjectForDe
                   alt={project.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#13161C] via-transparent to-black/40" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#13161C] via-transparent to-black/35" />
 
                 <button
                   type="button"
                   onClick={() => openModal(project)}
-                  className="absolute inset-0 m-auto w-12 h-12 rounded-full bg-[#D4AF37] text-[#0B0D10] flex items-center justify-center shadow-xl group-hover:scale-105 transition-transform cursor-pointer"
+                  className="absolute inset-0 m-auto w-12 h-12 rounded-full bg-[#D4AF37] text-[#0B0D10] flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform cursor-pointer"
                   aria-label={`Play walkthrough for ${project.title}`}
                 >
                   <Play className="w-5 h-5 fill-[#0B0D10] ml-0.5" />
@@ -117,8 +129,8 @@ export const DemoShowcase: React.FC<DemoShowcaseProps> = ({ onSelectProjectForDe
                 </div>
 
                 <ul className="space-y-1.5 border-t border-white/10 pt-3">
-                  {project.highlights.slice(0, 2).map((item, idx) => (
-                    <li key={idx} className="flex items-center gap-2 text-xs text-gray-300">
+                  {project.highlights.slice(0, 2).map((item, i) => (
+                    <li key={i} className="flex items-center gap-2 text-xs text-gray-300">
                       <Check className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
                       <span className="truncate">{item}</span>
                     </li>
@@ -131,10 +143,10 @@ export const DemoShowcase: React.FC<DemoShowcaseProps> = ({ onSelectProjectForDe
                   className="w-full py-2.5 rounded-lg bg-[#0B0D10] hover:bg-[#D4AF37] hover:text-[#0B0D10] text-gray-200 text-xs font-semibold border border-white/10 hover:border-[#D4AF37] transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <Maximize2 className="w-3.5 h-3.5" />
-                  <span>Watch & Expand</span>
+                  <span>Watch &amp; Expand</span>
                 </button>
               </div>
-            </article>
+            </motion.article>
           ))}
         </div>
       </div>
@@ -142,7 +154,7 @@ export const DemoShowcase: React.FC<DemoShowcaseProps> = ({ onSelectProjectForDe
       {/* Interactive Expanded Video Theater Modal */}
       {activeVideoModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-[#0B0D10]/95 backdrop-blur-sm overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-[#0B0D10]/95 overflow-y-auto"
           onClick={() => setActiveVideoModal(null)}
         >
           <div
@@ -163,7 +175,6 @@ export const DemoShowcase: React.FC<DemoShowcaseProps> = ({ onSelectProjectForDe
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
-                {/* Format Switcher */}
                 <div className="flex items-center gap-1 bg-[#13161C] p-1 rounded-lg border border-white/10">
                   <button
                     type="button"
@@ -215,9 +226,9 @@ export const DemoShowcase: React.FC<DemoShowcaseProps> = ({ onSelectProjectForDe
                 highlights={activeVideoModal.highlights}
                 slides={[
                   activeVideoModal.thumbnail,
-                  LOCAL_ASSETS.modernLivingStaged,
-                  LOCAL_ASSETS.luxuryVillaTwilight,
-                  LOCAL_ASSETS.coastalAirbnbPool,
+                  LOCAL_ASSETS.mansionGrandInterior,
+                  LOCAL_ASSETS.mansionPoolSweep,
+                  LOCAL_ASSETS.mansionKitchenTerrace,
                 ]}
                 isExpandedModal
               />

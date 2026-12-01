@@ -9,7 +9,7 @@ interface TermsPageProps {
 
 export const TermsPage: React.FC<TermsPageProps> = ({ onNavigate }) => {
   return (
-    <div className="pt-24 pb-20 bg-[#0B0D10] text-[#F3F4F6] min-h-screen">
+    <div className="pt-24 pb-20 bg-[#0B0D10]/74 text-[#F3F4F6] min-h-screen">
       <SEOHead
         title="Terms & Conditions | EstateMotion"
         description="EstateMotion Terms & Conditions governing per-property media production, AI disclosure rules, turnaround estimates, and commercial licensing rights."

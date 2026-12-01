@@ -1,5 +1,5 @@
 import React from 'react';
-import { Play, ArrowUp } from 'lucide-react';
+import { Play } from 'lucide-react';
 import { NavTab } from '../types';
 
 interface FooterProps {
@@ -8,9 +8,16 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenDemoModal }) => {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const pageLinks: { id: NavTab; label: string; href: string }[] = [
+    { id: 'home', label: 'Home', href: '/' },
+    { id: 'services', label: 'Services', href: '/services' },
+    { id: 'portfolio', label: 'Portfolio', href: '/portfolio' },
+    { id: 'pricing', label: 'Pricing', href: '/pricing' },
+    { id: 'about', label: 'About', href: '/about' },
+    { id: 'contact', label: 'Contact', href: '/contact' },
+    { id: 'privacy', label: 'Privacy Policy', href: '/privacy-policy' },
+    { id: 'terms', label: 'Terms & Conditions', href: '/terms' },
+  ];
 
   const serviceSubLinks = [
     { label: 'Property Walkthroughs', slug: 'property-walkthroughs' },
@@ -22,19 +29,26 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenDemoModal }) =
   ];
 
   return (
-    <footer className="bg-[#0B0D10] border-t border-white/10 text-gray-400 pt-14 pb-10">
+    <footer className="bg-[#0B0D10]/95 border-t border-white/10 text-gray-400 pt-14 pb-24 md:pb-10">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-white/10">
           {/* Brand Column */}
           <div className="space-y-4">
-            <div className="flex items-center gap-2.5">
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('home');
+              }}
+              className="inline-flex items-center gap-2.5"
+            >
               <span className="w-8 h-8 rounded-lg bg-[#13161C] border border-[#D4AF37]/40 flex items-center justify-center">
                 <Play className="w-3.5 h-3.5 text-[#D4AF37] fill-[#D4AF37] ml-0.5" />
               </span>
               <span className="text-xl font-bold tracking-tight text-white">
                 Estate<span className="text-[#D4AF37]">Motion</span>
               </span>
-            </div>
+            </a>
 
             <p className="text-xs sm:text-sm text-gray-400 leading-relaxed max-w-xs">
               Cinematic 4K property walkthroughs, AI virtual staging, and aerial tours starting at $200 per property.
@@ -43,7 +57,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenDemoModal }) =
             <button
               type="button"
               onClick={() => onOpenDemoModal()}
-              className="px-4 py-2 rounded-lg bg-[#D4AF37] hover:bg-[#E5C158] text-[#0B0D10] text-xs font-bold transition-colors cursor-pointer"
+              className="px-4 py-2.5 rounded-lg bg-[#D4AF37] hover:bg-[#E5C158] text-[#0B0D10] text-xs font-bold transition-colors cursor-pointer"
             >
               Get a Property Demo
             </button>
@@ -55,24 +69,18 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenDemoModal }) =
               Pages & Legal
             </h4>
             <ul className="space-y-2.5 text-xs font-medium">
-              {[
-                { id: 'home', label: 'Home' },
-                { id: 'services', label: 'Services' },
-                { id: 'portfolio', label: 'Portfolio' },
-                { id: 'pricing', label: 'Pricing' },
-                { id: 'about', label: 'About' },
-                { id: 'contact', label: 'Contact' },
-                { id: 'privacy', label: 'Privacy Policy' },
-                { id: 'terms', label: 'Terms & Conditions' },
-              ].map((link) => (
+              {pageLinks.map((link) => (
                 <li key={link.id}>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate(link.id as NavTab)}
+                  <a
+                    href={link.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(link.id);
+                    }}
                     className="hover:text-[#D4AF37] transition-colors cursor-pointer"
                   >
                     {link.label}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -86,13 +94,16 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenDemoModal }) =
             <ul className="space-y-2.5 text-xs font-medium">
               {serviceSubLinks.map((item) => (
                 <li key={item.slug}>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('service-detail', item.slug)}
+                  <a
+                    href={`/services/${item.slug}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('service-detail', item.slug);
+                    }}
                     className="hover:text-[#D4AF37] transition-colors cursor-pointer text-left"
                   >
                     {item.label}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -133,15 +144,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenDemoModal }) =
         {/* Bottom Copyright Bar */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
           <div>© 2026 EstateMotion. All rights reserved.</div>
-          <button
-            type="button"
-            onClick={scrollToTop}
-            className="px-3 py-1.5 rounded-lg bg-[#13161C] border border-white/10 hover:border-[#D4AF37]/50 text-gray-300 hover:text-[#D4AF37] transition-colors cursor-pointer flex items-center gap-1.5"
-            aria-label="Scroll back to top"
-          >
-            <span>Back to Top</span>
-            <ArrowUp className="w-3.5 h-3.5" />
-          </button>
+          <div>Real Estate Visual Media &amp; AI Property Visualization</div>
         </div>
       </div>
     </footer>

@@ -12,7 +12,7 @@ export const FeaturedProjectCard: React.FC<FeaturedProjectCardProps> = ({
   onViewProject,
 }) => {
   return (
-    <section className="py-8 bg-[#0B0D10]">
+    <section className="py-8 bg-[#0B0D10]/72">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Featured Section Header */}

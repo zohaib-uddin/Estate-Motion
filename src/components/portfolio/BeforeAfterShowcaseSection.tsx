@@ -13,7 +13,7 @@ export const BeforeAfterShowcaseSection: React.FC<BeforeAfterShowcaseSectionProp
   const activePair = BEFORE_AFTER_PAIRS[activeTab];
 
   return (
-    <section className="py-20 bg-[#0B0D10] border-t border-white/10 relative">
+    <section className="py-20 bg-[#0B0D10]/74 border-t border-white/10 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* Section Header */}

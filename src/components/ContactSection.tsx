@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Mail, Clock, ShieldCheck, Send, CheckCircle2, MessageSquare, AlertCircle } from 'lucide-react';
+import { motion } from 'motion/react';
+import { Mail, Clock, ShieldCheck, Send, CheckCircle2, AlertCircle } from 'lucide-react';
 import {
   validateFullName,
   validateEmail,
@@ -26,7 +27,7 @@ export const ContactSection: React.FC = () => {
     const nextErrors: Record<string, string> = {};
     const nameErr = validateFullName(formData.name);
     const emailErr = validateEmail(formData.email);
-    const phoneErr = validatePhone(formData.phone, false); // Optional on quick contact form
+    const phoneErr = validatePhone(formData.phone, false);
     const msgErr = validateRequiredText(formData.message, 'Project message', 10);
 
     if (nameErr) nextErrors.name = nameErr;
@@ -47,7 +48,7 @@ export const ContactSection: React.FC = () => {
     try {
       const response = await submitLeadToServer({
         formType: 'contact_inquiry',
-        sourcePage: 'home',
+        sourcePage: window.location.pathname || '/',
         sourceButton: 'Homepage Direct Contact Form',
         fullName: formData.name.trim(),
         email: formData.email.trim(),
@@ -64,66 +65,77 @@ export const ContactSection: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-20 lg:py-24 bg-[#0B0D10] relative border-t border-white/10">
+    <section id="contact" className="py-16 sm:py-20 lg:py-24 bg-[#0B0D10]/82 relative border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
           {/* Left Agency Contact Info */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#13161C] border border-[#D4AF37]/30 text-[#D4AF37] text-xs font-semibold uppercase tracking-wider">
-              <MessageSquare className="w-3.5 h-3.5" />
-              <span>Direct Agency Contact</span>
-            </div>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 space-y-6"
+          >
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#D4AF37] block">
+              Direct Agency Contact
+            </span>
 
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
               Let&apos;s Discuss Your <span className="text-[#D4AF37]">Property</span>
             </h2>
 
-            <p className="text-[#9CA3AF] text-sm leading-relaxed">
+            <p className="text-gray-300 text-sm leading-relaxed">
               Have an active listing, upcoming luxury build, or short-term rental? Message our production team directly for a custom walkthrough quote starting at $200/property.
             </p>
 
             <div className="space-y-3 pt-2">
-              <div className="p-4 rounded-2xl bg-[#13161C] border border-white/10 flex items-center gap-4">
+              <div className="p-4 rounded-2xl bg-[#13161C]/95 border border-white/10 flex items-center gap-4">
                 <div className="w-10 h-10 rounded-xl bg-[#0B0D10] border border-white/10 flex items-center justify-center text-[#D4AF37]">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-xs text-[#9CA3AF] block font-semibold">Direct Agency Email</span>
+                  <span className="text-xs text-gray-400 block font-semibold">Direct Agency Email</span>
                   <span className="text-sm font-bold text-white">contact@estatemotion.com</span>
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#13161C] border border-white/10 flex items-center gap-4">
+              <div className="p-4 rounded-2xl bg-[#13161C]/95 border border-white/10 flex items-center gap-4">
                 <div className="w-10 h-10 rounded-xl bg-[#0B0D10] border border-white/10 flex items-center justify-center text-[#D4AF37]">
                   <Clock className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-xs text-[#9CA3AF] block font-semibold">Turnaround Guarantee</span>
+                  <span className="text-xs text-gray-400 block font-semibold">Turnaround Guarantee</span>
                   <span className="text-sm font-bold text-white">24 to 48 Hours Nationwide</span>
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#13161C] border border-white/10 flex items-center gap-4">
+              <div className="p-4 rounded-2xl bg-[#13161C]/95 border border-white/10 flex items-center gap-4">
                 <div className="w-10 h-10 rounded-xl bg-[#0B0D10] border border-white/10 flex items-center justify-center text-[#D4AF37]">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-xs text-[#9CA3AF] block font-semibold">Commercial Rights</span>
-                  <span className="text-sm font-bold text-white">Full MLS, Zillow & Social License</span>
+                  <span className="text-xs text-gray-400 block font-semibold">Commercial Rights</span>
+                  <span className="text-sm font-bold text-white">Full MLS, Zillow &amp; Social License</span>
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* Right Form */}
-          <div className="lg:col-span-7 bg-[#13161C] rounded-3xl border border-white/10 p-6 sm:p-8 shadow-2xl">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7 bg-[#13161C]/95 rounded-3xl border border-white/10 p-6 sm:p-8 shadow-2xl"
+          >
             {submittedId ? (
               <div className="py-12 text-center space-y-4">
                 <div className="w-14 h-14 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37] text-[#D4AF37] flex items-center justify-center mx-auto">
                   <CheckCircle2 className="w-7 h-7" />
                 </div>
                 <h3 className="text-2xl font-bold text-white">Message Sent Successfully</h3>
-                <p className="text-[#9CA3AF] text-sm max-w-md mx-auto">
+                <p className="text-gray-300 text-sm max-w-md mx-auto">
                   Thank you for contacting EstateMotion. Reference ID:{' '}
                   <span className="text-white font-mono">{submittedId}</span>.
                 </p>
@@ -208,7 +220,7 @@ export const ContactSection: React.FC = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-semibold text-[#F3F4F6] mb-1">
-                      Phone Number <span className="text-[#9CA3AF] font-normal">(Optional)</span>
+                      Phone Number <span className="text-gray-400 font-normal">(Optional)</span>
                     </label>
                     <input
                       type="tel"
@@ -289,7 +301,7 @@ export const ContactSection: React.FC = () => {
                 </button>
               </form>
             )}
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

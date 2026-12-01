@@ -13,13 +13,18 @@ export interface SEOProps {
 export const SEOHead: React.FC<SEOProps> = ({
   title,
   description,
-  canonicalUrl = 'https://estatemotion.com/',
+  canonicalUrl,
   ogType = 'website',
-  ogImage = LOCAL_ASSETS.luxuryVillaTwilight,
+  ogImage = LOCAL_ASSETS.mansionAerialApproach,
   jsonLd,
 }) => {
   useEffect(() => {
     document.title = title;
+
+    const currentPath = window.location.pathname || '/';
+    const resolvedCanonical =
+      canonicalUrl ||
+      `https://estatemotion.com${currentPath === '/' ? '/' : currentPath}`;
 
     const setMetaTag = (
       selector: string,
@@ -46,7 +51,7 @@ export const SEOHead: React.FC<SEOProps> = ({
     setMetaTag('meta[property="og:title"]', 'property', 'og:title', title);
     setMetaTag('meta[property="og:description"]', 'property', 'og:description', description);
     setMetaTag('meta[property="og:type"]', 'property', 'og:type', ogType);
-    setMetaTag('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+    setMetaTag('meta[property="og:url"]', 'property', 'og:url', resolvedCanonical);
     setMetaTag('meta[property="og:image"]', 'property', 'og:image', resolvedOgImage);
 
     setMetaTag('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image');
@@ -60,13 +65,14 @@ export const SEOHead: React.FC<SEOProps> = ({
       canonicalLink.setAttribute('rel', 'canonical');
       document.head.appendChild(canonicalLink);
     }
-    canonicalLink.setAttribute('href', canonicalUrl);
+    canonicalLink.setAttribute('href', resolvedCanonical);
 
     const defaultJsonLd = {
       '@context': 'https://schema.org',
       '@type': 'ProfessionalService',
       name: 'EstateMotion',
-      url: 'https://estatemotion.com/',
+      url: resolvedCanonical,
+      image: resolvedOgImage,
       description:
         'Real estate visual media and AI property visualization agency providing 4K walkthrough videos, virtual staging, 3D floor plans, and aerial land tours starting at $200 per property.',
       priceRange: '$200 - $550 per property',

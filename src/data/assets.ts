@@ -5,6 +5,12 @@ import daylightVillaBefore from '../assets/images/daylight_villa_before_17957924
 import aerialRanchLand from '../assets/images/aerial_ranch_land_1795792415078.jpg';
 import coastalAirbnbPool from '../assets/images/coastal_airbnb_pool_1795792416317.jpg';
 
+import mansionAerialApproach from '../assets/images/mansion_aerial_approach_1796068425598.jpg';
+import mansionPoolSweep from '../assets/images/mansion_pool_sweep_1796068426097.jpg';
+import mansionGrandInterior from '../assets/images/mansion_grand_interior_1796068426387.jpg';
+import mansionKitchenTerrace from '../assets/images/mansion_kitchen_terrace_1796068427162.jpg';
+import mansionSkylineTwilight from '../assets/images/mansion_skyline_twilight_1796068427589.jpg';
+
 export const LOCAL_ASSETS = {
   luxuryVillaTwilight,
   modernLivingStaged,
@@ -12,4 +18,17 @@ export const LOCAL_ASSETS = {
   daylightVillaBefore,
   aerialRanchLand,
   coastalAirbnbPool,
+  mansionAerialApproach,
+  mansionPoolSweep,
+  mansionGrandInterior,
+  mansionKitchenTerrace,
+  mansionSkylineTwilight,
 };
+
+export const MANSION_TOUR_FRAMES = [
+  mansionAerialApproach,
+  mansionPoolSweep,
+  mansionGrandInterior,
+  mansionKitchenTerrace,
+  mansionSkylineTwilight,
+];

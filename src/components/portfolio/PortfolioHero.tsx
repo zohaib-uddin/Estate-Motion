@@ -1,6 +1,5 @@
 import React from 'react';
 import { Sparkles, ArrowRight, Layers } from 'lucide-react';
-import { LOCAL_ASSETS } from '../../data/assets';
 
 interface PortfolioHeroProps {
   onRequestDemo: () => void;
@@ -12,14 +11,9 @@ export const PortfolioHero: React.FC<PortfolioHeroProps> = ({
   onViewServices,
 }) => {
   return (
-    <div className="relative pt-32 pb-20 lg:pt-40 lg:pb-24 flex items-center justify-center bg-[#0B0D10] overflow-hidden border-b border-white/10">
-      <div className="absolute inset-0 z-0">
-        <img
-          src={LOCAL_ASSETS.luxuryVillaTwilight}
-          alt="EstateMotion Property Portfolio Showcase"
-          className="w-full h-full object-cover opacity-20"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0B0D10] via-[#0B0D10]/85 to-[#0B0D10]/60" />
+    <div className="relative pt-32 pb-20 lg:pt-40 lg:pb-24 flex items-center justify-center bg-[#0B0D10]/68 overflow-hidden border-b border-white/10">
+      <div className="absolute inset-0 z-0 pointer-events-none">
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0B0D10]/80 via-[#0B0D10]/55 to-[#0B0D10]/70" />
       </div>
 
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-7">

@@ -7,7 +7,7 @@ interface AudienceShowcasesProps {
 
 export const AudienceShowcases: React.FC<AudienceShowcasesProps> = ({ onRequestDemo }) => {
   return (
-    <div className="space-y-20 py-16 bg-[#0B0D10] border-t border-white/10">
+    <div className="space-y-20 py-16 bg-[#0B0D10]/72 border-t border-white/10">
 
       {/* Target Audiences Grid */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">

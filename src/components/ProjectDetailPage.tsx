@@ -43,7 +43,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
   };
 
   return (
-    <div className="pt-24 pb-20 bg-[#0B0D10] text-[#F3F4F6] min-h-screen">
+    <div className="pt-24 pb-20 bg-[#0B0D10]/74 text-[#F3F4F6] min-h-screen">
       <SEOHead
         title={`${project.title} | EstateMotion Portfolio`}
         description={project.shortDesc}
