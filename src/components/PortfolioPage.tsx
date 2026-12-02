@@ -20,41 +20,25 @@ interface PortfolioPageProps {
   onNavigateTab: (tabId: NavTab, subSlug?: string) => void;
 }
 
-const CATEGORIES = [
-  'All',
-  'Luxury',
-  'Airbnb',
-  'Land',
-  'AI Visuals',
-  '3D',
-  'Virtual Staging',
-];
-
 export const PortfolioPage: React.FC<PortfolioPageProps> = ({
   onOpenDemoModal,
   onNavigateTab,
 }) => {
-  const [activeCategory, setActiveCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null);
 
   const filteredProjects = useMemo(() => {
     return PORTFOLIO_PROJECTS.filter((proj) => {
-      const matchesCategory =
-        activeCategory === 'All' ||
-        proj.categoryGroup === activeCategory ||
-        proj.category.toLowerCase().includes(activeCategory.toLowerCase());
-
-      const matchesSearch =
-        !searchQuery ||
-        proj.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        proj.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        proj.serviceUsed.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        proj.tags.some((t) => t.toLowerCase().includes(searchQuery.toLowerCase()));
-
-      return matchesCategory && matchesSearch;
+      if (!searchQuery) return true;
+      const q = searchQuery.toLowerCase();
+      return (
+        proj.title.toLowerCase().includes(q) ||
+        proj.category.toLowerCase().includes(q) ||
+        proj.serviceUsed.toLowerCase().includes(q) ||
+        proj.tags.some((t) => t.toLowerCase().includes(q))
+      );
     });
-  }, [activeCategory, searchQuery]);
+  }, [searchQuery]);
 
   return (
     <div className="bg-[#0B0D10]/78 text-white min-h-screen">
@@ -75,9 +59,6 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
       />
 
       <PortfolioFilter
-        categories={CATEGORIES}
-        activeCategory={activeCategory}
-        onSelectCategory={(cat) => setActiveCategory(cat)}
         searchQuery={searchQuery}
         onSearchChange={(q) => setSearchQuery(q)}
         totalCount={filteredProjects.length}
@@ -98,17 +79,14 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
           ) : (
             <div className="py-16 text-center bg-[#13161C] rounded-2xl border border-white/10 space-y-3">
               <p className="text-[#9CA3AF] text-base">
-                No projects matched "<strong className="text-white">{searchQuery || activeCategory}</strong>".
+                No projects matched "<strong className="text-white">{searchQuery}</strong>".
               </p>
               <button
                 type="button"
-                onClick={() => {
-                  setActiveCategory('All');
-                  setSearchQuery('');
-                }}
+                onClick={() => setSearchQuery('')}
                 className="px-4 py-2 rounded-xl bg-[#D4AF37] text-[#0B0D10] text-xs font-bold cursor-pointer"
               >
-                Reset Filters
+                Reset Search
               </button>
             </div>
           )}

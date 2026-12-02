@@ -3,6 +3,7 @@ import {
   Video, Sparkles, Compass, Box, Image as ImageIcon, Layers, Smartphone, Sliders,
   CheckCircle2, ArrowRight, Play, AlertCircle, Eye, ShieldCheck, X, Clapperboard
 } from 'lucide-react';
+import { CinematicVideoPlayer } from './CinematicVideoPlayer';
 
 interface DetailedServicesListProps {
   onRequestDemo: (serviceName?: string) => void;
@@ -817,30 +818,41 @@ export const DetailedServicesList: React.FC<DetailedServicesListProps> = ({ onRe
 
       {/* Video Modal Preview */}
       {previewVideo && (
-        <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="relative w-full max-w-3xl rounded-2xl bg-[#0F1115] border border-white/15 overflow-hidden shadow-2xl space-y-4 p-4">
-            <div className="flex items-center justify-between pb-2 border-b border-white/10">
-              <h3 className="text-base font-bold text-white font-serif">{previewVideo.title}</h3>
+        <div
+          className="fixed inset-0 z-[60] bg-black/92 backdrop-blur-md flex items-center justify-center px-3 sm:px-6 pt-20 pb-20 md:pt-24 md:pb-12"
+          onClick={() => setPreviewVideo(null)}
+          onContextMenu={(e) => e.preventDefault()}
+        >
+          <div
+            className="relative w-full max-w-3xl max-h-full flex flex-col rounded-2xl bg-[#0F1115] border border-[#D4AF37]/30 overflow-hidden shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="shrink-0 px-4 py-3 flex items-center justify-between border-b border-white/10 bg-[#0B0D10]">
+              <h3 className="text-base font-bold text-white font-serif truncate">{previewVideo.title}</h3>
               <button
+                type="button"
                 onClick={() => setPreviewVideo(null)}
-                className="p-1.5 rounded-full bg-[#161920] text-gray-300 hover:text-white border border-white/10 cursor-pointer"
+                className="p-2 rounded-lg bg-[#161920] text-gray-200 hover:bg-[#D4AF37] hover:text-black border border-white/10 cursor-pointer transition-colors"
+                aria-label="Close video preview"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="aspect-video bg-black rounded-xl overflow-hidden">
-              <video
-                src={previewVideo.videoUrl}
-                controls
+            <div className="flex-1 overflow-y-auto em-modal-scroll p-3 sm:p-4">
+              <CinematicVideoPlayer
+                title={previewVideo.title}
+                poster={previewVideo.poster}
                 autoPlay
-                className="w-full h-full object-cover"
+                initialMuted={false}
+                isExpandedModal
               />
             </div>
 
-            <div className="flex items-center justify-between text-xs text-gray-400">
-              <span>EstateMotion Production Quality Demo</span>
+            <div className="shrink-0 px-4 py-3 border-t border-white/10 bg-[#0B0D10] flex items-center justify-between text-xs text-gray-400">
+              <span>EstateMotion Production Quality</span>
               <button
+                type="button"
                 onClick={() => {
                   setPreviewVideo(null);
                   onRequestDemo(previewVideo.title);

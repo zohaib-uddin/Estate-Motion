@@ -8,6 +8,7 @@ import { ServicesSection } from './components/ServicesSection';
 import { HowItWorks } from './components/HowItWorks';
 import { PricingSection } from './components/PricingSection';
 import { FaqSection } from './components/FaqSection';
+import { TestimonialSection } from './components/TestimonialSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { PackageEstimatorModal } from './components/PackageEstimatorModal';
@@ -27,6 +28,7 @@ import { Toast } from './components/Toast';
 import { MobileStickyCTA } from './components/MobileStickyCTA';
 import { SEOHead } from './components/SEOHead';
 import { NavTab, DemoProject } from './types';
+import { warmAndCacheVideoAssets } from './utils/videoCache';
 
 function resolvePathToRoute(pathname: string): { tab: NavTab; slug?: string } {
   const clean = pathname.replace(/^\/+|\/+$/g, '').trim();
@@ -110,8 +112,21 @@ export default function App() {
       setSubSlug(resolved.slug);
     };
 
+    warmAndCacheVideoAssets();
+
+    const handleGlobalMediaProtection = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && (target.tagName === 'VIDEO' || target.tagName === 'IMG' || target.closest('.protected-media'))) {
+        e.preventDefault();
+      }
+    };
+
     window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    document.addEventListener('contextmenu', handleGlobalMediaProtection);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      document.removeEventListener('contextmenu', handleGlobalMediaProtection);
+    };
   }, []);
 
   const showToast = (msg: string) => {
@@ -249,6 +264,7 @@ export default function App() {
             <PricingSection
               onSelectPlanForDemo={(planName) => handleOpenDemoModal(planName)}
             />
+            <TestimonialSection onRequestDemo={() => handleOpenDemoModal()} />
             <FaqSection />
             <ContactSection />
           </>

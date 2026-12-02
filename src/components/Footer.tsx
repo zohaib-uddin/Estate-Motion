@@ -1,6 +1,6 @@
 import React from 'react';
-import { Play } from 'lucide-react';
 import { NavTab } from '../types';
+import { EstateMotionLogo } from './EstateMotionLogo';
 
 interface FooterProps {
   onNavigate: (tab: NavTab, subSlug?: string) => void;
@@ -40,14 +40,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenDemoModal }) =
                 e.preventDefault();
                 onNavigate('home');
               }}
-              className="inline-flex items-center gap-2.5"
+              className="inline-flex items-center"
             >
-              <span className="w-8 h-8 rounded-lg bg-[#13161C] border border-[#D4AF37]/40 flex items-center justify-center">
-                <Play className="w-3.5 h-3.5 text-[#D4AF37] fill-[#D4AF37] ml-0.5" />
-              </span>
-              <span className="text-xl font-bold tracking-tight text-white">
-                Estate<span className="text-[#D4AF37]">Motion</span>
-              </span>
+              <EstateMotionLogo variant="footer" />
             </a>
 
             <p className="text-xs sm:text-sm text-gray-400 leading-relaxed max-w-xs">

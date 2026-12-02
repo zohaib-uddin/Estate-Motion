@@ -11,6 +11,11 @@ import mansionGrandInterior from '../assets/images/mansion_grand_interior_179606
 import mansionKitchenTerrace from '../assets/images/mansion_kitchen_terrace_1796068427162.jpg';
 import mansionSkylineTwilight from '../assets/images/mansion_skyline_twilight_1796068427589.jpg';
 
+import reviewerAgentMarcus from '../assets/images/reviewer_agent_marcus_1796245228909.jpg';
+import reviewerJuniorAgent from '../assets/images/reviewer_junior_agent_1796245229634.jpg';
+import reviewerPropertySeller from '../assets/images/reviewer_property_seller_1796245229295.jpg';
+import reviewerHomeBuyer from '../assets/images/reviewer_home_buyer_1796245230092.jpg';
+
 export const LOCAL_ASSETS = {
   luxuryVillaTwilight,
   modernLivingStaged,
@@ -23,6 +28,10 @@ export const LOCAL_ASSETS = {
   mansionGrandInterior,
   mansionKitchenTerrace,
   mansionSkylineTwilight,
+  reviewerAgentMarcus,
+  reviewerJuniorAgent,
+  reviewerPropertySeller,
+  reviewerHomeBuyer,
 };
 
 export const MANSION_TOUR_FRAMES = [

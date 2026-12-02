@@ -306,7 +306,13 @@ export const DEMO_PROJECTS: DemoProject[] = [
     serviceUsed: 'Property Walkthrough ($200)',
     thumbnail: LOCAL_ASSETS.luxuryVillaTwilight,
     sqft: '6,400 sq ft',
-    highlights: ['4K Interior & Pool Transitions', 'Twilight Window Glow', 'Licensed Soundtrack & Lower Thirds'],
+    highlights: [
+      '4K Interior & Pool Transitions',
+      'Twilight Window Glow',
+      'Licensed Sound & Background Music',
+      'Smooth Steadicam Motion Animation',
+      'Desktop, Tablet & Mobile Device Ready',
+    ],
     isDemoBadge: true,
   },
   {
@@ -317,7 +323,13 @@ export const DEMO_PROJECTS: DemoProject[] = [
     serviceUsed: 'Virtual Staging & Walkthrough',
     thumbnail: LOCAL_ASSETS.modernLivingStaged,
     sqft: '3,800 sq ft',
-    highlights: ['Generative Interior Furnishing', 'Natural Oak & Lighting Match', '9:16 Social Reel Included'],
+    highlights: [
+      'Generative Interior Furnishing',
+      'Natural Oak & Lighting Match',
+      'Licensed Ambient Music Track',
+      'Fluid Spatial Panning Animation',
+      '16:9 MLS & 9:16 Mobile Device Formats',
+    ],
     isDemoBadge: true,
   },
   {
@@ -328,7 +340,13 @@ export const DEMO_PROJECTS: DemoProject[] = [
     serviceUsed: 'Airbnb Media Kit',
     thumbnail: LOCAL_ASSETS.coastalAirbnbPool,
     sqft: '4,100 sq ft',
-    highlights: ['Infinity Pool Sunset Highlight', 'Airbnb Cover Optimization', '15s Amenity Promo Reel'],
+    highlights: [
+      'Infinity Pool Sunset Highlight',
+      'Airbnb Cover Optimization',
+      'Licensed Resort Audio & Sound Design',
+      'Beat-Synced Reveal Animation',
+      'All-Device Ready (Phone, Tablet & TV)',
+    ],
     isDemoBadge: true,
   },
   {
@@ -339,7 +357,13 @@ export const DEMO_PROJECTS: DemoProject[] = [
     serviceUsed: 'Land & Acreage Aerial Tour',
     thumbnail: LOCAL_ASSETS.aerialRanchLand,
     sqft: '45 Acres',
-    highlights: ['Digital Boundary Line Overlays', 'Mountain View Corridors', '4K Drone Panorama'],
+    highlights: [
+      'Digital Boundary Line Overlays',
+      'Mountain View Corridors',
+      'Licensed Cinematic Score & Sound',
+      'Animated Elevation & Lot Callouts',
+      '4K Multi-Device Streaming Export',
+    ],
     isDemoBadge: true,
   },
 ];

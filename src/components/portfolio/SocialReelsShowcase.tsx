@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Smartphone, Play, X, Sparkles } from 'lucide-react';
 import { SOCIAL_REELS_DATA } from '../../data/mockData';
+import { VIDEO_LINKS } from '../../data/videoConfig';
+import { getCachedVideoUrl } from '../../utils/videoCache';
 import { SocialReelItem } from '../../types';
 import { CinematicVideoPlayer } from '../CinematicVideoPlayer';
 import { LOCAL_ASSETS } from '../../data/assets';
@@ -12,8 +14,20 @@ interface SocialReelsShowcaseProps {
 export const SocialReelsShowcase: React.FC<SocialReelsShowcaseProps> = ({ onRequestDemo }) => {
   const [activeReelModal, setActiveReelModal] = useState<SocialReelItem | null>(null);
 
+  const getReelUrl = (reel: SocialReelItem) => {
+    const entry = VIDEO_LINKS.socialReels[reel.id as keyof typeof VIDEO_LINKS.socialReels];
+    if (!entry) return reel.videoUrl || '';
+    return (
+      getCachedVideoUrl(entry.id, entry.verticalUrl, true) ||
+      getCachedVideoUrl(entry.id, entry.landscapeUrl, false)
+    );
+  };
+
   return (
-    <section className="py-20 bg-[#0B0D10]/74 border-t border-white/10 relative">
+    <section
+      onContextMenu={(e) => e.preventDefault()}
+      className="py-16 sm:py-20 bg-[#0B0D10]/74 border-t border-white/10 relative"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="text-center space-y-3 max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#13161C] border border-[#D4AF37]/30 text-[#D4AF37] text-xs font-bold uppercase tracking-wider">
@@ -23,7 +37,7 @@ export const SocialReelsShowcase: React.FC<SocialReelsShowcaseProps> = ({ onRequ
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
             Short-Form Property Reels (9:16)
           </h2>
-          <p className="text-[#9CA3AF] text-base">
+          <p className="text-[#9CA3AF] text-sm sm:text-base">
             Every walkthrough package includes a 9:16 vertical reel ready for Instagram, TikTok, and Shorts. Click any reel to preview or expand.
           </p>
         </div>
@@ -33,12 +47,13 @@ export const SocialReelsShowcase: React.FC<SocialReelsShowcaseProps> = ({ onRequ
             <div
               key={reel.id}
               onClick={() => setActiveReelModal(reel)}
-              className="group bg-[#13161C] rounded-2xl overflow-hidden border border-white/10 hover:border-[#D4AF37]/50 transition-all duration-300 flex flex-col cursor-pointer"
+              className="group bg-[#13161C] rounded-2xl overflow-hidden border border-white/10 hover:border-[#D4AF37]/50 transition-all duration-300 flex flex-col cursor-pointer protected-media"
             >
               <div className="relative aspect-[9/16] w-full bg-black overflow-hidden">
                 <img
                   src={reel.thumbnail}
                   alt={reel.title}
+                  draggable={false}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#13161C] via-transparent to-black/40" />
@@ -82,26 +97,36 @@ export const SocialReelsShowcase: React.FC<SocialReelsShowcaseProps> = ({ onRequ
         </div>
       </div>
 
+      {/* Compact 9:16 Modal — Strictly Below Navbar & Above Footer */}
       {activeReelModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/95 backdrop-blur-md">
-          <div className="relative w-full max-w-md bg-[#13161C] rounded-3xl border border-[#D4AF37]/40 overflow-hidden shadow-2xl">
-            <div className="px-4 py-3.5 bg-[#0B0D10] border-b border-white/10 flex items-center justify-between">
-              <span className="text-xs font-bold text-[#D4AF37] uppercase">{activeReelModal.title}</span>
+        <div
+          className="fixed inset-0 z-[60] flex items-center justify-center px-3 sm:px-6 pt-20 pb-20 md:pt-24 md:pb-12 bg-black/92 backdrop-blur-md"
+          onClick={() => setActiveReelModal(null)}
+          onContextMenu={(e) => e.preventDefault()}
+        >
+          <div
+            className="relative w-full max-w-[400px] max-h-full flex flex-col bg-[#13161C] rounded-2xl sm:rounded-3xl border border-[#D4AF37]/40 overflow-hidden shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="shrink-0 px-4 py-3 bg-[#0B0D10] border-b border-white/10 flex items-center justify-between gap-2">
+              <span className="text-xs font-bold text-[#D4AF37] uppercase truncate">
+                {activeReelModal.title}
+              </span>
               <button
                 type="button"
                 onClick={() => setActiveReelModal(null)}
-                className="p-1.5 rounded-lg bg-white/10 text-gray-300 hover:text-white cursor-pointer"
+                className="p-2 rounded-lg bg-white/10 text-gray-200 hover:bg-[#D4AF37] hover:text-[#0B0D10] transition-colors cursor-pointer"
                 aria-label="Close reel modal"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="p-3 bg-[#0B0D10]">
+            <div className="flex-1 overflow-y-auto em-modal-scroll p-2 sm:p-3 bg-[#0B0D10]">
               <CinematicVideoPlayer
                 title={activeReelModal.title}
                 poster={activeReelModal.thumbnail}
-                videoUrl={activeReelModal.videoUrl}
+                videoUrl={getReelUrl(activeReelModal)}
                 aspectRatio="9:16"
                 slides={[
                   activeReelModal.thumbnail,
@@ -109,13 +134,13 @@ export const SocialReelsShowcase: React.FC<SocialReelsShowcaseProps> = ({ onRequ
                   LOCAL_ASSETS.modernLivingStaged,
                 ]}
                 autoPlay
-                allowCustomVideoInput
+                initialMuted={false}
                 isExpandedModal
               />
             </div>
 
-            <div className="p-4 bg-[#0B0D10] border-t border-white/10 space-y-3">
-              <p className="text-xs text-[#9CA3AF]">{activeReelModal.description}</p>
+            <div className="shrink-0 p-3.5 bg-[#0B0D10] border-t border-white/10 space-y-2.5">
+              <p className="text-xs text-[#9CA3AF] line-clamp-2">{activeReelModal.description}</p>
               <button
                 type="button"
                 onClick={() => {

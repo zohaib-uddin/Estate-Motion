@@ -1,17 +1,27 @@
 import { LOCAL_ASSETS } from './assets';
+import { VIDEO_LINKS } from './videoConfig';
 
 export interface PortfolioProject {
   id: string;
   slug: string;
   title: string;
   category: string;
-  categoryGroup: 'Homes' | 'Luxury' | 'Airbnb' | 'Land' | 'AI Visuals' | '3D' | 'Virtual Staging' | 'Social Reels';
+  categoryGroup:
+    | 'Homes'
+    | 'Luxury'
+    | 'Airbnb'
+    | 'Land'
+    | 'AI Visuals'
+    | '3D'
+    | 'Virtual Staging'
+    | 'Social Reels';
   serviceUsed: string;
-  status: 'DEMO PROJECT' | 'CONCEPT PROJECT' | 'CLIENT PROJECT';
-  badgeType: 'AI-ASSISTED' | 'CONCEPT' | 'VIRTUAL STAGING' | '3D CONCEPT' | 'REEL' | 'DEMO PROJECT';
+  status: 'OUR PROJECT';
+  badgeType: 'AI-ASSISTED' | 'VIRTUAL STAGING' | '3D CONCEPT' | 'REEL' | 'OUR PROJECT';
   thumbnail: string;
   videoUrl?: string;
   verticalVideoUrl?: string;
+  videoSourceType: 'cloudinary' | 'local-import';
   sqft?: string;
   location?: string;
   shortDesc: string;
@@ -22,12 +32,6 @@ export interface PortfolioProject {
     landscape?: string;
     vertical?: string;
     square?: string;
-  };
-  beforeAfterPair?: {
-    beforeLabel: string;
-    afterLabel: string;
-    beforeImage: string;
-    afterImage: string;
   };
   galleryImages: string[];
   tags: string[];
@@ -55,15 +59,33 @@ export const PORTFOLIO_FEATURED_PROJECT: PortfolioProject = {
   category: 'Cinematic Walkthrough',
   categoryGroup: 'Luxury',
   serviceUsed: 'Cinematic Property Feature Film',
-  status: 'DEMO PROJECT',
-  badgeType: 'DEMO PROJECT',
-  thumbnail: LOCAL_ASSETS.luxuryVillaTwilight,
+  status: 'OUR PROJECT',
+  badgeType: 'OUR PROJECT',
+  thumbnail: VIDEO_LINKS.portfolioProjects['featured-1'].coverImage,
+  videoUrl: VIDEO_LINKS.portfolioProjects['featured-1'].landscapeUrl,
+  verticalVideoUrl: VIDEO_LINKS.portfolioProjects['featured-1'].verticalUrl,
+  videoSourceType: 'cloudinary',
   sqft: '6,400 sq ft',
   location: 'Bellevue, WA',
-  shortDesc: 'A cinematic presentation concept designed to showcase architectural lines, warm twilight illumination, and outdoor infinity pool living.',
-  approach: 'Focuses on natural dusk balance, smooth spatial flow from interior living pavilions to outdoor terraces, and crisp color grading.',
-  highlights: ['Open-plan living', 'Twilight window glow', 'Infinity pool terrace', 'Contemporary architecture'],
-  exampleDeliverables: ['1x 4K Cinematic Walkthrough (16:9)', '2x Short Feature Clips', '5x High-Res Property Images', '1x 9:16 Vertical Reel'],
+  shortDesc:
+    'A full-motion 4K presentation crafted to showcase architectural lines, warm twilight illumination, and outdoor infinity pool living.',
+  approach:
+    'Focuses on natural dusk balance, smooth spatial flow from interior living pavilions to outdoor terraces, licensed acoustic scoring, and crisp color grading.',
+  highlights: [
+    'Open-plan living transitions',
+    'Twilight window glow',
+    'Infinity pool terrace sweep',
+    'Contemporary architecture',
+  ],
+  exampleDeliverables: [
+    '1x 4K Cinematic Walkthrough (16:9)',
+    '1x 9:16 Vertical Social Reel',
+    '2x Short Feature Highlight Clips',
+    'Licensed Cinematic Sound & Music Score',
+    'Custom Agent Lower-Thirds & Intro/Outro',
+    'Branded & Unbranded MLS Exports',
+    'Mobile, Tablet & Desktop Optimized Streams',
+  ],
   formatOptions: {
     landscape: LOCAL_ASSETS.luxuryVillaTwilight,
     vertical: LOCAL_ASSETS.luxuryVillaTwilight,
@@ -83,18 +105,35 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     id: 'proj-2',
     slug: 'desert-land-concept',
     title: 'Mountain Ridge Acreage',
-    category: 'Land Tour Concept',
+    category: 'Aerial Land Tour',
     categoryGroup: 'Land',
     serviceUsed: 'Land & Acreage Aerial Video',
-    status: 'DEMO PROJECT',
-    badgeType: 'CONCEPT',
-    thumbnail: LOCAL_ASSETS.aerialRanchLand,
+    status: 'OUR PROJECT',
+    badgeType: 'OUR PROJECT',
+    thumbnail: VIDEO_LINKS.portfolioProjects['proj-2'].coverImage,
+    videoUrl: VIDEO_LINKS.portfolioProjects['proj-2'].landscapeUrl,
+    verticalVideoUrl: VIDEO_LINKS.portfolioProjects['proj-2'].verticalUrl,
+    videoSourceType: 'cloudinary',
     sqft: '45 Acres',
     location: 'Aspen, CO',
-    shortDesc: 'An aerial land presentation showcasing parcel scale, mountain ridge corridors, road access, and digital boundary overlays.',
-    approach: 'High-altitude drone sweep combined with clear boundary graphics to give remote buyers instant clarity on acreage scale.',
-    highlights: ['Digital boundary overlays', 'Terrain & elevation callouts', 'Mountain view corridors', 'Access road highlighting'],
-    exampleDeliverables: ['1x Aerial Boundary Video', '3x High-Altitude Stills', '1x Topo Overlay Graphics Pack'],
+    shortDesc:
+      'An aerial land video presentation showcasing parcel scale, mountain ridge corridors, road access, and animated digital boundary overlays.',
+    approach:
+      'High-altitude drone sweep combined with clean vector boundary graphics and ambient audio to give remote buyers instant clarity on acreage scale.',
+    highlights: [
+      'Digital boundary overlays',
+      'Terrain & elevation callouts',
+      'Mountain view corridors',
+      'Access road highlighting',
+    ],
+    exampleDeliverables: [
+      '1x 4K Aerial Boundary Video (16:9)',
+      '1x 9:16 Vertical Land Reel',
+      'Animated Lot Line & Elevation Overlays',
+      'Licensed Atmospheric Soundtrack',
+      'Road & Utility Access Callout Graphics',
+      'MLS & LandBroker Ready Files',
+    ],
     formatOptions: {
       landscape: LOCAL_ASSETS.aerialRanchLand,
       vertical: LOCAL_ASSETS.aerialRanchLand,
@@ -109,15 +148,32 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: 'Airbnb Media Kit',
     categoryGroup: 'Airbnb',
     serviceUsed: 'Airbnb & Short-Term Rental Media Kit',
-    status: 'DEMO PROJECT',
-    badgeType: 'DEMO PROJECT',
-    thumbnail: LOCAL_ASSETS.coastalAirbnbPool,
+    status: 'OUR PROJECT',
+    badgeType: 'OUR PROJECT',
+    thumbnail: VIDEO_LINKS.portfolioProjects['proj-3'].coverImage,
+    videoUrl: VIDEO_LINKS.portfolioProjects['proj-3'].landscapeUrl,
+    verticalVideoUrl: VIDEO_LINKS.portfolioProjects['proj-3'].verticalUrl,
+    videoSourceType: 'cloudinary',
     sqft: '3,800 sq ft',
     location: 'Malibu, CA',
-    shortDesc: 'Short-term rental visual showcase engineered to highlight resort pool amenities, ocean sunsets, and outdoor dining.',
-    approach: 'Emphasizes hospitality warmth, golden hour pool reflections, and quick-cut vertical reels for direct booking conversion.',
-    highlights: ['Resort infinity pool', 'Oceanfront patio', 'Sunset string lighting', 'Guest amenity focus'],
-    exampleDeliverables: ['1x Airbnb Feature Reel (9:16)', '1x 16:9 Overview Video', '10x Optimized Cover Imagery'],
+    shortDesc:
+      'Short-term rental video showcase engineered to highlight resort pool amenities, ocean sunsets, and outdoor dining.',
+    approach:
+      'Emphasizes hospitality warmth, golden hour pool reflections, beat-synced audio cuts, and quick-cut vertical reels for direct booking conversion.',
+    highlights: [
+      'Resort infinity pool sweep',
+      'Oceanfront patio reveal',
+      'Sunset string lighting',
+      'Guest amenity focus',
+    ],
+    exampleDeliverables: [
+      '1x 4K Overview Walkthrough Video (16:9)',
+      '2x Airbnb Feature Reels (9:16)',
+      'Licensed Upbeat Resort Soundtrack',
+      'Animated Amenity Callout Titles',
+      'Color-Graded Twilight & Pool Clips',
+      'Cross-Device Web & Social Exports',
+    ],
     formatOptions: {
       landscape: LOCAL_ASSETS.coastalAirbnbPool,
       vertical: LOCAL_ASSETS.coastalAirbnbPool,
@@ -129,24 +185,35 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     id: 'proj-4',
     slug: 'virtual-staging-modern-room',
     title: 'Empty Modern Residence',
-    category: 'Virtual Staging',
+    category: 'Virtual Staging Video',
     categoryGroup: 'Virtual Staging',
-    serviceUsed: 'AI Virtual Staging & Image Enhancement',
-    status: 'DEMO PROJECT',
+    serviceUsed: 'AI Virtual Staging & Motion Tour',
+    status: 'OUR PROJECT',
     badgeType: 'VIRTUAL STAGING',
-    thumbnail: LOCAL_ASSETS.modernLivingStaged,
+    thumbnail: VIDEO_LINKS.portfolioProjects['proj-4'].coverImage,
+    videoUrl: VIDEO_LINKS.portfolioProjects['proj-4'].landscapeUrl,
+    verticalVideoUrl: VIDEO_LINKS.portfolioProjects['proj-4'].verticalUrl,
+    videoSourceType: 'cloudinary',
     sqft: '1,800 sq ft',
     location: 'Tribeca, NY',
-    shortDesc: 'Generative AI spatial fill populating a vacant hardwood living space with sculptural furniture and warm architectural light.',
-    approach: 'Maintains exact structural walls and window proportions while introducing natural oak and travertine textures.',
-    highlights: ['Vacant room transformation', 'Warm minimalist aesthetic', 'Accurate floor shadows', 'Architectural fidelity'],
-    exampleDeliverables: ['4x High-Res Virtually Staged Images', '1x Before/After Comparison Clip'],
-    beforeAfterPair: {
-      beforeLabel: 'Vacant Room Photo',
-      afterLabel: 'EstateMotion Virtual Staging',
-      beforeImage: LOCAL_ASSETS.vacantLivingBefore,
-      afterImage: LOCAL_ASSETS.modernLivingStaged,
-    },
+    shortDesc:
+      'Generative AI spatial staging brought to life with smooth interior camera motion, sculptural furniture, and warm architectural lighting.',
+    approach:
+      'Maintains exact structural walls and window proportions while introducing natural oak and travertine textures inside a fluid video walkthrough.',
+    highlights: [
+      'Vacant room motion staging',
+      'Warm minimalist aesthetic',
+      'Accurate floor shadows',
+      'Architectural fidelity',
+    ],
+    exampleDeliverables: [
+      '1x Virtually Staged Walkthrough Video (16:9)',
+      '1x 9:16 Before-to-Staged Transition Reel',
+      'Licensed Ambient Piano Soundtrack',
+      '4x High-Res Staged Room Keyframes',
+      'Smooth Steadicam Panning Animations',
+      'Branded & Unbranded MLS Versions',
+    ],
     formatOptions: {
       landscape: LOCAL_ASSETS.modernLivingStaged,
     },
@@ -157,24 +224,35 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     id: 'proj-5',
     slug: 'contemporary-villa-ai',
     title: 'Day-to-Dusk Contemporary Villa',
-    category: 'AI Property Images',
+    category: 'Twilight Video Production',
     categoryGroup: 'AI Visuals',
-    serviceUsed: 'Virtual Twilight & Sky Enhancement',
-    status: 'DEMO PROJECT',
+    serviceUsed: 'Virtual Twilight & Motion Enhancement',
+    status: 'OUR PROJECT',
     badgeType: 'AI-ASSISTED',
-    thumbnail: LOCAL_ASSETS.luxuryVillaTwilight,
+    thumbnail: VIDEO_LINKS.portfolioProjects['proj-5'].coverImage,
+    videoUrl: VIDEO_LINKS.portfolioProjects['proj-5'].landscapeUrl,
+    verticalVideoUrl: VIDEO_LINKS.portfolioProjects['proj-5'].verticalUrl,
+    videoSourceType: 'cloudinary',
     sqft: '5,200 sq ft',
     location: 'Paradise Valley, AZ',
-    shortDesc: 'Day-to-dusk virtual twilight conversion transforming an overcast daytime capture into a glowing golden hour hero image.',
-    approach: 'Balances dusk sky color temperature, adds realistic warm interior illumination, and deepens pool reflections.',
-    highlights: ['Day-to-Dusk conversion', 'Window glow illumination', 'Sky enhancement', 'HDR contrast balance'],
-    exampleDeliverables: ['3x Hero Twilight Conversions', '1x Day vs Dusk Slider Card'],
-    beforeAfterPair: {
-      beforeLabel: 'Standard Daylight Photo',
-      afterLabel: 'EstateMotion Twilight Render',
-      beforeImage: LOCAL_ASSETS.daylightVillaBefore,
-      afterImage: LOCAL_ASSETS.luxuryVillaTwilight,
-    },
+    shortDesc:
+      'Day-to-dusk twilight motion conversion transforming an overcast daytime capture into a glowing golden-hour 4K property film.',
+    approach:
+      'Balances dusk sky color temperature, adds realistic warm interior window illumination, deepens pool reflections, and scores with cinematic audio.',
+    highlights: [
+      'Day-to-Dusk video conversion',
+      'Window glow illumination',
+      'Dynamic sky grading',
+      'HDR contrast balance',
+    ],
+    exampleDeliverables: [
+      '1x 4K Golden-Hour Property Video (16:9)',
+      '1x 9:16 Vertical Twilight Teaser',
+      'Licensed Orchestral Audio Track',
+      'Animated Property Spec Lower Thirds',
+      'Day-to-Dusk Transition Reveal Clip',
+      'Multi-Device Streaming Master Files',
+    ],
     formatOptions: {
       landscape: LOCAL_ASSETS.luxuryVillaTwilight,
     },
@@ -185,18 +263,36 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     id: 'proj-6',
     slug: 'new-development-3d',
     title: 'Architectural 3D Layout Concept',
-    category: '3D Visualization',
+    category: '3D Visualization Video',
     categoryGroup: '3D',
     serviceUsed: '3D Property & Layout Visualization',
-    status: 'CONCEPT PROJECT',
+    status: 'OUR PROJECT',
     badgeType: '3D CONCEPT',
-    thumbnail: LOCAL_ASSETS.modernLivingStaged,
+    thumbnail: VIDEO_LINKS.portfolioProjects['proj-6'].coverImage,
+    videoUrl: VIDEO_LINKS.portfolioProjects['proj-6'].landscapeUrl,
+    verticalVideoUrl: VIDEO_LINKS.portfolioProjects['proj-6'].verticalUrl,
+    videoSourceType: 'local-import',
     sqft: 'Architectural Render',
     location: 'Austin, TX',
-    shortDesc: '3D spatial floor plan and interior layout visualization communicating flow and scale before physical walkthroughs.',
-    approach: 'Provides remote buyers with immediate comprehension of room proportions, sightlines, and window orientation.',
-    highlights: ['3D spatial perspective', 'Dimensioned layout callouts', 'Material finish preview', 'Interactive tour ready'],
-    exampleDeliverables: ['1x 3D Floorplan Model Render', '1x Isometric High-Res Layout Graphic'],
+    shortDesc:
+      '3D spatial floor plan and interior layout flythrough communicating room flow and scale before physical walkthroughs.',
+    approach:
+      'Provides remote buyers with immediate comprehension of room proportions, sightlines, and window orientation via high-bitrate local 4K video.',
+    highlights: [
+      '3D spatial perspective flythrough',
+      'Dimensioned layout callouts',
+      'Material finish preview',
+      'Interactive tour ready',
+    ],
+    exampleDeliverables: [
+      '1x Full 4K 3D Architectural Flythrough (16:9)',
+      '1x 9:16 Vertical Spatial Tour Reel',
+      '1x Isometric 3D Floorplan Animation',
+      'Licensed Spatial Sound Design',
+      'Dimension & Room Flow Callout Graphics',
+      'High-Bitrate Master + Web Optimized Exports',
+      'Full Commercial & MLS Usage Rights',
+    ],
     formatOptions: {
       landscape: LOCAL_ASSETS.modernLivingStaged,
     },
@@ -208,41 +304,47 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 export const DEMO_WORKFLOW_LIBRARY: DemoWorkflowItem[] = [
   {
     id: 'demo-wf-1',
-    title: 'Home Walkthrough Demo',
+    title: 'Residential 4K Walkthrough Production',
     category: 'Residential Walkthrough',
     serviceName: 'AI Property Walkthrough Video',
     format: '16:9 4K Video + 9:16 Reel',
-    description: 'Transforms standard property photography into a continuous 4K video walkthrough.',
+    description:
+      'Transforms standard property photography into a continuous 4K cinematic walkthrough with licensed sound.',
     originalInput: 'Raw property photos & layout notes',
     aiProcess: 'Spatial motion synthesis, camera path generation & color grading',
-    finalOutput: 'Fluid 4K video tour with ambient sound & agent lower-thirds',
-    thumbnail: LOCAL_ASSETS.luxuryVillaTwilight,
+    finalOutput: 'Fluid 4K video tour with ambient soundtrack & agent branding',
+    thumbnail: VIDEO_LINKS.portfolioWorkflows['demo-wf-1'].coverImage,
+    videoUrl: VIDEO_LINKS.portfolioWorkflows['demo-wf-1'].landscapeUrl,
     potentialUseCases: ['MLS Listing Embeds', 'Zillow Walkthrough', 'YouTube & Email Pitch'],
   },
   {
     id: 'demo-wf-2',
-    title: 'Virtual Staging & Twilight Demo',
-    category: 'Virtual Staging',
+    title: 'Architectural Twilight & Staging Motion',
+    category: 'Virtual Staging & Dusk',
     serviceName: 'AI Virtual Staging & Sky Enhancement',
-    format: 'High-Res Hero Images',
-    description: 'Turns vacant rooms and overcast exteriors into furnished, dusk-illuminated visuals.',
+    format: '4K Motion + Hero Visuals',
+    description:
+      'Turns vacant rooms and overcast exteriors into warmly furnished, dusk-illuminated motion sequences.',
     originalInput: 'Vacant room or overcast daylight photo',
     aiProcess: 'Generative interior furnishing, window glow & twilight sky synthesis',
-    finalOutput: 'Editorial interior & glowing dusk hero photography',
-    thumbnail: LOCAL_ASSETS.modernLivingStaged,
-    potentialUseCases: ['MLS Cover Photo', 'Social Carousel', 'Listing Brochures'],
+    finalOutput: 'Editorial motion showcase & glowing dusk presentation',
+    thumbnail: VIDEO_LINKS.portfolioWorkflows['demo-wf-2'].coverImage,
+    videoUrl: VIDEO_LINKS.portfolioWorkflows['demo-wf-2'].landscapeUrl,
+    potentialUseCases: ['MLS Feature Video', 'Social Carousel', 'Listing Presentations'],
   },
   {
     id: 'demo-wf-3',
-    title: 'Land Tour & Acreage Demo',
+    title: 'Aerial Acreage & Boundary Production',
     category: 'Land & Ranch',
     serviceName: 'Land & Acreage Aerial Video Tours',
     format: '4K Aerial + Boundary Graphics',
-    description: 'Enhances raw aerial views with digital boundary lines and elevation callouts.',
+    description:
+      'Enhances raw aerial captures with animated digital boundary lines and elevation callouts.',
     originalInput: 'Raw drone clips or parcel boundaries',
     aiProcess: 'Vector boundary mapping, elevation callouts & stabilization',
     finalOutput: '4K aerial land flyover with clear parcel boundaries',
-    thumbnail: LOCAL_ASSETS.aerialRanchLand,
+    thumbnail: VIDEO_LINKS.portfolioWorkflows['demo-wf-3'].coverImage,
+    videoUrl: VIDEO_LINKS.portfolioWorkflows['demo-wf-3'].landscapeUrl,
     potentialUseCases: ['LandBroker MLS', 'Remote Buyer Pitches', 'Ranch Presentations'],
   },
 ];

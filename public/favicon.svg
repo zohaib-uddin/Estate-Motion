@@ -1,6 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
-  <rect width="100" height="100" rx="20" fill="#0B0D10"/>
-  <path d="M20 70 L50 25 L80 70 Z" fill="none" stroke="#D4AF37" stroke-width="6" stroke-linejoin="round"/>
-  <circle cx="50" cy="55" r="10" fill="#D4AF37"/>
-  <path d="M32 70 L50 42 L68 70" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="100%" height="100%">
+  <defs>
+    <linearGradient id="emGoldFav" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF3C4"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#AA820A"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#0B0D10"/>
+  <path d="M14 29L32 14L50 29V48C50 49.1 49.1 50 48 50H16C14.9 50 14 49.1 14 48V29Z" fill="none" stroke="url(#emGoldFav)" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M21 31L32 22L43 31" fill="none" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M27.5 32.5L38.5 38.5L27.5 44.5Z" fill="url(#emGoldFav)"/>
 </svg>

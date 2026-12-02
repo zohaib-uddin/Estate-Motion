@@ -1,113 +1,72 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { BEFORE_AFTER_PAIRS } from '../data/mockData';
 import { LOCAL_ASSETS, MANSION_TOUR_FRAMES } from '../data/assets';
+import { VIDEO_LINKS } from '../data/videoConfig';
+import { getCachedVideoUrl } from '../utils/videoCache';
+import { EstateMotionLogo } from './EstateMotionLogo';
 import {
   Sliders,
   TrendingUp,
-  Image as ImageIcon,
-  Film,
   Play,
   Pause,
-  Upload,
+  Volume2,
+  VolumeX,
   Maximize2,
   X,
 } from 'lucide-react';
 
-type ComparisonMode = 'photo' | 'video';
-
-interface VideoComparisonReel {
-  id: string;
-  category: string;
-  title: string;
-  description: string;
-  beforeLabel: string;
-  afterLabel: string;
-  beforeImage: string;
-  slides: { src: string; zone: string }[];
-  statsNotice: string;
-}
-
-const VIDEO_COMPARISON_REELS: VideoComparisonReel[] = [
-  {
-    id: 'video-full-walkthrough',
-    category: '4K Walkthrough',
-    title: 'Single Raw Exterior Photo to Full 4K Estate Tour',
-    description:
-      'Wipe left-to-right to compare a flat daylight listing photo against an EstateMotion stabilized twilight aerial, pool sweep, and interior walkthrough.',
-    beforeLabel: 'Raw Static Photo',
-    afterLabel: 'EstateMotion 4K Video',
-    beforeImage: LOCAL_ASSETS.daylightVillaBefore,
-    slides: [
-      { src: MANSION_TOUR_FRAMES[0], zone: 'AERIAL APPROACH' },
-      { src: MANSION_TOUR_FRAMES[1], zone: 'POOL COURTYARD' },
-      { src: MANSION_TOUR_FRAMES[2], zone: 'GRAND INTERIOR' },
-      { src: MANSION_TOUR_FRAMES[3], zone: 'KITCHEN & TERRACE' },
-      { src: MANSION_TOUR_FRAMES[4], zone: 'TWILIGHT SKYLINE' },
-    ],
-    statsNotice: '3.2x longer buyer engagement vs. still photos',
-  },
-  {
-    id: 'video-interior-staging',
-    category: 'Interior Motion',
-    title: 'Vacant Room Photo to Staged Steadicam Reel',
-    description:
-      'Compare an empty living room photo against virtually furnished, warmly lit interior walkthrough motion.',
-    beforeLabel: 'Vacant Raw Photo',
-    afterLabel: 'EstateMotion Steadicam Cut',
-    beforeImage: LOCAL_ASSETS.vacantLivingBefore,
-    slides: [
-      { src: LOCAL_ASSETS.modernLivingStaged, zone: 'STAGED LIVING' },
-      { src: MANSION_TOUR_FRAMES[2], zone: 'FOYER & LOUNGE' },
-      { src: MANSION_TOUR_FRAMES[3], zone: 'CHEF KITCHEN' },
-    ],
-    statsNotice: '2.4x higher social share rate on MLS & Reels',
-  },
-  {
-    id: 'video-drone-twilight',
-    category: 'Drone & Twilight',
-    title: 'Midday Snapshot to Golden-Hour Drone Panorama',
-    description:
-      'See how a static exterior elevates into golden-hour aerial orbits, water reflections, and landscape vistas.',
-    beforeLabel: 'Static Daylight Shot',
-    afterLabel: 'EstateMotion Drone Reel',
-    beforeImage: LOCAL_ASSETS.daylightVillaBefore,
-    slides: [
-      { src: LOCAL_ASSETS.luxuryVillaTwilight, zone: 'TWILIGHT HERO' },
-      { src: LOCAL_ASSETS.coastalAirbnbPool, zone: 'POOL DECK' },
-      { src: LOCAL_ASSETS.aerialRanchLand, zone: 'AERIAL HORIZON' },
-    ],
-    statsNotice: '68% faster out-of-state buyer comprehension',
-  },
+const COMPARISON_SLIDES = [
+  MANSION_TOUR_FRAMES[0],
+  MANSION_TOUR_FRAMES[1],
+  MANSION_TOUR_FRAMES[2],
+  MANSION_TOUR_FRAMES[3],
+  MANSION_TOUR_FRAMES[4],
 ];
 
 export const BeforeAfterSlider: React.FC = () => {
-  const [mode, setMode] = useState<ComparisonMode>('photo');
-  const [selectedPhotoIdx, setSelectedPhotoIdx] = useState(0);
-  const [selectedVideoIdx, setSelectedVideoIdx] = useState(0);
   const [sliderPosition, setSliderPosition] = useState(50);
   const [isPlaying, setIsPlaying] = useState(true);
-  const [customVideoUrl, setCustomVideoUrl] = useState<string | null>(null);
+  const [isMuted, setIsMuted] = useState(true);
   const [expandedOpen, setExpandedOpen] = useState(false);
+  const [videoDuration, setVideoDuration] = useState<number>(18);
+  const [videoCurrentTime, setVideoCurrentTime] = useState<number>(0);
+  const [nativeFailed, setNativeFailed] = useState<boolean>(false);
+  const [nativeReady, setNativeReady] = useState<boolean>(false);
+  const [naturalAspectRatio, setNaturalAspectRatio] = useState<number>(16 / 9);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const modalCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const modalVideoRef = useRef<HTMLVideoElement | null>(null);
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  const currentPhoto = BEFORE_AFTER_PAIRS[selectedPhotoIdx];
-  const currentVideoReel = VIDEO_COMPARISON_REELS[selectedVideoIdx];
+  const comparisonEntry = VIDEO_LINKS.homepageComparison;
+  const resolvedVideoUrl = getCachedVideoUrl(
+    comparisonEntry.id,
+    comparisonEntry.landscapeUrl
+  );
+  const hasNativeVideo = Boolean(resolvedVideoUrl) && !nativeFailed;
 
+  // Sync play/pause & sound across inline and expanded stages
   useEffect(() => {
-    return () => {
-      if (customVideoUrl) URL.revokeObjectURL(customVideoUrl);
-    };
-  }, [customVideoUrl]);
+    const vid = expandedOpen ? modalVideoRef.current : videoRef.current;
+    if (!vid || !hasNativeVideo) return;
+    vid.muted = isMuted;
+    if (isPlaying) {
+      vid.play().catch(() => {
+        if (!vid.muted) {
+          vid.muted = true;
+          setIsMuted(true);
+          vid.play().catch(() => {});
+        }
+      });
+    } else {
+      vid.pause();
+    }
+  }, [isPlaying, isMuted, expandedOpen, hasNativeVideo]);
 
-  // Real-time animated motion canvas renderer for Video Comparison Mode
+  // Smooth motion renderer fallback when Cloudinary link slot is not yet filled
   useEffect(() => {
-    if (mode !== 'video' || customVideoUrl) return;
+    if (hasNativeVideo) return;
 
     const targetCanvas = expandedOpen ? modalCanvasRef.current : canvasRef.current;
     if (!targetCanvas) return;
@@ -116,9 +75,9 @@ export const BeforeAfterSlider: React.FC = () => {
 
     let cancelled = false;
     let rafId = 0;
-    const images: HTMLImageElement[] = currentVideoReel.slides.map((s) => {
+    const images: HTMLImageElement[] = COMPARISON_SLIDES.map((src) => {
       const img = new Image();
-      img.src = s.src;
+      img.src = src;
       return img;
     });
 
@@ -134,7 +93,10 @@ export const BeforeAfterSlider: React.FC = () => {
       const w = targetCanvas.clientWidth || 960;
       const h = targetCanvas.clientHeight || 520;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      if (targetCanvas.width !== Math.round(w * dpr) || targetCanvas.height !== Math.round(h * dpr)) {
+      if (
+        targetCanvas.width !== Math.round(w * dpr) ||
+        targetCanvas.height !== Math.round(h * dpr)
+      ) {
         targetCanvas.width = Math.round(w * dpr);
         targetCanvas.height = Math.round(h * dpr);
       }
@@ -143,15 +105,22 @@ export const BeforeAfterSlider: React.FC = () => {
       ctx.fillStyle = '#0B0D10';
       ctx.fillRect(0, 0, w, h);
 
-      const shotDuration = 3.0;
+      const shotDuration = 3.6;
       const totalDuration = shotDuration * images.length;
       const loopTime = pausedElapsed % totalDuration;
+      setVideoCurrentTime(loopTime);
+
       const idxA = Math.floor(loopTime / shotDuration);
       const idxB = (idxA + 1) % images.length;
       const localT = (loopTime % shotDuration) / shotDuration;
       const blend = Math.max(0, Math.min(1, (localT - 0.65) / 0.35));
 
-      const drawCoverZoom = (img: HTMLImageElement | undefined, alpha: number, zoom: number, panX: number) => {
+      const drawCoverZoom = (
+        img: HTMLImageElement | undefined,
+        alpha: number,
+        zoom: number,
+        panX: number
+      ) => {
         if (!img || !img.complete || img.naturalWidth === 0) return;
         ctx.save();
         ctx.globalAlpha = alpha;
@@ -172,17 +141,10 @@ export const BeforeAfterSlider: React.FC = () => {
         ctx.restore();
       };
 
-      drawCoverZoom(images[idxA], 1, 1.03 + localT * 0.11, (localT - 0.5) * -26);
+      drawCoverZoom(images[idxA], 1, 1.03 + localT * 0.1, (localT - 0.5) * -24);
       if (blend > 0) {
-        drawCoverZoom(images[idxB], blend, 1.03 + (1 - blend) * 0.04, (1 - blend) * 18);
+        drawCoverZoom(images[idxB], blend, 1.03 + (1 - blend) * 0.04, (1 - blend) * 16);
       }
-
-      ctx.fillStyle = 'rgba(11, 13, 16, 0.72)';
-      ctx.fillRect(w - 186, h - 34, 172, 22);
-      ctx.fillStyle = '#D4AF37';
-      ctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
-      const activeZone = currentVideoReel.slides[idxA]?.zone || '4K TOUR';
-      ctx.fillText(`4K REEL · ${activeZone}`, w - 178, h - 19);
 
       rafId = requestAnimationFrame(drawFrame);
     };
@@ -192,106 +154,129 @@ export const BeforeAfterSlider: React.FC = () => {
       cancelled = true;
       cancelAnimationFrame(rafId);
     };
-  }, [mode, customVideoUrl, currentVideoReel, isPlaying, expandedOpen]);
+  }, [hasNativeVideo, isPlaying, expandedOpen]);
 
-  useEffect(() => {
-    const vid = expandedOpen ? modalVideoRef.current : videoRef.current;
-    if (!vid || !customVideoUrl) return;
-    if (isPlaying) vid.play().catch(() => {});
-    else vid.pause();
-  }, [isPlaying, customVideoUrl, expandedOpen, mode]);
-
-  const handleUploadVideo = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    if (customVideoUrl) URL.revokeObjectURL(customVideoUrl);
-    setCustomVideoUrl(URL.createObjectURL(file));
-    setMode('video');
-    setIsPlaying(true);
-    setSliderPosition(50);
+  const formatTime = (sec: number) => {
+    const safe = Number.isFinite(sec) && sec > 0 ? sec : 0;
+    const mins = Math.floor(safe / 60);
+    const secs = Math.floor(safe % 60);
+    return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
   };
 
-  const activeTitle = mode === 'photo' ? currentPhoto.title : currentVideoReel.title;
-  const activeDesc = mode === 'photo' ? currentPhoto.description : currentVideoReel.description;
-  const activeStat = mode === 'photo' ? currentPhoto.statsNotice : currentVideoReel.statsNotice;
-  const beforeImgSrc = mode === 'photo' ? currentPhoto.beforeImage : currentVideoReel.beforeImage;
-  const beforeLabelText = mode === 'photo' ? currentPhoto.beforeLabel : currentVideoReel.beforeLabel;
-  const afterLabelText =
-    mode === 'photo'
-      ? currentPhoto.afterLabel
-      : customVideoUrl
-      ? 'Uploaded Client Video'
-      : currentVideoReel.afterLabel;
-
-  const renderSliderStage = (isModal = false) => (
-    <div
-      className={`relative w-full rounded-xl overflow-hidden select-none bg-[#0B0D10] ${
-        isModal
-          ? 'h-[60vh] sm:h-[72vh]'
-          : 'h-[260px] sm:h-[380px] md:h-[460px] lg:h-[520px]'
-      }`}
-    >
-      {mode === 'photo' ? (
-        <img
-          src={currentPhoto.afterImage}
-          alt={currentPhoto.afterLabel}
-          className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-        />
-      ) : customVideoUrl ? (
-        <video
-          ref={isModal ? modalVideoRef : videoRef}
-          src={customVideoUrl}
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-        />
-      ) : (
-        <canvas
-          ref={isModal ? modalCanvasRef : canvasRef}
-          className="absolute inset-0 w-full h-full block pointer-events-none"
-        />
-      )}
-
-      <div className="absolute top-3 right-3 z-20 px-3 py-1 rounded bg-[#0B0D10]/85 border border-[#D4AF37]/40 text-[#D4AF37] text-[11px] sm:text-xs font-semibold pointer-events-none">
-        {afterLabelText}
-      </div>
-
+  const renderSliderStage = (isModal = false) => {
+    const isPortraitVideo = naturalAspectRatio < 0.9;
+    return (
       <div
-        className="absolute inset-0 pointer-events-none"
-        style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}
+        onContextMenu={(e) => e.preventDefault()}
+        onDragStart={(e) => e.preventDefault()}
+        className={`relative rounded-xl overflow-hidden select-none bg-[#0B0D10] protected-media ${
+          isModal
+            ? isPortraitVideo
+              ? 'aspect-[9/16] h-[56vh] max-h-[520px] w-auto mx-auto'
+              : 'aspect-video w-full max-h-[58vh] mx-auto'
+            : 'aspect-video w-full max-h-[520px]'
+        }`}
       >
-        <img
-          src={beforeImgSrc}
-          alt={beforeLabelText}
-          className="w-full h-full object-cover"
+        {hasNativeVideo ? (
+          <>
+            {!nativeReady && (
+              <img
+                src={comparisonEntry.coverImage}
+                alt="EstateMotion 4K Video Preview"
+                draggable={false}
+                className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+              />
+            )}
+            <video
+              ref={isModal ? modalVideoRef : videoRef}
+              src={resolvedVideoUrl}
+              poster={comparisonEntry.coverImage}
+              preload="auto"
+              autoPlay
+              loop
+              muted={isMuted}
+              playsInline
+              controlsList="nodownload noplaybackrate"
+              disablePictureInPicture
+              disableRemotePlayback
+              onContextMenu={(e) => e.preventDefault()}
+              onDragStart={(e) => e.preventDefault()}
+              onLoadedData={() => setNativeReady(true)}
+              onLoadedMetadata={(e) => {
+                const vid = e.currentTarget;
+                if (vid.duration && Number.isFinite(vid.duration)) {
+                  setVideoDuration(vid.duration);
+                }
+                if (vid.videoWidth && vid.videoHeight) {
+                  setNaturalAspectRatio(vid.videoWidth / vid.videoHeight);
+                }
+                setNativeReady(true);
+              }}
+              onTimeUpdate={(e) => {
+                setVideoCurrentTime(e.currentTarget.currentTime);
+              }}
+              onError={() => setNativeFailed(true)}
+              className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+            />
+          </>
+        ) : (
+          <canvas
+            ref={isModal ? modalCanvasRef : canvasRef}
+            className="absolute inset-0 w-full h-full block pointer-events-none"
+          />
+        )}
+
+        {/* Embedded EstateMotion Watermark inside video */}
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 opacity-70 pointer-events-none">
+          <EstateMotionLogo
+            variant="watermark"
+            aspectRatio={isPortraitVideo ? '9:16' : '16:9'}
+          />
+        </div>
+
+        <div className="absolute top-3 right-3 z-20 px-3 py-1 rounded bg-[#0B0D10]/85 border border-[#D4AF37]/40 text-[#D4AF37] text-[11px] sm:text-xs font-semibold pointer-events-none">
+          EstateMotion 4K Video
+        </div>
+
+        {/* Left Clipped Before Raw Listing Image */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}
+        >
+          <img
+            src={LOCAL_ASSETS.daylightVillaBefore}
+            alt="Raw Listing Input"
+            draggable={false}
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute top-3 left-3 z-20 px-3 py-1 rounded bg-[#0B0D10]/85 border border-white/15 text-gray-200 text-[11px] sm:text-xs font-semibold whitespace-nowrap">
+            Raw Listing Shot
+          </div>
+        </div>
+
+        {/* Vertical Wipe Divider */}
+        <div
+          className="absolute top-0 bottom-0 z-30 w-0.5 bg-[#D4AF37] pointer-events-none"
+          style={{ left: `${sliderPosition}%` }}
+        >
+          <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-[#D4AF37] border-2 border-[#0B0D10] flex items-center justify-center text-[#0B0D10] shadow-lg">
+            <Sliders className="w-4 h-4" />
+          </div>
+        </div>
+
+        <input
+          type="range"
+          min="0"
+          max="100"
+          value={sliderPosition}
+          onChange={(e) => setSliderPosition(Number(e.target.value))}
+          onContextMenu={(e) => e.preventDefault()}
+          className="absolute inset-0 w-full h-full opacity-0 z-40 cursor-ew-resize"
+          aria-label="Drag left or right to compare raw footage against EstateMotion 4K video"
         />
-        <div className="absolute top-3 left-3 z-20 px-3 py-1 rounded bg-[#0B0D10]/85 border border-white/15 text-gray-200 text-[11px] sm:text-xs font-semibold whitespace-nowrap">
-          {beforeLabelText}
-        </div>
       </div>
-
-      <div
-        className="absolute top-0 bottom-0 z-30 w-0.5 bg-[#D4AF37] pointer-events-none"
-        style={{ left: `${sliderPosition}%` }}
-      >
-        <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-[#D4AF37] border-2 border-[#0B0D10] flex items-center justify-center text-[#0B0D10] shadow-lg">
-          <Sliders className="w-4 h-4" />
-        </div>
-      </div>
-
-      <input
-        type="range"
-        min="0"
-        max="100"
-        value={sliderPosition}
-        onChange={(e) => setSliderPosition(Number(e.target.value))}
-        className="absolute inset-0 w-full h-full opacity-0 z-40 cursor-ew-resize"
-        aria-label="Drag left or right to compare before and after property transformation"
-      />
-    </div>
-  );
+    );
+  };
 
   return (
     <section className="py-16 sm:py-20 bg-[#0B0D10]/80 border-t border-white/10 relative">
@@ -305,90 +290,17 @@ export const BeforeAfterSlider: React.FC = () => {
         >
           <div className="space-y-2">
             <span className="text-xs font-semibold uppercase tracking-widest text-[#D4AF37] block">
-              Visual Transformation
+              Cinematic Video Transformation
             </span>
             <h2
               className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight"
               style={{ textWrap: 'balance' }}
             >
-              Raw Photo vs. <span className="text-[#D4AF37]">EstateMotion</span> Finish
+              Raw Listing vs. <span className="text-[#D4AF37]">EstateMotion</span> 4K Video
             </h2>
-            <p className="text-gray-300 text-sm sm:text-base max-w-xl">
-              Drag left or right to compare static listing photos against AI virtual staging, twilight conversions, or live 4K video motion.
+            <p className="text-gray-300 text-sm sm:text-base max-w-2xl">
+              Drag left or right to compare a flat original listing shot against the finished EstateMotion 4K walkthrough video.
             </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3 self-start lg:self-auto">
-            <div className="flex items-center gap-1 bg-[#13161C]/95 p-1 rounded-lg border border-[#D4AF37]/30">
-              <button
-                type="button"
-                onClick={() => {
-                  setMode('photo');
-                  setSliderPosition(50);
-                }}
-                className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer min-h-[36px] ${
-                  mode === 'photo'
-                    ? 'bg-[#D4AF37] text-[#0B0D10]'
-                    : 'text-gray-300 hover:text-white'
-                }`}
-              >
-                <ImageIcon className="w-3.5 h-3.5" />
-                <span>Photo</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMode('video');
-                  setSliderPosition(50);
-                }}
-                className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer min-h-[36px] ${
-                  mode === 'video'
-                    ? 'bg-[#D4AF37] text-[#0B0D10]'
-                    : 'text-gray-300 hover:text-white'
-                }`}
-              >
-                <Film className="w-3.5 h-3.5" />
-                <span>Video Motion</span>
-              </button>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-1.5 bg-[#13161C]/95 p-1 rounded-lg border border-white/10">
-              {mode === 'photo'
-                ? BEFORE_AFTER_PAIRS.map((pair, idx) => (
-                    <button
-                      type="button"
-                      key={pair.id}
-                      onClick={() => {
-                        setSelectedPhotoIdx(idx);
-                        setSliderPosition(50);
-                      }}
-                      className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap cursor-pointer min-h-[36px] ${
-                        selectedPhotoIdx === idx
-                          ? 'bg-[#D4AF37] text-[#0B0D10] font-semibold'
-                          : 'text-gray-300 hover:text-white'
-                      }`}
-                    >
-                      {pair.category}
-                    </button>
-                  ))
-                : VIDEO_COMPARISON_REELS.map((reel, idx) => (
-                    <button
-                      type="button"
-                      key={reel.id}
-                      onClick={() => {
-                        setSelectedVideoIdx(idx);
-                        setSliderPosition(50);
-                      }}
-                      className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap cursor-pointer min-h-[36px] ${
-                        selectedVideoIdx === idx
-                          ? 'bg-[#D4AF37] text-[#0B0D10] font-semibold'
-                          : 'text-gray-300 hover:text-white'
-                      }`}
-                    >
-                      {reel.category}
-                    </button>
-                  ))}
-            </div>
           </div>
         </motion.div>
 
@@ -403,98 +315,123 @@ export const BeforeAfterSlider: React.FC = () => {
 
           <div className="mt-4 pt-3 flex flex-col lg:flex-row lg:items-center justify-between gap-4 px-1">
             <div>
-              <h3 className="text-white text-sm sm:text-base font-bold">{activeTitle}</h3>
-              <p className="text-gray-400 text-xs sm:text-sm mt-0.5">{activeDesc}</p>
+              <h3 className="text-white text-sm sm:text-base font-bold">
+                Single Raw Exterior Shot to Complete 4K Cinematic Property Video
+              </h3>
+              <p className="text-gray-400 text-xs sm:text-sm mt-0.5">
+                Stabilized motion grading, twilight illumination, and licensed spatial soundtrack.
+              </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
-              {mode === 'video' && (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => setIsPlaying((p) => !p)}
-                    className="px-3 py-1.5 rounded-lg bg-[#0B0D10] border border-white/15 hover:border-[#D4AF37]/50 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
-                  >
-                    {isPlaying ? (
-                      <>
-                        <Pause className="w-3.5 h-3.5 text-[#D4AF37]" />
-                        <span>Pause</span>
-                      </>
-                    ) : (
-                      <>
-                        <Play className="w-3.5 h-3.5 text-[#D4AF37] fill-[#D4AF37]" />
-                        <span>Play</span>
-                      </>
-                    )}
-                  </button>
-
-                  <input
-                    ref={fileInputRef}
-                    type="file"
-                    accept="video/mp4,video/webm,video/quicktime"
-                    onChange={handleUploadVideo}
-                    className="hidden"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => fileInputRef.current?.click()}
-                    className="px-3 py-1.5 rounded-lg bg-[#0B0D10] border border-white/15 hover:border-[#D4AF37]/50 text-gray-200 text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
-                  >
-                    <Upload className="w-3.5 h-3.5 text-[#D4AF37]" />
-                    <span>{customVideoUrl ? 'Change Video' : 'Test Your MP4'}</span>
-                  </button>
-                </>
-              )}
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => setIsPlaying((p) => !p)}
+                className="px-3 py-1.5 rounded-lg bg-[#0B0D10] border border-white/15 hover:border-[#D4AF37]/50 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+              >
+                {isPlaying ? (
+                  <>
+                    <Pause className="w-3.5 h-3.5 text-[#D4AF37]" />
+                    <span>Pause</span>
+                  </>
+                ) : (
+                  <>
+                    <Play className="w-3.5 h-3.5 text-[#D4AF37] fill-[#D4AF37]" />
+                    <span>Play</span>
+                  </>
+                )}
+              </button>
 
               <button
                 type="button"
-                onClick={() => setExpandedOpen(true)}
-                className="px-3 py-1.5 rounded-lg bg-[#0B0D10] border border-white/15 hover:border-[#D4AF37]/50 text-gray-200 text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+                onClick={() => setIsMuted((m) => !m)}
+                className="px-3 py-1.5 rounded-lg bg-[#0B0D10] border border-white/15 hover:border-[#D4AF37]/50 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+                aria-label={isMuted ? 'Unmute video' : 'Mute video'}
               >
-                <Maximize2 className="w-3.5 h-3.5 text-[#D4AF37]" />
-                <span>Expand View</span>
+                {isMuted ? (
+                  <>
+                    <VolumeX className="w-3.5 h-3.5 text-gray-400" />
+                    <span>Unmute</span>
+                  </>
+                ) : (
+                  <>
+                    <Volume2 className="w-3.5 h-3.5 text-[#D4AF37]" />
+                    <span>Sound On</span>
+                  </>
+                )}
               </button>
 
-              <div className="flex items-center gap-2 text-[#D4AF37] text-xs font-semibold tabular-nums">
+              <span className="font-mono text-xs text-gray-400 tabular-nums px-2">
+                {formatTime(videoCurrentTime)} / {formatTime(videoDuration)}
+              </span>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setIsMuted(false);
+                  setExpandedOpen(true);
+                }}
+                className="px-3 py-1.5 rounded-lg bg-[#D4AF37] hover:bg-[#E5C158] text-[#0B0D10] text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+              >
+                <Maximize2 className="w-3.5 h-3.5" />
+                <span>Expand</span>
+              </button>
+
+              <div className="flex items-center gap-1.5 text-[#D4AF37] text-xs font-semibold tabular-nums">
                 <TrendingUp className="w-4 h-4" />
-                <span>{activeStat}</span>
+                <span>3.2x longer buyer engagement</span>
               </div>
             </div>
           </div>
         </motion.div>
       </div>
 
+      {/* Expanded Responsive Modal — Strictly Below Navbar & Above Footer */}
       {expandedOpen && (
         <div
-          className="fixed inset-0 z-50 bg-[#0B0D10]/95 flex items-center justify-center p-3 sm:p-6"
+          className="fixed inset-0 z-[60] bg-[#0B0D10]/92 backdrop-blur-md flex items-center justify-center px-3 sm:px-6 pt-20 pb-20 md:pt-24 md:pb-12"
           onClick={() => setExpandedOpen(false)}
+          onContextMenu={(e) => e.preventDefault()}
         >
           <div
-            className="w-full max-w-6xl bg-[#13161C] border border-white/15 rounded-2xl overflow-hidden shadow-2xl p-3 sm:p-5 space-y-4"
+            className="w-full max-w-4xl max-h-full flex flex-col bg-[#13161C] border border-[#D4AF37]/30 rounded-2xl overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between gap-4">
-              <div>
+            {/* Sticky Top Bar with Close Button always accessible */}
+            <div className="shrink-0 px-4 sm:px-5 py-3 bg-[#0B0D10] border-b border-white/10 flex items-center justify-between gap-3">
+              <div className="min-w-0">
                 <span className="text-[11px] uppercase tracking-widest text-[#D4AF37] font-semibold block">
-                  {mode === 'video' ? 'Interactive Video Wipe' : 'Interactive Photo Wipe'}
+                  4K Video Comparison
                 </span>
-                <h3 className="text-white text-sm sm:text-base font-bold">{activeTitle}</h3>
+                <h3 className="text-white text-sm sm:text-base font-bold truncate">
+                  Raw Listing vs. EstateMotion 4K Video
+                </h3>
               </div>
-              <div className="flex items-center gap-2">
-                {mode === 'video' && (
-                  <button
-                    type="button"
-                    onClick={() => setIsPlaying((p) => !p)}
-                    className="px-3 py-1.5 rounded-lg bg-[#0B0D10] border border-white/15 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
-                  >
-                    {isPlaying ? <Pause className="w-3.5 h-3.5 text-[#D4AF37]" /> : <Play className="w-3.5 h-3.5 text-[#D4AF37] fill-[#D4AF37]" />}
-                    <span>{isPlaying ? 'Pause' : 'Play'}</span>
-                  </button>
-                )}
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setIsMuted((m) => !m)}
+                  className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white cursor-pointer"
+                  aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+                >
+                  {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4 text-[#D4AF37]" />}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsPlaying((p) => !p)}
+                  className="px-3 py-1.5 rounded-lg bg-[#0B0D10] border border-white/15 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+                >
+                  {isPlaying ? (
+                    <Pause className="w-3.5 h-3.5 text-[#D4AF37]" />
+                  ) : (
+                    <Play className="w-3.5 h-3.5 text-[#D4AF37] fill-[#D4AF37]" />
+                  )}
+                  <span className="hidden sm:inline">{isPlaying ? 'Pause' : 'Play'}</span>
+                </button>
                 <button
                   type="button"
                   onClick={() => setExpandedOpen(false)}
-                  className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white cursor-pointer"
+                  className="p-2 rounded-lg bg-white/10 hover:bg-[#D4AF37] hover:text-[#0B0D10] text-white cursor-pointer transition-colors"
                   aria-label="Close expanded comparison view"
                 >
                   <X className="w-5 h-5" />
@@ -502,7 +439,14 @@ export const BeforeAfterSlider: React.FC = () => {
               </div>
             </div>
 
-            {renderSliderStage(true)}
+            {/* Scrollable Body with Custom Gold Scrollbar */}
+            <div className="flex-1 overflow-y-auto em-modal-scroll p-3 sm:p-5 space-y-3">
+              {renderSliderStage(true)}
+              <div className="flex items-center justify-between text-xs text-gray-400 px-1">
+                <span>Duration: {formatTime(videoDuration)}</span>
+                <span>Drag divider left or right to inspect finish</span>
+              </div>
+            </div>
           </div>
         </div>
       )}

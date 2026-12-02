@@ -193,19 +193,25 @@ export const PackageEstimatorModal: React.FC<PackageEstimatorModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#0B0D10]/92 overflow-y-auto">
-      <div className="relative w-full max-w-3xl my-8 bg-[#13161C] rounded-3xl border border-white/15 overflow-hidden shadow-2xl">
-        {/* Header */}
-        <div className="p-6 bg-[#0B0D10] border-b border-white/10 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center text-[#D4AF37]">
+    <div
+      className="fixed inset-0 z-[60] flex items-center justify-center px-3 sm:px-6 pt-20 pb-20 md:pt-24 md:pb-12 bg-[#0B0D10]/92 backdrop-blur-md"
+      onClick={onClose}
+    >
+      <div
+        className="relative w-full max-w-3xl max-h-full flex flex-col bg-[#13161C] rounded-2xl sm:rounded-3xl border border-[#D4AF37]/30 overflow-hidden shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Sticky Header */}
+        <div className="shrink-0 p-4 sm:p-6 bg-[#0B0D10] border-b border-white/10 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center text-[#D4AF37] shrink-0">
               <Sparkles className="w-5 h-5" />
             </div>
-            <div>
-              <h3 className="text-white text-lg sm:text-xl font-bold">
-                Book Property Media & Custom Demo
+            <div className="min-w-0">
+              <h3 className="text-white text-base sm:text-xl font-bold truncate">
+                Book Property Media &amp; Custom Demo
               </h3>
-              <p className="text-[#9CA3AF] text-xs">
+              <p className="text-[#9CA3AF] text-xs truncate">
                 Flat per-property pricing starting at $200 — 24–48h turnaround.
               </p>
             </div>
@@ -214,7 +220,7 @@ export const PackageEstimatorModal: React.FC<PackageEstimatorModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-xl bg-white/5 text-[#9CA3AF] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="p-2 rounded-xl bg-white/10 text-[#F3F4F6] hover:bg-[#D4AF37] hover:text-[#0B0D10] transition-colors cursor-pointer shrink-0"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
@@ -223,7 +229,7 @@ export const PackageEstimatorModal: React.FC<PackageEstimatorModalProps> = ({
 
         {/* Body */}
         {submittedResult ? (
-          <div className="p-8 sm:p-10 text-center space-y-6 bg-[#0B0D10]">
+          <div className="flex-1 overflow-y-auto em-modal-scroll p-8 sm:p-10 text-center space-y-6 bg-[#0B0D10]">
             <div className="w-16 h-16 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37] text-[#D4AF37] flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-8 h-8" />
             </div>
@@ -254,7 +260,7 @@ export const PackageEstimatorModal: React.FC<PackageEstimatorModalProps> = ({
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} noValidate className="p-6 sm:p-8 space-y-6 max-h-[80vh] overflow-y-auto">
+          <form onSubmit={handleSubmit} noValidate className="flex-1 overflow-y-auto em-modal-scroll p-5 sm:p-8 space-y-6">
             {submitError && (
               <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/40 text-red-300 text-xs flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />

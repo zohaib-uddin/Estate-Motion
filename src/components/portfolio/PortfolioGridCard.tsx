@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { PortfolioProject } from '../../data/portfolioData';
-import { Play, ArrowRight, ShieldCheck, CheckCircle2, Sparkles } from 'lucide-react';
+import { getCachedVideoUrl } from '../../utils/videoCache';
+import { CinematicVideoPlayer } from '../CinematicVideoPlayer';
+import { Play, ArrowRight, ShieldCheck, CheckCircle2, Maximize2 } from 'lucide-react';
 
 interface PortfolioGridCardProps {
   project: PortfolioProject;
@@ -11,38 +13,65 @@ export const PortfolioGridCard: React.FC<PortfolioGridCardProps> = ({
   project,
   onViewProject,
 }) => {
+  const [inlinePlaying, setInlinePlaying] = useState(false);
+
+  const resolvedVideoUrl =
+    project.videoSourceType === 'local-import'
+      ? project.videoUrl || ''
+      : getCachedVideoUrl(project.id, project.videoUrl, false);
+
   return (
     <div
-      onClick={() => onViewProject(project)}
-      className="group bg-[#161920] rounded-2xl overflow-hidden border border-white/10 hover:border-[#D4AF37]/50 transition-all duration-300 hover:shadow-2xl hover:shadow-[#D4AF37]/15 flex flex-col cursor-pointer"
+      onContextMenu={(e) => e.preventDefault()}
+      className="group bg-[#161920] rounded-2xl overflow-hidden border border-white/10 hover:border-[#D4AF37]/50 transition-all duration-300 hover:shadow-2xl hover:shadow-[#D4AF37]/15 flex flex-col protected-media"
     >
-      
-      {/* Thumbnail Header Container */}
-      <div className="relative h-60 w-full overflow-hidden bg-black">
-        <img
-          src={project.thumbnail}
-          alt={project.title}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#161920] via-transparent to-black/40" />
+      {/* Inline Video Player / Cover Container */}
+      <div className="relative aspect-video w-full overflow-hidden bg-black">
+        {inlinePlaying ? (
+          <CinematicVideoPlayer
+            title={project.title}
+            poster={project.thumbnail}
+            videoUrl={resolvedVideoUrl}
+            aspectRatio="16:9"
+            slides={project.galleryImages}
+            autoPlay
+            initialMuted={false}
+            compactCardMode
+            onExpandClick={() => onViewProject(project)}
+          />
+        ) : (
+          <div
+            onClick={() => setInlinePlaying(true)}
+            className="relative w-full h-full cursor-pointer"
+          >
+            <img
+              src={project.thumbnail}
+              alt={project.title}
+              draggable={false}
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#161920] via-transparent to-black/40" />
 
-        {/* Demo / Status Badge */}
-        <div className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/85 border border-[#D4AF37]/40 text-[#D4AF37] text-[11px] font-bold tracking-wider uppercase backdrop-blur-md flex items-center gap-1">
-          <ShieldCheck className="w-3 h-3 text-[#D4AF37]" />
-          <span>{project.status}</span>
-        </div>
+            {/* Our Project Badge */}
+            <div className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/85 border border-[#D4AF37]/40 text-[#D4AF37] text-[11px] font-bold tracking-wider uppercase backdrop-blur-md flex items-center gap-1">
+              <ShieldCheck className="w-3 h-3 text-[#D4AF37]" />
+              <span>{project.status}</span>
+            </div>
 
-        {/* Badge Type (AI, Virtual Staging, 3D) */}
-        {project.badgeType && project.badgeType !== 'DEMO PROJECT' && (
-          <div className="absolute top-3 right-3 px-2 py-0.5 rounded bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[#D4AF37] text-[10px] font-extrabold uppercase">
-            {project.badgeType}
+            {/* Central Play Icon Button */}
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setInlinePlaying(true);
+              }}
+              className="absolute inset-0 m-auto w-12 h-12 rounded-full bg-[#D4AF37] text-black flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform duration-300 cursor-pointer"
+              aria-label={`Play ${project.title} inline`}
+            >
+              <Play className="w-5 h-5 fill-black ml-0.5" />
+            </button>
           </div>
         )}
-
-        {/* Play Icon Button Overlay */}
-        <div className="absolute inset-0 m-auto w-12 h-12 rounded-full bg-[#D4AF37] text-black flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform duration-300">
-          <Play className="w-5 h-5 fill-black ml-0.5" />
-        </div>
       </div>
 
       {/* Card Content Details */}
@@ -62,9 +91,12 @@ export const PortfolioGridCard: React.FC<PortfolioGridCardProps> = ({
           </p>
         </div>
 
-        {/* Highlights */}
-        <div className="space-y-1 border-t border-white/5 pt-3">
-          {project.highlights.slice(0, 2).map((item, idx) => (
+        {/* Expanded Deliverables List on Card */}
+        <div className="space-y-1.5 border-t border-white/5 pt-3">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 block">
+            Deliverables Included
+          </span>
+          {project.exampleDeliverables.slice(0, 4).map((item, idx) => (
             <div key={idx} className="flex items-center gap-1.5 text-xs text-gray-300">
               <CheckCircle2 className="w-3 h-3 text-[#D4AF37] shrink-0" />
               <span className="truncate">{item}</span>
@@ -72,19 +104,19 @@ export const PortfolioGridCard: React.FC<PortfolioGridCardProps> = ({
           ))}
         </div>
 
-        {/* Action Button */}
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            onViewProject(project);
-          }}
-          className="w-full py-2.5 rounded-xl bg-white/5 group-hover:bg-[#D4AF37] group-hover:text-black text-gray-200 text-xs font-semibold border border-white/10 group-hover:border-[#D4AF37] transition-all flex items-center justify-center gap-2 cursor-pointer"
-        >
-          <span>View Project</span>
-          <ArrowRight className="w-3.5 h-3.5" />
-        </button>
+        {/* Action Buttons */}
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => onViewProject(project)}
+            className="flex-1 py-2.5 rounded-xl bg-white/5 hover:bg-[#D4AF37] hover:text-black text-gray-200 text-xs font-semibold border border-white/10 hover:border-[#D4AF37] transition-all flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <Maximize2 className="w-3.5 h-3.5" />
+            <span>Expand &amp; View Project</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
       </div>
-
     </div>
   );
 };

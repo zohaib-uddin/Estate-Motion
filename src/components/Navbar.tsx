@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Play, Menu, X, ArrowRight } from 'lucide-react';
+import { Menu, X, ArrowRight } from 'lucide-react';
 import { NavTab } from '../types';
+import { EstateMotionLogo } from './EstateMotionLogo';
 
 interface NavbarProps {
   activeTab: NavTab;
@@ -50,14 +51,9 @@ export const Navbar: React.FC<NavbarProps> = ({
         <a
           href="/"
           onClick={(e) => handleNavClick('home', e)}
-          className="justify-self-start flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] rounded-lg"
+          className="justify-self-start flex items-center whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] rounded-lg"
         >
-          <span className="w-8 h-8 rounded-lg bg-[#13161C] border border-[#D4AF37]/45 flex items-center justify-center shrink-0">
-            <Play className="w-3.5 h-3.5 text-[#D4AF37] fill-[#D4AF37] ml-0.5" />
-          </span>
-          <span className="text-lg sm:text-xl font-bold tracking-tight text-white">
-            Estate<span className="text-[#D4AF37]">Motion</span>
-          </span>
+          <EstateMotionLogo variant="navbar" />
         </a>
 
         {/* Zone 2: Exact Horizontal Center Navigation Links */}
