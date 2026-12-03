@@ -11,6 +11,7 @@ import {
   SocialReelItem,
 } from '../types';
 import { LOCAL_ASSETS } from './assets';
+import { VIDEO_LINKS } from './videoConfig';
 
 export const HERO_IMAGE = LOCAL_ASSETS.luxuryVillaTwilight;
 export const CTA_BACKGROUND_IMAGE = LOCAL_ASSETS.coastalAirbnbPool;
@@ -235,8 +236,8 @@ export const SOCIAL_REELS_DATA: SocialReelItem[] = [
     duration: '15 Seconds',
     format: '9:16 Vertical HD',
     description: 'Fast-paced rhythmic transitions paired with dynamic audio designed for Instagram Reels & TikTok.',
-    thumbnail: LOCAL_ASSETS.luxuryVillaTwilight,
-    videoUrl: '',
+    thumbnail: VIDEO_LINKS.socialReels['reel-1'].coverImage,
+    videoUrl: VIDEO_LINKS.socialReels['reel-1'].verticalUrl || VIDEO_LINKS.socialReels['reel-1'].landscapeUrl,
     badge: 'Social Reach',
   },
   {
@@ -245,8 +246,8 @@ export const SOCIAL_REELS_DATA: SocialReelItem[] = [
     duration: '30 Seconds',
     format: '9:16 Vertical HD',
     description: 'Room-by-room vertical tour complete with animated text callouts and agent lower-third branding.',
-    thumbnail: LOCAL_ASSETS.modernLivingStaged,
-    videoUrl: '',
+    thumbnail: VIDEO_LINKS.socialReels['reel-2'].coverImage,
+    videoUrl: VIDEO_LINKS.socialReels['reel-2'].verticalUrl || VIDEO_LINKS.socialReels['reel-2'].landscapeUrl,
     badge: 'High Engagement',
   },
   {
@@ -255,8 +256,8 @@ export const SOCIAL_REELS_DATA: SocialReelItem[] = [
     duration: '20 Seconds',
     format: '9:16 Vertical HD',
     description: 'Focused spotlight on outdoor infinity pool, ocean views, and hospitality amenities.',
-    thumbnail: LOCAL_ASSETS.coastalAirbnbPool,
-    videoUrl: '',
+    thumbnail: VIDEO_LINKS.socialReels['reel-3'].coverImage,
+    videoUrl: VIDEO_LINKS.socialReels['reel-3'].verticalUrl || VIDEO_LINKS.socialReels['reel-3'].landscapeUrl,
     badge: 'Airbnb Favorite',
   },
 ];
@@ -301,10 +302,11 @@ export const DEMO_PROJECTS: DemoProject[] = [
   {
     id: 'demo-1',
     title: 'Bellevue Glass Residence',
-    location: 'Bellevue, Washington',
+    location: 'Seattle / Bellevue, WA',
     propertyType: 'Luxury Home',
     serviceUsed: 'Property Walkthrough ($200)',
-    thumbnail: LOCAL_ASSETS.luxuryVillaTwilight,
+    thumbnail: VIDEO_LINKS.homeDemos['demo-1'].coverImage,
+    videoUrl: VIDEO_LINKS.homeDemos['demo-1'].landscapeUrl,
     sqft: '6,400 sq ft',
     highlights: [
       '4K Interior & Pool Transitions',
@@ -321,7 +323,8 @@ export const DEMO_PROJECTS: DemoProject[] = [
     location: 'New York, NY',
     propertyType: 'Condo / Apartment',
     serviceUsed: 'Virtual Staging & Walkthrough',
-    thumbnail: LOCAL_ASSETS.modernLivingStaged,
+    thumbnail: VIDEO_LINKS.homeDemos['demo-2'].coverImage,
+    videoUrl: VIDEO_LINKS.homeDemos['demo-2'].landscapeUrl,
     sqft: '3,800 sq ft',
     highlights: [
       'Generative Interior Furnishing',
@@ -338,7 +341,8 @@ export const DEMO_PROJECTS: DemoProject[] = [
     location: 'Malibu, California',
     propertyType: 'Airbnb / Short-Term',
     serviceUsed: 'Airbnb Media Kit',
-    thumbnail: LOCAL_ASSETS.coastalAirbnbPool,
+    thumbnail: VIDEO_LINKS.homeDemos['demo-3'].coverImage,
+    videoUrl: VIDEO_LINKS.homeDemos['demo-3'].landscapeUrl,
     sqft: '4,100 sq ft',
     highlights: [
       'Infinity Pool Sunset Highlight',
@@ -355,7 +359,8 @@ export const DEMO_PROJECTS: DemoProject[] = [
     location: 'Aspen, Colorado',
     propertyType: 'Land & Acreage',
     serviceUsed: 'Land & Acreage Aerial Tour',
-    thumbnail: LOCAL_ASSETS.aerialRanchLand,
+    thumbnail: VIDEO_LINKS.homeDemos['demo-4'].coverImage,
+    videoUrl: VIDEO_LINKS.homeDemos['demo-4'].landscapeUrl,
     sqft: '45 Acres',
     highlights: [
       'Digital Boundary Line Overlays',

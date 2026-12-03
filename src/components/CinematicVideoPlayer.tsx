@@ -26,6 +26,13 @@ interface CinematicVideoPlayerProps {
   isExpandedModal?: boolean;
 }
 
+const formatTime = (sec: number) => {
+  const safe = Number.isFinite(sec) && sec > 0 ? sec : 0;
+  const mins = Math.floor(safe / 60);
+  const secs = Math.floor(safe % 60);
+  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+};
+
 export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
   title,
   poster,
@@ -40,18 +47,22 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const rangeRef = useRef<HTMLInputElement | null>(null);
+  const timeTextRef = useRef<HTMLSpanElement | null>(null);
   const audioCtxRef = useRef<AudioContext | null>(null);
   const audioGainRef = useRef<GainNode | null>(null);
 
   const [nativeFailed, setNativeFailed] = useState<boolean>(false);
   const [nativeReady, setNativeReady] = useState<boolean>(false);
+  const [isBuffering, setIsBuffering] = useState<boolean>(false);
   const [isPlaying, setIsPlaying] = useState<boolean>(autoPlay);
   const [isMuted, setIsMuted] = useState<boolean>(initialMuted);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
-  const [progress, setProgress] = useState<number>(0); // 0 - 100
+  const [progress, setProgress] = useState<number>(0); // Used for synthetic fallback only
   const [durationSec, setDurationSec] = useState<number>(20);
   const [showingEndLogo, setShowingEndLogo] = useState<boolean>(false);
   const endHoldTimerRef = useRef<number | null>(null);
+  const endLogoActiveRef = useRef<boolean>(false);
 
   const activeSource = optimizeCloudinaryVideoUrl(videoUrl || '');
   const hasNativeVideo = Boolean(activeSource) && !nativeFailed;
@@ -73,18 +84,39 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
     }
   }, []);
 
-  // Reset state when video source changes
+  const syncDomTimeline = useCallback((current: number, total: number) => {
+    const pct = total > 0 ? Math.min(100, Math.max(0, (current / total) * 100)) : 0;
+    if (rangeRef.current) {
+      rangeRef.current.value = String(pct);
+    }
+    if (timeTextRef.current) {
+      timeTextRef.current.textContent = `${formatTime(current)} / ${formatTime(total)}`;
+    }
+    const shouldShowEnd = pct >= 93;
+    if (shouldShowEnd !== endLogoActiveRef.current) {
+      endLogoActiveRef.current = shouldShowEnd;
+      setShowingEndLogo(shouldShowEnd);
+    }
+  }, []);
+
+  // Reset state only when source URL changes
   useEffect(() => {
     clearEndTimer();
+    endLogoActiveRef.current = false;
     setNativeFailed(false);
     setNativeReady(false);
+    setIsBuffering(Boolean(activeSource));
     setProgress(0);
     setShowingEndLogo(false);
     setIsPlaying(autoPlay);
+    if (rangeRef.current) rangeRef.current.value = '0';
   }, [activeSource, autoPlay, clearEndTimer]);
 
   useEffect(() => {
     setIsMuted(initialMuted);
+    if (videoRef.current) {
+      videoRef.current.muted = initialMuted;
+    }
   }, [initialMuted]);
 
   useEffect(() => {
@@ -106,28 +138,29 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
     return () => document.removeEventListener('fullscreenchange', onFsChange);
   }, []);
 
-  // Sync native video muted & play state (with autoplay-with-sound graceful fallback)
+  // Control native video play/pause cleanly without interrupting active buffering
   useEffect(() => {
     const vid = videoRef.current;
     if (!hasNativeVideo || !vid) return;
 
     vid.muted = isMuted;
-    if (isPlaying && !showingEndLogo) {
-      const playPromise = vid.play();
-      if (playPromise && typeof playPromise.catch === 'function') {
-        playPromise.catch(() => {
-          // If browser blocks unmuted autoplay, fallback cleanly to muted autoplay
-          if (!vid.muted) {
-            vid.muted = true;
-            setIsMuted(true);
-            vid.play().catch(() => {});
-          }
-        });
+    if (isPlaying) {
+      if (vid.paused) {
+        const playPromise = vid.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {
+            if (!vid.muted) {
+              vid.muted = true;
+              setIsMuted(true);
+              vid.play().catch(() => {});
+            }
+          });
+        }
       }
-    } else if (!isPlaying) {
+    } else if (!vid.paused) {
       vid.pause();
     }
-  }, [hasNativeVideo, isPlaying, isMuted, showingEndLogo, activeSource]);
+  }, [hasNativeVideo, isPlaying, isMuted, activeSource]);
 
   // Gentle ambient architectural pad audio for motion preview when no native track is attached
   useEffect(() => {
@@ -150,7 +183,6 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
         masterGain.gain.value = 0.04;
         masterGain.connect(ctx.destination);
 
-        // Warm cinematic chord (C2, G2, D3, E3, B3)
         const freqs = [130.81, 196.0, 293.66, 329.63];
         freqs.forEach((f, i) => {
           const osc = ctx.createOscillator();
@@ -178,7 +210,7 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
     }
   }, [hasNativeVideo, isPlaying, isMuted]);
 
-  // Synthetic 60fps walkthrough engine when Cloudinary URL isn't populated yet
+  // Synthetic 60fps walkthrough engine only when no native Cloudinary/local video URL exists
   useEffect(() => {
     if (hasNativeVideo || !isPlaying || showingEndLogo) return;
     let lastTime = performance.now();
@@ -190,14 +222,19 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
       setProgress((prev) => {
         const next = prev + (dt / durationSec) * 100;
         if (next >= 100) {
+          if (rangeRef.current) rangeRef.current.value = '100';
+          endLogoActiveRef.current = true;
           setShowingEndLogo(true);
           clearEndTimer();
           endHoldTimerRef.current = window.setTimeout(() => {
+            endLogoActiveRef.current = false;
             setShowingEndLogo(false);
+            if (rangeRef.current) rangeRef.current.value = '0';
             setProgress(0);
           }, 1500);
           return 100;
         }
+        if (rangeRef.current) rangeRef.current.value = String(next);
         return next;
       });
       rafId = requestAnimationFrame(tick);
@@ -209,18 +246,15 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
 
   const togglePlay = () => {
     clearEndTimer();
-    if (showingEndLogo) {
-      setShowingEndLogo(false);
-      setProgress(0);
-      if (hasNativeVideo && videoRef.current) {
+    if (hasNativeVideo && videoRef.current) {
+      if (endLogoActiveRef.current && videoRef.current.ended) {
+        endLogoActiveRef.current = false;
+        setShowingEndLogo(false);
         videoRef.current.currentTime = 0;
         videoRef.current.play().catch(() => {});
+        setIsPlaying(true);
+        return;
       }
-      setIsPlaying(true);
-      return;
-    }
-
-    if (hasNativeVideo && videoRef.current) {
       if (videoRef.current.paused) {
         videoRef.current.muted = isMuted;
         videoRef.current.play().catch(() => {});
@@ -246,22 +280,29 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
   const handleRestart = (e: React.MouseEvent) => {
     e.stopPropagation();
     clearEndTimer();
+    endLogoActiveRef.current = false;
     setShowingEndLogo(false);
     setProgress(0);
     if (hasNativeVideo && videoRef.current) {
       videoRef.current.currentTime = 0;
       videoRef.current.muted = isMuted;
       videoRef.current.play().catch(() => {});
+      syncDomTimeline(0, videoRef.current.duration || durationSec);
     }
     setIsPlaying(true);
   };
 
   const handleScrub = (val: number) => {
     clearEndTimer();
-    setShowingEndLogo(false);
-    setProgress(val);
+    if (rangeRef.current) rangeRef.current.value = String(val);
     if (hasNativeVideo && videoRef.current && videoRef.current.duration) {
-      videoRef.current.currentTime = (val / 100) * videoRef.current.duration;
+      const targetTime = (val / 100) * videoRef.current.duration;
+      videoRef.current.currentTime = targetTime;
+      syncDomTimeline(targetTime, videoRef.current.duration);
+    } else {
+      endLogoActiveRef.current = val >= 93;
+      setShowingEndLogo(val >= 93);
+      setProgress(val);
     }
   };
 
@@ -285,26 +326,23 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
   };
 
   const handleNativeEnded = () => {
+    endLogoActiveRef.current = true;
     setShowingEndLogo(true);
     clearEndTimer();
     endHoldTimerRef.current = window.setTimeout(() => {
+      endLogoActiveRef.current = false;
       setShowingEndLogo(false);
-      setProgress(0);
-      if (videoRef.current && isPlaying) {
+      if (videoRef.current) {
         videoRef.current.currentTime = 0;
-        videoRef.current.play().catch(() => {});
+        syncDomTimeline(0, videoRef.current.duration || durationSec);
+        if (isPlaying) {
+          videoRef.current.play().catch(() => {});
+        }
       }
     }, 1500);
   };
 
-  const formatTime = (sec: number) => {
-    const safe = Number.isFinite(sec) && sec > 0 ? sec : 0;
-    const mins = Math.floor(safe / 60);
-    const secs = Math.floor(safe % 60);
-    return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-  };
-
-  // Current slide math for zero-404 motion preview
+  // Current slide math for zero-404 motion preview fallback
   const slideIndex = Math.min(
     sequenceImages.length - 1,
     Math.floor((progress / 100) * sequenceImages.length)
@@ -314,16 +352,15 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
   const currentTranslateX = (slideIndex % 2 === 0 ? -1 : 1) * (slideLocalProgress - 0.5) * 3;
   const currentSeconds = (progress / 100) * durationSec;
 
-  // Show end logo right before video finishes (last 7%) or during end-hold slate
-  const showEndOverlay = showingEndLogo || progress >= 93;
+  const showEndOverlay = showingEndLogo || (!hasNativeVideo && progress >= 93);
 
   const containerDimensionsClass = isFullscreen
     ? 'w-screen h-screen !max-w-none !max-h-none'
     : aspectRatio === '9:16'
-    ? 'aspect-[9/16] h-[52vh] sm:h-[58vh] max-h-[540px] w-auto mx-auto'
+    ? 'aspect-[9/16] w-[min(88vw,420px)] sm:w-[440px] mx-auto'
     : compactCardMode
     ? 'aspect-video w-full'
-    : 'aspect-video w-full max-h-[58vh]';
+    : 'aspect-video w-full max-h-[60vh]';
 
   return (
     <div
@@ -335,7 +372,6 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
       {/* 1. Native HTML5 Video Layer (Cloudinary or Local Import) */}
       {hasNativeVideo ? (
         <>
-          {/* Original Cover Poster shown instantaneously before first frame paints */}
           {!nativeReady && (
             <img
               src={poster}
@@ -358,26 +394,38 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
             disableRemotePlayback
             onContextMenu={(e) => e.preventDefault()}
             onDragStart={(e) => e.preventDefault()}
-            onLoadedData={() => setNativeReady(true)}
+            onLoadStart={() => setIsBuffering(true)}
             onLoadedMetadata={(e) => {
               const vid = e.currentTarget;
               if (vid.duration && Number.isFinite(vid.duration)) {
                 setDurationSec(vid.duration);
+                syncDomTimeline(vid.currentTime || 0, vid.duration);
               }
-              setNativeReady(true);
             }}
+            onCanPlay={() => {
+              setNativeReady(true);
+              setIsBuffering(false);
+            }}
+            onPlaying={() => {
+              setNativeReady(true);
+              setIsBuffering(false);
+              setIsPlaying(true);
+            }}
+            onWaiting={() => setIsBuffering(true)}
             onTimeUpdate={(e) => {
               const vid = e.currentTarget;
               if (vid.duration) {
-                setProgress((vid.currentTime / vid.duration) * 100);
+                syncDomTimeline(vid.currentTime, vid.duration);
               }
             }}
             onEnded={handleNativeEnded}
-            onPlay={() => setIsPlaying(true)}
             onPause={() => {
-              if (!showingEndLogo) setIsPlaying(false);
+              if (!endLogoActiveRef.current) setIsPlaying(false);
             }}
-            onError={() => setNativeFailed(true)}
+            onError={() => {
+              setIsBuffering(false);
+              setNativeFailed(true);
+            }}
             className="absolute inset-0 w-full h-full object-cover bg-black pointer-events-none"
           />
         </>
@@ -399,7 +447,7 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
         </div>
       )}
 
-      {/* Protective Click-Shield Layer: blocks right-click/download-frame on <video> & toggles play */}
+      {/* Protective Click-Shield Layer */}
       <div
         onClick={togglePlay}
         onContextMenu={(e) => e.preventDefault()}
@@ -408,18 +456,18 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
         aria-label={isPlaying ? 'Pause video' : 'Play video'}
       />
 
-      {/* Embedded Realistic Studio Watermark (Bottom-Center, slightly raised above controls) */}
+      {/* Embedded Realistic Studio Watermark — Identical Size & Position Across All Aspect Ratios */}
       {!compactCardMode && (
         <div
-          className={`absolute left-1/2 -translate-x-1/2 z-15 pointer-events-none transition-opacity duration-500 ${
-            aspectRatio === '9:16' ? 'bottom-16 sm:bottom-20' : 'bottom-14 sm:bottom-16'
-          } ${showEndOverlay ? 'opacity-0' : 'opacity-75'}`}
+          className={`absolute bottom-14 sm:bottom-16 left-1/2 -translate-x-1/2 z-15 pointer-events-none transition-opacity duration-500 ${
+            showEndOverlay ? 'opacity-0' : 'opacity-75'
+          }`}
         >
           <EstateMotionLogo variant="watermark" aspectRatio={aspectRatio} />
         </div>
       )}
 
-      {/* End-of-Video Branded Outro Slate (Logo + Text before loop) */}
+      {/* End-of-Video Branded Outro Slate */}
       <div
         className={`absolute inset-0 z-15 pointer-events-none flex items-center justify-center bg-[#0B0D10]/72 backdrop-blur-[2px] transition-opacity duration-500 ${
           showEndOverlay ? 'opacity-100' : 'opacity-0'
@@ -427,6 +475,11 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
       >
         <EstateMotionLogo variant="endcard" aspectRatio={aspectRatio} />
       </div>
+
+      {/* Subtle Buffering Spinner */}
+      {hasNativeVideo && isBuffering && isPlaying && !showEndOverlay && (
+        <div className="absolute inset-0 m-auto z-20 w-10 h-10 rounded-full border-2 border-[#D4AF37] border-t-transparent animate-spin pointer-events-none" />
+      )}
 
       {/* Center Play Button when Paused */}
       {!isPlaying && !showEndOverlay && (
@@ -457,11 +510,12 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
       >
         {/* Timeline Scrubber */}
         <input
+          ref={rangeRef}
           type="range"
           min={0}
           max={100}
           step={0.1}
-          value={progress}
+          defaultValue={0}
           onChange={(e) => handleScrub(Number(e.target.value))}
           aria-label="Video timeline scrubber"
           className="w-full h-1.5 bg-white/25 rounded-full appearance-none cursor-pointer accent-[#D4AF37]"
@@ -475,7 +529,11 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
               className="p-1.5 rounded-lg bg-white/10 hover:bg-[#D4AF37] hover:text-[#0B0D10] transition-colors cursor-pointer"
               aria-label={isPlaying ? 'Pause video' : 'Play video'}
             >
-              {isPlaying ? <Pause className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <Play className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
+              {isPlaying ? (
+                <Pause className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              ) : (
+                <Play className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              )}
             </button>
 
             {!compactCardMode && (
@@ -507,8 +565,13 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
               )}
             </button>
 
-            <span className="font-mono text-[10px] sm:text-[11px] text-gray-300 tabular-nums ml-0.5">
-              {formatTime(currentSeconds)} / {formatTime(durationSec)}
+            <span
+              ref={timeTextRef}
+              className="font-mono text-[10px] sm:text-[11px] text-gray-300 tabular-nums ml-0.5"
+            >
+              {hasNativeVideo
+                ? `00:00 / ${formatTime(durationSec)}`
+                : `${formatTime(currentSeconds)} / ${formatTime(durationSec)}`}
             </span>
           </div>
 

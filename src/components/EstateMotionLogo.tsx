@@ -12,7 +12,6 @@ export const EstateMotionLogo: React.FC<EstateMotionLogoProps> = ({
   className = '',
 }) => {
   if (variant === 'watermark') {
-    const isPortrait = aspectRatio === '9:16';
     return (
       <div
         className={`pointer-events-none select-none flex flex-col items-center justify-center ${className}`}
@@ -21,14 +20,10 @@ export const EstateMotionLogo: React.FC<EstateMotionLogoProps> = ({
         }}
         aria-hidden="true"
       >
-        <div
-          className={`flex items-center gap-2 ${
-            isPortrait ? 'scale-90' : 'scale-100'
-          }`}
-        >
+        <div className="flex items-center gap-2">
           <svg
             viewBox="0 0 44 44"
-            className={`${isPortrait ? 'w-6 h-6' : 'w-7 h-7 sm:w-8 sm:h-8'} shrink-0 opacity-85`}
+            className="w-7 h-7 sm:w-8 sm:h-8 shrink-0 opacity-85"
             fill="none"
           >
             <defs>
@@ -61,18 +56,9 @@ export const EstateMotionLogo: React.FC<EstateMotionLogoProps> = ({
             />
           </svg>
 
-          <div className="flex flex-col leading-none">
-            <span
-              className={`font-bold tracking-[0.06em] text-white/85 ${
-                isPortrait ? 'text-xs sm:text-sm' : 'text-sm sm:text-base'
-              }`}
-            >
-              Estate<span className="text-[#E5C158]">Motion</span>
-            </span>
-            <span className="text-[8px] sm:text-[9px] uppercase tracking-[0.26em] text-white/60 mt-0.5">
-              Walkthrough Studio
-            </span>
-          </div>
+          <span className="font-bold tracking-[0.06em] text-white/85 text-sm sm:text-base leading-none">
+            Estate<span className="text-[#E5C158]">Motion</span>
+          </span>
         </div>
       </div>
     );

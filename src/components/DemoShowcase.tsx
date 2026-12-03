@@ -160,7 +160,7 @@ export const DemoShowcase: React.FC<DemoShowcaseProps> = ({ onSelectProjectForDe
           <div
             className={`relative w-full max-h-full flex flex-col bg-[#13161C] rounded-2xl border border-[#D4AF37]/30 overflow-hidden shadow-2xl transition-all ${
               aspectMode === '9:16'
-                ? 'max-w-[400px]'
+                ? 'max-w-lg sm:max-w-xl'
                 : theaterExpanded
                 ? 'max-w-5xl'
                 : 'max-w-3xl'

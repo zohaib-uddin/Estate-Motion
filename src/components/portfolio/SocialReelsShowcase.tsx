@@ -105,7 +105,7 @@ export const SocialReelsShowcase: React.FC<SocialReelsShowcaseProps> = ({ onRequ
           onContextMenu={(e) => e.preventDefault()}
         >
           <div
-            className="relative w-full max-w-[400px] max-h-full flex flex-col bg-[#13161C] rounded-2xl sm:rounded-3xl border border-[#D4AF37]/40 overflow-hidden shadow-2xl"
+            className="relative w-full max-w-lg sm:max-w-xl max-h-full flex flex-col bg-[#13161C] rounded-2xl sm:rounded-3xl border border-[#D4AF37]/40 overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="shrink-0 px-4 py-3 bg-[#0B0D10] border-b border-white/10 flex items-center justify-between gap-2">

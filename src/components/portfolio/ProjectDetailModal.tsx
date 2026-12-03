@@ -43,7 +43,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
     >
       <div
         className={`relative w-full max-h-full flex flex-col bg-[#13161C] rounded-2xl sm:rounded-3xl border border-[#D4AF37]/30 overflow-hidden shadow-2xl text-white transition-all ${
-          activeFormat === '9:16' ? 'max-w-2xl' : 'max-w-4xl lg:max-w-5xl'
+          activeFormat === '9:16' ? 'max-w-3xl' : 'max-w-4xl lg:max-w-5xl'
         }`}
         onClick={(e) => e.stopPropagation()}
       >

@@ -215,7 +215,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
         >
           <div
             className={`w-full max-h-full flex flex-col bg-[#13161C] rounded-2xl border border-[#D4AF37]/40 overflow-hidden shadow-2xl ${
-              activeFormat === '9:16' ? 'max-w-[400px]' : 'max-w-4xl lg:max-w-5xl'
+              activeFormat === '9:16' ? 'max-w-lg sm:max-w-xl' : 'max-w-4xl lg:max-w-5xl'
             }`}
             onClick={(e) => e.stopPropagation()}
           >

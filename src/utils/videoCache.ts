@@ -1,6 +1,6 @@
 import { VIDEO_LINKS, optimizeCloudinaryVideoUrl } from '../data/videoConfig';
 
-const CACHE_STORAGE_KEY = 'estatemotion_video_manifest_v1';
+const CACHE_STORAGE_KEY = 'estatemotion_video_manifest_v2';
 
 interface CachedVideoManifest {
   updatedAt: number;
@@ -8,7 +8,7 @@ interface CachedVideoManifest {
   covers: string[];
 }
 
-const memoryBlobCache = new Map<string, string>();
+const warmedRangeUrls = new Set<string>();
 let hasWarmed = false;
 
 function collectAllEntries() {
@@ -36,8 +36,9 @@ function collectAllEntries() {
 }
 
 /**
- * Persists video URLs & poster covers into localStorage + sessionStorage on first visit
- * and preloads covers + video metadata so refreshes and subsequent visits render instantly.
+ * Persists video URLs & poster covers into localStorage + sessionStorage on first visit,
+ * preloads cover images immediately, and gently warms initial video headers sequentially
+ * (never saturating bandwidth so the active playing video buffers cleanly without stuttering).
  */
 export function warmAndCacheVideoAssets(): void {
   if (typeof window === 'undefined' || hasWarmed) return;
@@ -59,51 +60,46 @@ export function warmAndCacheVideoAssets(): void {
     // Ignore storage quota errors in restricted frames
   }
 
-  // Preload cover posters immediately so thumbnails never flicker
+  // Preload cover images immediately so thumbnails display instantaneously
   covers.forEach((coverUrl) => {
     const img = new Image();
     img.decoding = 'async';
     img.src = coverUrl;
   });
 
-  // Warm Cloudinary video links in browser cache / CacheStorage if available
-  const uniqueVideoUrls = Array.from(new Set(Object.values(urls).filter(Boolean)));
-  uniqueVideoUrls.forEach((rawUrl) => {
-    const url = optimizeCloudinaryVideoUrl(rawUrl);
-    if (!url || memoryBlobCache.has(url)) return;
+  // Gently pre-warm initial 256 KB of the primary videos sequentially so we don't choke active playback bandwidth
+  const priorityUrls = Array.from(
+    new Set(
+      [
+        VIDEO_LINKS.homepageComparison.landscapeUrl,
+        VIDEO_LINKS.homeDemos['demo-1'].landscapeUrl,
+        VIDEO_LINKS.homeDemos['demo-2'].landscapeUrl,
+        VIDEO_LINKS.homeDemos['demo-3'].landscapeUrl,
+        VIDEO_LINKS.homeDemos['demo-4'].landscapeUrl,
+      ].filter(Boolean)
+    )
+  );
 
-    // Inject preload link for fast playback startup
-    try {
-      const existing = document.querySelector(`link[data-em-preload="${CSS.escape(url)}"]`);
-      if (!existing) {
-        const link = document.createElement('link');
-        link.rel = 'preload';
-        link.as = 'video';
-        link.href = url;
-        link.setAttribute('data-em-preload', url);
-        document.head.appendChild(link);
+  (async () => {
+    for (const rawUrl of priorityUrls) {
+      const url = optimizeCloudinaryVideoUrl(rawUrl);
+      if (!url || !url.startsWith('http') || warmedRangeUrls.has(url)) continue;
+      warmedRangeUrls.add(url);
+      try {
+        await fetch(url, {
+          method: 'GET',
+          mode: 'cors',
+          headers: { Range: 'bytes=0-262143' },
+        });
+      } catch {
+        // Ignore network errors
       }
-    } catch {
-      // Ignore invalid selector edge cases
     }
-
-    // Warm via Cache API + background range fetch so subsequent plays are instant
-    if ('caches' in window && url.startsWith('http')) {
-      window.caches
-        .open('estatemotion-video-cache-v1')
-        .then(async (cache) => {
-          const hit = await cache.match(url);
-          if (!hit) {
-            await cache.add(new Request(url, { mode: 'cors' })).catch(() => {});
-          }
-        })
-        .catch(() => {});
-    }
-  });
+  })();
 }
 
 /**
- * Resolves a cached/optimized video URL instantaneously from session/local storage or live config.
+ * Resolves a cached/optimized video URL instantaneously from live config or session/local storage.
  */
 export function getCachedVideoUrl(id: string, rawFallback?: string, vertical = false): string {
   const key = vertical ? `${id}:vertical` : id;

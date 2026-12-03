@@ -29,7 +29,6 @@ export const BeforeAfterSlider: React.FC = () => {
   const [isMuted, setIsMuted] = useState(true);
   const [expandedOpen, setExpandedOpen] = useState(false);
   const [videoDuration, setVideoDuration] = useState<number>(18);
-  const [videoCurrentTime, setVideoCurrentTime] = useState<number>(0);
   const [nativeFailed, setNativeFailed] = useState<boolean>(false);
   const [nativeReady, setNativeReady] = useState<boolean>(false);
   const [naturalAspectRatio, setNaturalAspectRatio] = useState<number>(16 / 9);
@@ -38,6 +37,8 @@ export const BeforeAfterSlider: React.FC = () => {
   const modalCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const modalVideoRef = useRef<HTMLVideoElement | null>(null);
+  const timeLabelRef = useRef<HTMLSpanElement | null>(null);
+  const modalTimeLabelRef = useRef<HTMLSpanElement | null>(null);
 
   const comparisonEntry = VIDEO_LINKS.homepageComparison;
   const resolvedVideoUrl = getCachedVideoUrl(
@@ -108,7 +109,9 @@ export const BeforeAfterSlider: React.FC = () => {
       const shotDuration = 3.6;
       const totalDuration = shotDuration * images.length;
       const loopTime = pausedElapsed % totalDuration;
-      setVideoCurrentTime(loopTime);
+      if (timeLabelRef.current) {
+        timeLabelRef.current.textContent = `${formatTime(loopTime)} / ${formatTime(totalDuration)}`;
+      }
 
       const idxA = Math.floor(loopTime / shotDuration);
       const idxB = (idxA + 1) % images.length;
@@ -213,7 +216,10 @@ export const BeforeAfterSlider: React.FC = () => {
                 setNativeReady(true);
               }}
               onTimeUpdate={(e) => {
-                setVideoCurrentTime(e.currentTarget.currentTime);
+                const vid = e.currentTarget;
+                const formatted = `${formatTime(vid.currentTime)} / ${formatTime(vid.duration || videoDuration)}`;
+                if (timeLabelRef.current) timeLabelRef.current.textContent = formatted;
+                if (modalTimeLabelRef.current) modalTimeLabelRef.current.textContent = `Duration: ${formatTime(vid.duration || videoDuration)}`;
               }}
               onError={() => setNativeFailed(true)}
               className="absolute inset-0 w-full h-full object-cover pointer-events-none"
@@ -361,8 +367,8 @@ export const BeforeAfterSlider: React.FC = () => {
                 )}
               </button>
 
-              <span className="font-mono text-xs text-gray-400 tabular-nums px-2">
-                {formatTime(videoCurrentTime)} / {formatTime(videoDuration)}
+              <span ref={timeLabelRef} className="font-mono text-xs text-gray-400 tabular-nums px-2">
+                00:00 / {formatTime(videoDuration)}
               </span>
 
               <button
@@ -443,7 +449,7 @@ export const BeforeAfterSlider: React.FC = () => {
             <div className="flex-1 overflow-y-auto em-modal-scroll p-3 sm:p-5 space-y-3">
               {renderSliderStage(true)}
               <div className="flex items-center justify-between text-xs text-gray-400 px-1">
-                <span>Duration: {formatTime(videoDuration)}</span>
+                <span ref={modalTimeLabelRef}>Duration: {formatTime(videoDuration)}</span>
                 <span>Drag divider left or right to inspect finish</span>
               </div>
             </div>
