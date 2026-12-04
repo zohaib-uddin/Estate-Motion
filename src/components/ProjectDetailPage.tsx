@@ -96,7 +96,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
             title={project.title}
             subtitle={project.serviceUsed}
             poster={project.thumbnail}
-            videoUrl={activeFormat === '9:16' ? project.verticalVideoUrl || project.videoUrl : project.videoUrl}
+            videoUrl={project.videoUrl}
             aspectRatio={activeFormat}
             slides={project.galleryImages}
             autoPlay
@@ -209,32 +209,38 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
       {/* Large Theater Modal */}
       {theaterOpen && (
         <div
-          className="fixed inset-0 z-[60] bg-black/92 backdrop-blur-md flex items-center justify-center px-3 sm:px-6 pt-20 pb-20 md:pt-24 md:pb-12"
+          className="fixed inset-0 z-[60] bg-black/92 backdrop-blur-md flex items-center justify-center px-3 sm:px-6 pt-16 pb-16 sm:pt-20 sm:pb-6"
           onClick={() => setTheaterOpen(false)}
           onContextMenu={(e) => e.preventDefault()}
         >
           <div
             className={`w-full max-h-full flex flex-col bg-[#13161C] rounded-2xl border border-[#D4AF37]/40 overflow-hidden shadow-2xl ${
-              activeFormat === '9:16' ? 'max-w-lg sm:max-w-xl' : 'max-w-4xl lg:max-w-5xl'
+              activeFormat === '9:16' ? 'max-w-md sm:max-w-lg' : 'max-w-4xl lg:max-w-5xl'
             }`}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="shrink-0 px-5 py-3.5 bg-[#0B0D10] border-b border-white/10 flex items-center justify-between gap-3">
+            <div className="shrink-0 px-4 sm:px-5 py-3 bg-[#0B0D10] border-b border-white/10 flex items-center justify-between gap-3">
               <span className="text-sm font-bold text-white truncate">{project.title}</span>
               <button
                 type="button"
                 onClick={() => setTheaterOpen(false)}
-                className="p-2 rounded-lg bg-white/10 text-gray-200 hover:bg-[#D4AF37] hover:text-[#0B0D10] transition-colors cursor-pointer"
+                className="p-1.5 sm:p-2 rounded-lg bg-white/10 text-gray-200 hover:bg-[#D4AF37] hover:text-[#0B0D10] transition-colors cursor-pointer"
                 aria-label="Close modal"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
             </div>
-            <div className="flex-1 overflow-y-auto em-modal-scroll p-2 sm:p-4 bg-[#0B0D10]">
+            <div
+              className={`flex-1 min-h-0 p-1.5 sm:p-3 bg-[#0B0D10] ${
+                activeFormat === '9:16'
+                  ? 'overflow-hidden flex items-center justify-center'
+                  : 'overflow-y-auto em-modal-scroll'
+              }`}
+            >
               <CinematicVideoPlayer
                 title={project.title}
                 poster={project.thumbnail}
-                videoUrl={activeFormat === '9:16' ? project.verticalVideoUrl || project.videoUrl : project.videoUrl}
+                videoUrl={project.videoUrl}
                 aspectRatio={activeFormat}
                 slides={project.galleryImages}
                 autoPlay

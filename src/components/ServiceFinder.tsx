@@ -69,16 +69,16 @@ export const ServiceFinder: React.FC<ServiceFinderProps> = ({ onRequestDemo }) =
             <HelpCircle className="w-3.5 h-3.5" />
             <span>INTERACTIVE FINDER</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white font-serif">
+          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white font-serif">
             Not Sure What Your Property Needs?
           </h2>
-          <p className="text-gray-300 text-base sm:text-lg">
+          <p className="text-gray-300 text-sm sm:text-lg">
             Answer two quick questions below to see our recommended property media solution instantly.
           </p>
         </div>
 
         {/* Finder Controls Container */}
-        <div className="bg-[#0F1115] rounded-3xl border border-white/10 p-6 sm:p-10 space-y-8 shadow-2xl">
+        <div className="bg-[#0F1115] rounded-2xl sm:rounded-3xl border border-white/10 p-4 sm:p-10 space-y-6 sm:space-y-8 shadow-2xl">
           
           {/* Step 1: What are you marketing? */}
           <div className="space-y-4">
@@ -129,9 +129,9 @@ export const ServiceFinder: React.FC<ServiceFinderProps> = ({ onRequestDemo }) =
           </div>
 
           {/* Results Box */}
-          <div className="pt-6 border-t border-white/10 space-y-4 bg-[#161920]/80 p-6 rounded-2xl border border-[#D4AF37]/30">
+          <div className="pt-5 sm:pt-6 border-t border-white/10 space-y-4 bg-[#161920]/80 p-4 sm:p-6 rounded-2xl border border-[#D4AF37]/30">
             <div className="flex items-center gap-2 text-xs font-bold text-[#D4AF37] uppercase tracking-wider">
-              <Sparkles className="w-4 h-4" />
+              <Sparkles className="w-4 h-4 shrink-0" />
               <span>RECOMMENDED SOLUTION FOR YOUR PROPERTY</span>
             </div>
 
@@ -141,6 +141,7 @@ export const ServiceFinder: React.FC<ServiceFinderProps> = ({ onRequestDemo }) =
                   <h4 className="text-sm font-bold text-white font-serif">{rec.title}</h4>
                   <p className="text-xs text-gray-300 leading-relaxed">{rec.desc}</p>
                   <button
+                    type="button"
                     onClick={() => onRequestDemo(rec.service)}
                     className="mt-2 text-xs font-bold text-[#D4AF37] hover:underline flex items-center gap-1 cursor-pointer"
                   >
@@ -151,13 +152,14 @@ export const ServiceFinder: React.FC<ServiceFinderProps> = ({ onRequestDemo }) =
               ))}
             </div>
 
-            <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
+            <div className="pt-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
               <span className="text-xs text-gray-400">
                 Need advice on custom combination packages? We’re happy to review your property details.
               </span>
               <button
+                type="button"
                 onClick={() => onRequestDemo('Custom Advice')}
-                className="px-6 py-2.5 rounded-full bg-[#D4AF37] text-black font-bold text-xs hover:brightness-110 transition shadow cursor-pointer"
+                className="w-full sm:w-auto px-6 py-2.5 rounded-full bg-[#D4AF37] text-black font-bold text-xs hover:brightness-110 transition shadow cursor-pointer shrink-0"
               >
                 Talk to EstateMotion
               </button>

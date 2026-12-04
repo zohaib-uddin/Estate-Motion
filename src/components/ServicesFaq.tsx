@@ -49,10 +49,10 @@ export const ServicesFaq: React.FC<ServicesFaqProps> = ({ onRequestDemo }) => {
             <HelpCircle className="w-3.5 h-3.5" />
             <span>SERVICES FAQ</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white font-serif">
+          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white font-serif">
             Frequently Asked Questions
           </h2>
-          <p className="text-gray-300 text-base sm:text-lg">
+          <p className="text-gray-300 text-sm sm:text-lg">
             Have questions about EstateMotion property media services, turnaround times, or custom packages?
           </p>
         </div>
@@ -89,21 +89,22 @@ export const ServicesFaq: React.FC<ServicesFaqProps> = ({ onRequestDemo }) => {
         </div>
 
         {/* Bottom CTA Box */}
-        <div className="p-8 rounded-2xl bg-[#161920] border border-[#D4AF37]/30 text-center space-y-4">
+        <div className="p-5 sm:p-8 rounded-2xl bg-[#161920] border border-[#D4AF37]/30 text-center space-y-4">
           <div className="inline-flex items-center gap-2 text-xs font-bold text-[#D4AF37] uppercase tracking-wider">
-            <Sparkles className="w-4 h-4" />
+            <Sparkles className="w-4 h-4 shrink-0" />
             <span>READY TO ELEVATE YOUR PROPERTY LISTING?</span>
           </div>
-          <h3 className="text-2xl font-bold text-white font-serif">
-            Get a Tailored Property Demo & Custom Estimate
+          <h3 className="text-xl sm:text-2xl font-bold text-white font-serif">
+            Get a Tailored Property Demo &amp; Custom Estimate
           </h3>
-          <p className="text-sm text-gray-300 max-w-xl mx-auto">
+          <p className="text-xs sm:text-sm text-gray-300 max-w-xl mx-auto">
             Contact our property media team to discuss your listing goals, view relevant sample walkthroughs, and receive a customized media strategy.
           </p>
           <div className="pt-2">
             <button
+              type="button"
               onClick={onRequestDemo}
-              className="px-8 py-3.5 rounded-full bg-gradient-to-r from-[#D4AF37] via-[#E6C687] to-[#B89225] text-black font-bold hover:brightness-110 transition shadow-xl shadow-[#D4AF37]/20 inline-flex items-center gap-2 cursor-pointer text-sm"
+              className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-[#D4AF37] via-[#E6C687] to-[#B89225] text-black font-bold hover:brightness-110 transition shadow-xl shadow-[#D4AF37]/20 inline-flex items-center justify-center gap-2 cursor-pointer text-sm"
             >
               <span>Get Your Property Demo</span>
               <ArrowRight className="w-4 h-4" />

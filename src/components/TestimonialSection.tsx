@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Star, ShieldCheck, ArrowRight, Quote } from 'lucide-react';
 import { LOCAL_ASSETS } from '../data/assets';
+import { MobilePeekCarousel } from './MobilePeekCarousel';
 
 interface TestimonialSectionProps {
   onRequestDemo: () => void;
@@ -79,7 +80,7 @@ export const TestimonialSection: React.FC<TestimonialSectionProps> = ({ onReques
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="text-center max-w-3xl mx-auto space-y-3 mb-12 sm:mb-14"
+          className="text-center max-w-3xl mx-auto space-y-3 mb-10 sm:mb-14"
         >
           <span className="text-xs font-semibold uppercase tracking-widest text-[#D4AF37] block">
             Client Reviews
@@ -95,8 +96,12 @@ export const TestimonialSection: React.FC<TestimonialSectionProps> = ({ onReques
           </p>
         </motion.div>
 
-        {/* Reviews Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        {/* Reviews Carousel on Mobile / 4-Col Grid on Desktop */}
+        <MobilePeekCarousel
+          initialIndex={1}
+          desktopGridClassName="grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+          itemLabel="Swipe or tap arrows for reviews"
+        >
           {CLIENT_REVIEWS.map((review, idx) => (
             <motion.article
               key={review.id}
@@ -105,7 +110,7 @@ export const TestimonialSection: React.FC<TestimonialSectionProps> = ({ onReques
               viewport={{ once: true, amount: 0.12 }}
               transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
               whileHover={{ y: -4 }}
-              className="bg-[#13161C]/95 border border-white/10 hover:border-[#D4AF37]/45 p-6 rounded-2xl flex flex-col justify-between space-y-5 transition-colors"
+              className="bg-[#13161C]/95 border border-white/10 hover:border-[#D4AF37]/45 p-5 sm:p-6 rounded-2xl flex flex-col justify-between space-y-5 transition-colors"
             >
               <div className="space-y-3.5">
                 <div className="flex items-center justify-between gap-2">
@@ -147,7 +152,7 @@ export const TestimonialSection: React.FC<TestimonialSectionProps> = ({ onReques
               </div>
             </motion.article>
           ))}
-        </div>
+        </MobilePeekCarousel>
 
         {/* Agency Guarantee Box */}
         <motion.div
@@ -155,7 +160,7 @@ export const TestimonialSection: React.FC<TestimonialSectionProps> = ({ onReques
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="p-6 sm:p-8 rounded-2xl bg-[#13161C]/95 border border-[#D4AF37]/25 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+          className="mt-8 sm:mt-12 p-6 sm:p-8 rounded-2xl bg-[#13161C]/95 border border-[#D4AF37]/25 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
         >
           <div className="flex items-start sm:items-center gap-4">
             <div className="p-3 rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-[#D4AF37] shrink-0">

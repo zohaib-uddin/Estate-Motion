@@ -194,7 +194,7 @@ export const PackageEstimatorModal: React.FC<PackageEstimatorModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-center justify-center px-3 sm:px-6 pt-20 pb-20 md:pt-24 md:pb-12 bg-[#0B0D10]/92 backdrop-blur-md"
+      className="fixed inset-0 z-[60] flex items-center justify-center px-3 sm:px-6 pt-16 pb-16 sm:pt-20 sm:pb-6 bg-[#0B0D10]/92 backdrop-blur-md"
       onClick={onClose}
     >
       <div
@@ -202,16 +202,16 @@ export const PackageEstimatorModal: React.FC<PackageEstimatorModalProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Sticky Header */}
-        <div className="shrink-0 p-4 sm:p-6 bg-[#0B0D10] border-b border-white/10 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center text-[#D4AF37] shrink-0">
-              <Sparkles className="w-5 h-5" />
+        <div className="shrink-0 p-3.5 sm:p-6 bg-[#0B0D10] border-b border-white/10 flex items-center justify-between gap-2.5">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center text-[#D4AF37] shrink-0">
+              <Sparkles className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div className="min-w-0">
-              <h3 className="text-white text-base sm:text-xl font-bold truncate">
+              <h3 className="text-white text-sm sm:text-xl font-bold truncate">
                 Book Property Media &amp; Custom Demo
               </h3>
-              <p className="text-[#9CA3AF] text-xs truncate">
+              <p className="text-[#9CA3AF] text-[11px] sm:text-xs truncate">
                 Flat per-property pricing starting at $200 — 24–48h turnaround.
               </p>
             </div>
@@ -223,13 +223,13 @@ export const PackageEstimatorModal: React.FC<PackageEstimatorModalProps> = ({
             className="p-2 rounded-xl bg-white/10 text-[#F3F4F6] hover:bg-[#D4AF37] hover:text-[#0B0D10] transition-colors cursor-pointer shrink-0"
             aria-label="Close modal"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
         </div>
 
         {/* Body */}
         {submittedResult ? (
-          <div className="flex-1 overflow-y-auto em-modal-scroll p-8 sm:p-10 text-center space-y-6 bg-[#0B0D10]">
+          <div className="flex-1 overflow-y-auto em-modal-scroll p-6 sm:p-10 text-center space-y-6 bg-[#0B0D10]">
             <div className="w-16 h-16 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37] text-[#D4AF37] flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-8 h-8" />
             </div>
@@ -260,7 +260,7 @@ export const PackageEstimatorModal: React.FC<PackageEstimatorModalProps> = ({
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} noValidate className="flex-1 overflow-y-auto em-modal-scroll p-5 sm:p-8 space-y-6">
+          <form onSubmit={handleSubmit} noValidate className="flex-1 overflow-y-auto em-modal-scroll p-4 sm:p-7 space-y-5 sm:space-y-6">
             {submitError && (
               <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/40 text-red-300 text-xs flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />
@@ -350,13 +350,13 @@ export const PackageEstimatorModal: React.FC<PackageEstimatorModalProps> = ({
 
               <div>
                 <label className="block text-xs font-semibold text-[#F3F4F6] mb-1.5">I am a...</label>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                <div className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 gap-2">
                   {roles.map((r) => (
                     <button
                       type="button"
                       key={r}
                       onClick={() => setFormData({ ...formData, role: r })}
-                      className={`px-3 py-2 rounded-xl text-xs font-medium text-left transition-all border cursor-pointer ${
+                      className={`px-3 py-2.5 rounded-xl text-xs font-medium text-left transition-all border cursor-pointer ${
                         formData.role === r
                           ? 'bg-[#D4AF37] text-[#0B0D10] font-bold border-[#D4AF37]'
                           : 'bg-[#0B0D10] text-[#9CA3AF] border-white/10 hover:border-white/25 hover:text-white'

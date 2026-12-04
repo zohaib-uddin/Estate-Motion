@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { SERVICES_DATA } from '../data/mockData';
 import { Video, Sparkles, Clapperboard, Box, Compass, Smartphone, CheckCircle2, ArrowRight, Clock, Users } from 'lucide-react';
+import { MobilePeekCarousel } from './MobilePeekCarousel';
 
 interface ServicesSectionProps {
   onSelectService: (serviceTitle: string) => void;
@@ -35,7 +36,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="text-center max-w-3xl mx-auto mb-12 sm:mb-14 space-y-3"
+          className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 space-y-3"
         >
           <span className="text-xs font-semibold uppercase tracking-widest text-[#D4AF37] block">
             Agency Solutions
@@ -51,7 +52,11 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <MobilePeekCarousel
+          initialIndex={1}
+          desktopGridClassName="grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          itemLabel="Swipe or tap arrows for services"
+        >
           {SERVICES_DATA.map((service, idx) => (
             <motion.div
               key={service.id}
@@ -60,11 +65,11 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
               viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.45, delay: (idx % 3) * 0.08, ease: [0.16, 1, 0.3, 1] }}
               whileHover={{ y: -4 }}
-              className="bg-[#13161C]/95 rounded-2xl border border-white/10 hover:border-[#D4AF37]/50 p-6 flex flex-col justify-between transition-colors relative group"
+              className="bg-[#13161C]/95 rounded-2xl border border-white/10 hover:border-[#D4AF37]/50 p-5 sm:p-6 flex flex-col justify-between transition-colors relative group"
             >
               <div>
-                <div className="flex items-center justify-between gap-2 mb-5">
-                  <div className="w-11 h-11 rounded-xl bg-[#0B0D10] border border-white/10 flex items-center justify-center">
+                <div className="flex items-center justify-between gap-2 mb-4 sm:mb-5">
+                  <div className="w-11 h-11 rounded-xl bg-[#0B0D10] border border-white/10 flex items-center justify-center shrink-0">
                     {getServiceIcon(service.iconName)}
                   </div>
                   {service.badge && (
@@ -74,15 +79,15 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                   )}
                 </div>
 
-                <h3 className="text-lg font-bold text-white mb-2 group-hover:text-[#D4AF37] transition-colors">
+                <h3 className="text-base sm:text-lg font-bold text-white mb-2 group-hover:text-[#D4AF37] transition-colors">
                   {service.title}
                 </h3>
 
-                <p className="text-gray-300 text-sm leading-relaxed mb-5">
+                <p className="text-gray-300 text-xs sm:text-sm leading-relaxed mb-5">
                   {service.shortDesc}
                 </p>
 
-                <div className="space-y-2 mb-6 border-t border-white/10 pt-4">
+                <div className="space-y-2 mb-5 border-t border-white/10 pt-4">
                   <div className="text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-2">
                     Included Deliverables
                   </div>
@@ -96,14 +101,14 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
               </div>
 
               <div className="border-t border-white/10 pt-4 space-y-4">
-                <div className="flex items-center justify-between text-xs text-gray-400">
-                  <span className="flex items-center gap-1.5">
+                <div className="flex items-center justify-between gap-2 text-xs text-gray-400">
+                  <span className="flex items-center gap-1.5 shrink-0">
                     <Clock className="w-3.5 h-3.5 text-[#D4AF37]" />
                     {service.turnaround}
                   </span>
-                  <span className="flex items-center gap-1.5 text-[#F3F4F6] font-medium">
-                    <Users className="w-3.5 h-3.5 text-gray-400" />
-                    {service.idealFor.split(',')[0]}
+                  <span className="flex items-center gap-1.5 text-[#F3F4F6] font-medium truncate">
+                    <Users className="w-3.5 h-3.5 text-gray-400 shrink-0" />
+                    <span className="truncate">{service.idealFor.split(',')[0]}</span>
                   </span>
                 </div>
 
@@ -118,7 +123,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
               </div>
             </motion.div>
           ))}
-        </div>
+        </MobilePeekCarousel>
       </div>
     </section>
   );

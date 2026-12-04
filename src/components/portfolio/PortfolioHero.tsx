@@ -11,22 +11,22 @@ export const PortfolioHero: React.FC<PortfolioHeroProps> = ({
   onViewServices,
 }) => {
   return (
-    <div className="relative pt-32 pb-20 lg:pt-40 lg:pb-24 flex items-center justify-center bg-[#0B0D10]/68 overflow-hidden border-b border-white/10">
+    <div className="relative pt-24 pb-14 sm:pt-32 sm:pb-20 lg:pt-40 lg:pb-24 flex items-center justify-center bg-[#0B0D10]/68 overflow-hidden border-b border-white/10">
       <div className="absolute inset-0 z-0 pointer-events-none">
         <div className="absolute inset-0 bg-gradient-to-t from-[#0B0D10]/80 via-[#0B0D10]/55 to-[#0B0D10]/70" />
       </div>
 
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-7">
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5 sm:space-y-7">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#13161C] border border-[#D4AF37]/30 text-[#D4AF37] text-xs font-bold uppercase tracking-widest">
           <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
           <span>EstateMotion Portfolio</span>
         </div>
 
-        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
+        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
           See What We Create for <span className="text-[#D4AF37]">Your Property.</span>
         </h1>
 
-        <p className="text-[#9CA3AF] text-base sm:text-xl max-w-3xl mx-auto leading-relaxed">
+        <p className="text-[#9CA3AF] text-sm sm:text-lg lg:text-xl max-w-3xl mx-auto leading-relaxed">
           Explore 4K walkthroughs, AI virtual staging, aerial land boundary tours, and 3D property layouts—every project opens in our expandable cinema player.
         </p>
 

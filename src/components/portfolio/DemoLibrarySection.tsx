@@ -13,6 +13,7 @@ export const DemoLibrarySection: React.FC<DemoLibrarySectionProps> = ({ onReques
   const [selectedWorkflow, setSelectedWorkflow] = useState<DemoWorkflowItem>(
     DEMO_WORKFLOW_LIBRARY[0]
   );
+  const [userStartedWorkflow, setUserStartedWorkflow] = useState(false);
   const [theaterOpen, setTheaterOpen] = useState(false);
 
   const resolvedVideoUrl = getCachedVideoUrl(
@@ -46,25 +47,30 @@ export const DemoLibrarySection: React.FC<DemoLibrarySectionProps> = ({ onReques
             <span className="text-xs font-bold text-[#9CA3AF] uppercase tracking-wider block px-1">
               Select Workflow
             </span>
-            <div className="space-y-2">
+            <div className="flex lg:flex-col gap-2.5 overflow-x-auto no-scrollbar pb-1">
               {DEMO_WORKFLOW_LIBRARY.map((item) => {
                 const isSelected = selectedWorkflow.id === item.id;
                 return (
                   <button
                     type="button"
                     key={item.id}
-                    onClick={() => setSelectedWorkflow(item)}
-                    className={`w-full p-4 rounded-2xl text-left transition-all border cursor-pointer flex items-center justify-between gap-4 ${
+                    onClick={() => {
+                      setUserStartedWorkflow(true);
+                      setSelectedWorkflow(item);
+                    }}
+                    className={`shrink-0 w-[240px] sm:w-[270px] lg:w-full p-3.5 sm:p-4 rounded-2xl text-left transition-all border cursor-pointer flex items-center justify-between gap-3 sm:gap-4 ${
                       isSelected
                         ? 'bg-[#13161C] border-[#D4AF37] text-white'
                         : 'bg-[#13161C]/50 border-white/10 text-[#9CA3AF] hover:text-white'
                     }`}
                   >
-                    <div>
-                      <span className="text-[10px] font-bold text-[#D4AF37] uppercase tracking-wider block">
+                    <div className="min-w-0">
+                      <span className="text-[10px] font-bold text-[#D4AF37] uppercase tracking-wider block truncate">
                         {item.category}
                       </span>
-                      <h4 className="text-sm font-bold text-white mt-0.5">{item.title}</h4>
+                      <h4 className="text-xs sm:text-sm font-bold text-white mt-0.5 line-clamp-1">
+                        {item.title}
+                      </h4>
                     </div>
                     <ChevronRight
                       className={`w-4 h-4 shrink-0 transition-transform ${
@@ -83,7 +89,7 @@ export const DemoLibrarySection: React.FC<DemoLibrarySectionProps> = ({ onReques
                 <span className="text-xs font-bold text-[#D4AF37] uppercase">
                   {selectedWorkflow.category}
                 </span>
-                <h3 className="text-xl sm:text-2xl font-bold text-white mt-1">
+                <h3 className="text-lg sm:text-2xl font-bold text-white mt-1">
                   {selectedWorkflow.title}
                 </h3>
               </div>
@@ -102,8 +108,8 @@ export const DemoLibrarySection: React.FC<DemoLibrarySectionProps> = ({ onReques
                   LOCAL_ASSETS.luxuryVillaTwilight,
                   LOCAL_ASSETS.modernLivingStaged,
                 ]}
-                autoPlay
-                initialMuted
+                autoPlay={userStartedWorkflow}
+                initialMuted={false}
                 onExpandClick={() => setTheaterOpen(true)}
               />
             </div>
@@ -146,7 +152,7 @@ export const DemoLibrarySection: React.FC<DemoLibrarySectionProps> = ({ onReques
       {/* Responsive Theater Modal — Strictly Below Navbar & Above Footer */}
       {theaterOpen && (
         <div
-          className="fixed inset-0 z-[60] bg-black/92 backdrop-blur-md flex items-center justify-center px-3 sm:px-6 pt-20 pb-20 md:pt-24 md:pb-12"
+          className="fixed inset-0 z-[60] bg-black/92 backdrop-blur-md flex items-center justify-center px-3 sm:px-6 pt-16 pb-16 sm:pt-20 sm:pb-6"
           onClick={() => setTheaterOpen(false)}
           onContextMenu={(e) => e.preventDefault()}
         >
@@ -154,17 +160,17 @@ export const DemoLibrarySection: React.FC<DemoLibrarySectionProps> = ({ onReques
             className="max-w-4xl w-full max-h-full flex flex-col bg-[#13161C] rounded-2xl border border-[#D4AF37]/40 overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="shrink-0 px-4 sm:px-5 py-3.5 bg-[#0B0D10] border-b border-white/10 flex items-center justify-between gap-3">
+            <div className="shrink-0 px-4 sm:px-5 py-3 bg-[#0B0D10] border-b border-white/10 flex items-center justify-between gap-3">
               <span className="text-sm font-bold text-white truncate">
                 {selectedWorkflow.title}
               </span>
               <button
                 type="button"
                 onClick={() => setTheaterOpen(false)}
-                className="p-2 rounded-lg bg-white/10 text-gray-200 hover:bg-[#D4AF37] hover:text-[#0B0D10] transition-colors cursor-pointer"
+                className="p-1.5 sm:p-2 rounded-lg bg-white/10 text-gray-200 hover:bg-[#D4AF37] hover:text-[#0B0D10] transition-colors cursor-pointer"
                 aria-label="Close workflow modal"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
             </div>
             <div className="flex-1 overflow-y-auto em-modal-scroll p-2 sm:p-4 bg-[#0B0D10]">

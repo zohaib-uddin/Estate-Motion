@@ -57,21 +57,21 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenDemoModa
       />
 
       {/* 1. HERO */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto pt-10 pb-12 text-center space-y-6">
+      <section className="px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto pt-6 sm:pt-10 pb-10 sm:pb-12 text-center space-y-5 sm:space-y-6">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#13161C] border border-[#D4AF37]/30 text-[#D4AF37] text-xs font-semibold uppercase tracking-widest">
           <Sparkles className="w-3.5 h-3.5" />
           <span>About EstateMotion</span>
         </div>
 
-        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
+        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
           Stronger First Impressions for <span className="text-[#D4AF37]">Every Property.</span>
         </h1>
 
-        <p className="text-base sm:text-xl text-[#9CA3AF] max-w-3xl mx-auto leading-relaxed">
+        <p className="text-sm sm:text-lg lg:text-xl text-[#9CA3AF] max-w-3xl mx-auto leading-relaxed">
           EstateMotion pairs real estate storytelling with modern AI motion workflows to turn standard listing photos and footage into 4K walkthroughs starting at $200 per property.
         </p>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 pt-2">
           <button
             type="button"
             onClick={() => onNavigate('services')}
@@ -92,9 +92,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenDemoModa
       </section>
 
       {/* 2. STUDIO STORY & STATS */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto my-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-[#13161C] p-6 sm:p-10 rounded-3xl border border-white/10">
-          <div className="lg:col-span-6 space-y-5">
+      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto my-8 sm:my-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 items-center bg-[#13161C] p-5 sm:p-10 rounded-2xl sm:rounded-3xl border border-white/10">
+          <div className="lg:col-span-6 space-y-4 sm:space-y-5">
             <span className="text-[#D4AF37] text-xs font-bold uppercase tracking-widest block">
               Built for Modern Discovery
             </span>
@@ -102,14 +102,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenDemoModa
             <p className="text-[#9CA3AF] leading-relaxed text-sm sm:text-base">
               Buyers and renters evaluate listings on screens before ever booking a showing. Static photos rarely show spatial flow, pool ambiance, or acreage scale. EstateMotion bridges that gap in 24 to 48 hours without costly multi-day production crews.
             </p>
-            <div className="grid grid-cols-2 gap-4 pt-2">
-              <div className="bg-[#0B0D10] p-4 rounded-xl border border-white/10">
-                <span className="text-2xl font-bold text-[#D4AF37] block tabular-nums">$200</span>
-                <span className="text-xs text-[#9CA3AF]">Starting walkthrough per property</span>
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 pt-2">
+              <div className="bg-[#0B0D10] p-3.5 sm:p-4 rounded-xl border border-white/10">
+                <span className="text-xl sm:text-2xl font-bold text-[#D4AF37] block tabular-nums">$200</span>
+                <span className="text-[11px] sm:text-xs text-[#9CA3AF]">Starting walkthrough per property</span>
               </div>
-              <div className="bg-[#0B0D10] p-4 rounded-xl border border-white/10">
-                <span className="text-2xl font-bold text-[#D4AF37] block tabular-nums">24–48h</span>
-                <span className="text-xs text-[#9CA3AF]">Guaranteed turnaround</span>
+              <div className="bg-[#0B0D10] p-3.5 sm:p-4 rounded-xl border border-white/10">
+                <span className="text-xl sm:text-2xl font-bold text-[#D4AF37] block tabular-nums">24–48h</span>
+                <span className="text-[11px] sm:text-xs text-[#9CA3AF]">Guaranteed turnaround</span>
               </div>
             </div>
           </div>
@@ -127,19 +127,19 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenDemoModa
       </section>
 
       {/* 3. CORE VALUES */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto my-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto my-12 sm:my-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {valueCards.map((card, idx) => {
             const Icon = card.icon;
             return (
               <div
                 key={idx}
-                className="bg-[#13161C] p-6 rounded-2xl border border-white/10 space-y-3"
+                className="bg-[#13161C] p-5 sm:p-6 rounded-2xl border border-white/10 space-y-3"
               >
                 <div className="w-10 h-10 rounded-xl bg-[#0B0D10] border border-white/10 flex items-center justify-center text-[#D4AF37]">
                   <Icon className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-bold text-white">{card.title}</h3>
+                <h3 className="text-base sm:text-lg font-bold text-white">{card.title}</h3>
                 <p className="text-xs sm:text-sm text-[#9CA3AF] leading-relaxed">{card.description}</p>
               </div>
             );
@@ -148,13 +148,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenDemoModa
       </section>
 
       {/* 4. VISUAL INTEGRITY STANDARD */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto my-16">
-        <div className="bg-[#13161C] rounded-3xl p-8 sm:p-10 border border-[#D4AF37]/30 space-y-6">
+      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto my-12 sm:my-16">
+        <div className="bg-[#13161C] rounded-2xl sm:rounded-3xl p-5 sm:p-10 border border-[#D4AF37]/30 space-y-5 sm:space-y-6">
           <div className="flex items-center gap-2 text-[#D4AF37] text-xs font-bold uppercase tracking-widest">
             <ShieldCheck className="w-4 h-4" />
             <span>Transparency Standard</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-white">
+          <h2 className="text-xl sm:text-3xl font-bold text-white">
             Accurate Property Representation
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useCallback } from 'react';
+import React, { useState, useRef, useEffect, useCallback, useId } from 'react';
 import {
   Play,
   Pause,
@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { LOCAL_ASSETS } from '../data/assets';
 import { optimizeCloudinaryVideoUrl } from '../data/videoConfig';
+import { announceVideoPlay, subscribeVideoPlay } from '../utils/videoPlaybackCoordinator';
 import { EstateMotionLogo } from './EstateMotionLogo';
 
 interface CinematicVideoPlayerProps {
@@ -45,6 +46,7 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
   onExpandClick,
   isExpandedModal = false,
 }) => {
+  const playerId = useId();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const rangeRef = useRef<HTMLInputElement | null>(null);
@@ -58,6 +60,7 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
   const [isPlaying, setIsPlaying] = useState<boolean>(autoPlay);
   const [isMuted, setIsMuted] = useState<boolean>(initialMuted);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
+  const [naturalIsPortrait, setNaturalIsPortrait] = useState<boolean>(false);
   const [progress, setProgress] = useState<number>(0); // Used for synthetic fallback only
   const [durationSec, setDurationSec] = useState<number>(20);
   const [showingEndLogo, setShowingEndLogo] = useState<boolean>(false);
@@ -92,12 +95,29 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
     if (timeTextRef.current) {
       timeTextRef.current.textContent = `${formatTime(current)} / ${formatTime(total)}`;
     }
-    const shouldShowEnd = pct >= 93;
-    if (shouldShowEnd !== endLogoActiveRef.current) {
-      endLogoActiveRef.current = shouldShowEnd;
-      setShowingEndLogo(shouldShowEnd);
-    }
   }, []);
+
+  // Subscribe to global single-active-video bus: pause immediately if any other video starts
+  useEffect(() => {
+    return subscribeVideoPlay((activeId) => {
+      if (activeId !== playerId) {
+        clearEndTimer();
+        endLogoActiveRef.current = false;
+        setShowingEndLogo(false);
+        if (videoRef.current && !videoRef.current.paused) {
+          videoRef.current.pause();
+        }
+        setIsPlaying(false);
+      }
+    });
+  }, [playerId, clearEndTimer]);
+
+  // Announce active playback when autoPlay is enabled on mount / source change
+  useEffect(() => {
+    if (autoPlay) {
+      announceVideoPlay(playerId);
+    }
+  }, [autoPlay, activeSource, playerId]);
 
   // Reset state only when source URL changes
   useEffect(() => {
@@ -105,6 +125,7 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
     endLogoActiveRef.current = false;
     setNativeFailed(false);
     setNativeReady(false);
+    setNaturalIsPortrait(false);
     setIsBuffering(Boolean(activeSource));
     setProgress(0);
     setShowingEndLogo(false);
@@ -116,6 +137,7 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
     setIsMuted(initialMuted);
     if (videoRef.current) {
       videoRef.current.muted = initialMuted;
+      videoRef.current.volume = 1;
     }
   }, [initialMuted]);
 
@@ -144,8 +166,9 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
     if (!hasNativeVideo || !vid) return;
 
     vid.muted = isMuted;
+    vid.volume = 1;
     if (isPlaying) {
-      if (vid.paused) {
+      if (vid.paused && !endLogoActiveRef.current) {
         const playPromise = vid.play();
         if (playPromise && typeof playPromise.catch === 'function') {
           playPromise.catch(() => {
@@ -223,6 +246,9 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
         const next = prev + (dt / durationSec) * 100;
         if (next >= 100) {
           if (rangeRef.current) rangeRef.current.value = '100';
+          if (timeTextRef.current) {
+            timeTextRef.current.textContent = `${formatTime(durationSec)} / ${formatTime(durationSec)}`;
+          }
           endLogoActiveRef.current = true;
           setShowingEndLogo(true);
           clearEndTimer();
@@ -231,7 +257,7 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
             setShowingEndLogo(false);
             if (rangeRef.current) rangeRef.current.value = '0';
             setProgress(0);
-          }, 1500);
+          }, 2000);
           return 100;
         }
         if (rangeRef.current) rangeRef.current.value = String(next);
@@ -247,16 +273,21 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
   const togglePlay = () => {
     clearEndTimer();
     if (hasNativeVideo && videoRef.current) {
-      if (endLogoActiveRef.current && videoRef.current.ended) {
+      if (endLogoActiveRef.current || videoRef.current.ended) {
         endLogoActiveRef.current = false;
         setShowingEndLogo(false);
         videoRef.current.currentTime = 0;
+        videoRef.current.muted = isMuted;
+        videoRef.current.volume = 1;
+        announceVideoPlay(playerId);
         videoRef.current.play().catch(() => {});
         setIsPlaying(true);
         return;
       }
       if (videoRef.current.paused) {
         videoRef.current.muted = isMuted;
+        videoRef.current.volume = 1;
+        announceVideoPlay(playerId);
         videoRef.current.play().catch(() => {});
         setIsPlaying(true);
       } else {
@@ -264,7 +295,11 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
         setIsPlaying(false);
       }
     } else {
-      setIsPlaying((prev) => !prev);
+      setIsPlaying((prev) => {
+        const next = !prev;
+        if (next) announceVideoPlay(playerId);
+        return next;
+      });
     }
   };
 
@@ -274,6 +309,11 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
     setIsMuted(nextMuted);
     if (hasNativeVideo && videoRef.current) {
       videoRef.current.muted = nextMuted;
+      videoRef.current.volume = 1;
+      if (!nextMuted && isPlaying && videoRef.current.paused) {
+        announceVideoPlay(playerId);
+        videoRef.current.play().catch(() => {});
+      }
     }
   };
 
@@ -283,9 +323,11 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
     endLogoActiveRef.current = false;
     setShowingEndLogo(false);
     setProgress(0);
+    announceVideoPlay(playerId);
     if (hasNativeVideo && videoRef.current) {
       videoRef.current.currentTime = 0;
       videoRef.current.muted = isMuted;
+      videoRef.current.volume = 1;
       videoRef.current.play().catch(() => {});
       syncDomTimeline(0, videoRef.current.duration || durationSec);
     }
@@ -294,14 +336,14 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
 
   const handleScrub = (val: number) => {
     clearEndTimer();
+    endLogoActiveRef.current = false;
+    setShowingEndLogo(false);
     if (rangeRef.current) rangeRef.current.value = String(val);
     if (hasNativeVideo && videoRef.current && videoRef.current.duration) {
       const targetTime = (val / 100) * videoRef.current.duration;
       videoRef.current.currentTime = targetTime;
       syncDomTimeline(targetTime, videoRef.current.duration);
     } else {
-      endLogoActiveRef.current = val >= 93;
-      setShowingEndLogo(val >= 93);
       setProgress(val);
     }
   };
@@ -309,6 +351,10 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
   const toggleFullscreen = async (e: React.MouseEvent) => {
     e.stopPropagation();
     if (onExpandClick && !isExpandedModal) {
+      if (videoRef.current && !videoRef.current.paused) {
+        videoRef.current.pause();
+      }
+      setIsPlaying(false);
       onExpandClick();
       return;
     }
@@ -326,6 +372,9 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
   };
 
   const handleNativeEnded = () => {
+    if (videoRef.current && videoRef.current.duration) {
+      syncDomTimeline(videoRef.current.duration, videoRef.current.duration);
+    }
     endLogoActiveRef.current = true;
     setShowingEndLogo(true);
     clearEndTimer();
@@ -339,7 +388,7 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
           videoRef.current.play().catch(() => {});
         }
       }
-    }, 1500);
+    }, 2000);
   };
 
   // Current slide math for zero-404 motion preview fallback
@@ -352,12 +401,24 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
   const currentTranslateX = (slideIndex % 2 === 0 ? -1 : 1) * (slideLocalProgress - 0.5) * 3;
   const currentSeconds = (progress / 100) * durationSec;
 
-  const showEndOverlay = showingEndLogo || (!hasNativeVideo && progress >= 93);
+  const showEndOverlay = showingEndLogo;
+
+  // Aspect-ratio-aware video fit:
+  // - 9:16 mode: always fill edge-to-edge from mid-center (`object-cover object-center`), zero top/bottom black bars.
+  // - 16:9 mode: if source is naturally 9:16 portrait, pillarbox cleanly (`object-contain object-center bg-black`) so left/right stays black without cropping height; otherwise full 16:9 (`object-cover object-center`).
+  const videoFitClass =
+    aspectRatio === '9:16'
+      ? 'object-cover object-center'
+      : naturalIsPortrait
+      ? 'object-contain object-center bg-black'
+      : 'object-cover object-center';
 
   const containerDimensionsClass = isFullscreen
     ? 'w-screen h-screen !max-w-none !max-h-none'
     : aspectRatio === '9:16'
-    ? 'aspect-[9/16] w-[min(88vw,420px)] sm:w-[440px] mx-auto'
+    ? compactCardMode
+      ? 'w-full h-full'
+      : 'aspect-[9/16] h-[min(60dvh,640px)] sm:h-[min(66dvh,740px)] max-w-full w-auto mx-auto'
     : compactCardMode
     ? 'aspect-video w-full'
     : 'aspect-video w-full max-h-[60vh]';
@@ -397,6 +458,9 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
             onLoadStart={() => setIsBuffering(true)}
             onLoadedMetadata={(e) => {
               const vid = e.currentTarget;
+              if (vid.videoWidth && vid.videoHeight) {
+                setNaturalIsPortrait(vid.videoHeight > vid.videoWidth);
+              }
               if (vid.duration && Number.isFinite(vid.duration)) {
                 setDurationSec(vid.duration);
                 syncDomTimeline(vid.currentTime || 0, vid.duration);
@@ -426,7 +490,7 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
               setIsBuffering(false);
               setNativeFailed(true);
             }}
-            className="absolute inset-0 w-full h-full object-cover bg-black pointer-events-none"
+            className={`absolute inset-0 w-full h-full bg-black pointer-events-none ${videoFitClass}`}
           />
         </>
       ) : (
@@ -457,23 +521,29 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
       />
 
       {/* Embedded Realistic Studio Watermark — Identical Size & Position Across All Aspect Ratios */}
-      {!compactCardMode && (
-        <div
-          className={`absolute bottom-14 sm:bottom-16 left-1/2 -translate-x-1/2 z-15 pointer-events-none transition-opacity duration-500 ${
-            showEndOverlay ? 'opacity-0' : 'opacity-75'
-          }`}
-        >
-          <EstateMotionLogo variant="watermark" aspectRatio={aspectRatio} />
-        </div>
-      )}
-
-      {/* End-of-Video Branded Outro Slate */}
       <div
-        className={`absolute inset-0 z-15 pointer-events-none flex items-center justify-center bg-[#0B0D10]/72 backdrop-blur-[2px] transition-opacity duration-500 ${
+        className={`absolute ${
+          compactCardMode ? 'bottom-12' : 'bottom-14 sm:bottom-16'
+        } left-1/2 -translate-x-1/2 z-15 pointer-events-none transition-opacity duration-300 ${
+          showEndOverlay ? 'opacity-0' : 'opacity-75'
+        }`}
+      >
+        <EstateMotionLogo variant="watermark" aspectRatio={aspectRatio} />
+      </div>
+
+      {/* End-of-Video Black Fade Branded Outro Slate (Triggers strictly after 0:00 end) */}
+      <div
+        className={`absolute inset-0 z-15 pointer-events-none flex items-center justify-center bg-black/88 transition-opacity duration-500 ${
           showEndOverlay ? 'opacity-100' : 'opacity-0'
         }`}
       >
-        <EstateMotionLogo variant="endcard" aspectRatio={aspectRatio} />
+        <div
+          className={`transition-all duration-500 transform ${
+            showEndOverlay ? 'scale-100 opacity-100' : 'scale-90 opacity-0'
+          }`}
+        >
+          <EstateMotionLogo variant="endcard" aspectRatio={aspectRatio} />
+        </div>
       </div>
 
       {/* Subtle Buffering Spinner */}
@@ -490,7 +560,7 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
             togglePlay();
           }}
           className={`absolute inset-0 m-auto z-20 rounded-full bg-[#D4AF37] text-[#0B0D10] flex items-center justify-center shadow-2xl hover:scale-105 transition-transform cursor-pointer ${
-            compactCardMode ? 'w-12 h-12' : 'w-14 h-14 sm:w-16 sm:h-16'
+            compactCardMode ? 'w-11 h-11 sm:w-12 sm:h-12' : 'w-14 h-14 sm:w-16 sm:h-16'
           }`}
           aria-label="Play walkthrough video"
         >
@@ -503,7 +573,7 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
       {/* Bottom Controls Bar */}
       <div
         className={`relative z-20 mt-auto bg-gradient-to-t from-[#0B0D10]/95 via-[#0B0D10]/80 to-transparent ${
-          compactCardMode ? 'px-3 pt-4 pb-2.5 space-y-1.5' : 'px-3 sm:px-4 pt-6 pb-3 space-y-2'
+          compactCardMode ? 'px-2.5 sm:px-3 pt-4 pb-2 space-y-1.5' : 'px-2.5 sm:px-4 pt-5 pb-2.5 sm:pb-3 space-y-1.5 sm:space-y-2'
         }`}
         onClick={(e) => e.stopPropagation()}
         onContextMenu={(e) => e.preventDefault()}
@@ -521,12 +591,12 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
           className="w-full h-1.5 bg-white/25 rounded-full appearance-none cursor-pointer accent-[#D4AF37]"
         />
 
-        <div className="flex items-center justify-between gap-2 text-xs text-gray-200">
-          <div className="flex items-center gap-1.5 sm:gap-2">
+        <div className="flex items-center justify-between gap-1.5 text-xs text-gray-200">
+          <div className="flex items-center gap-1 sm:gap-1.5 min-w-0">
             <button
               type="button"
               onClick={togglePlay}
-              className="p-1.5 rounded-lg bg-white/10 hover:bg-[#D4AF37] hover:text-[#0B0D10] transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg bg-white/10 hover:bg-[#D4AF37] hover:text-[#0B0D10] transition-colors cursor-pointer shrink-0"
               aria-label={isPlaying ? 'Pause video' : 'Play video'}
             >
               {isPlaying ? (
@@ -540,7 +610,7 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
               <button
                 type="button"
                 onClick={handleRestart}
-                className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition-colors cursor-pointer shrink-0"
                 aria-label="Restart video"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -550,7 +620,7 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
             <button
               type="button"
               onClick={toggleMute}
-              className={`p-1.5 rounded-lg transition-colors cursor-pointer flex items-center gap-1 ${
+              className={`p-1.5 rounded-lg transition-colors cursor-pointer flex items-center gap-1 shrink-0 ${
                 !isMuted
                   ? 'bg-[#D4AF37]/20 text-[#D4AF37] border border-[#D4AF37]/40'
                   : 'bg-white/10 hover:bg-white/20 text-gray-200'
@@ -567,7 +637,7 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
 
             <span
               ref={timeTextRef}
-              className="font-mono text-[10px] sm:text-[11px] text-gray-300 tabular-nums ml-0.5"
+              className="font-mono text-[10px] sm:text-[11px] text-gray-300 tabular-nums ml-0.5 truncate"
             >
               {hasNativeVideo
                 ? `00:00 / ${formatTime(durationSec)}`
@@ -575,11 +645,11 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               onClick={toggleFullscreen}
-              className="px-2.5 py-1 rounded-lg bg-[#D4AF37] hover:bg-[#E5C158] text-[#0B0D10] text-[11px] font-semibold flex items-center gap-1 cursor-pointer whitespace-nowrap"
+              className="px-2 sm:px-2.5 py-1 rounded-lg bg-[#D4AF37] hover:bg-[#E5C158] text-[#0B0D10] text-[10px] sm:text-[11px] font-semibold flex items-center gap-1 cursor-pointer whitespace-nowrap"
               aria-label={isFullscreen ? 'Exit fullscreen' : 'Expand video'}
             >
               {isFullscreen ? (

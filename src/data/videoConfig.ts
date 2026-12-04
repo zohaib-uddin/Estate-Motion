@@ -72,7 +72,7 @@ export const VIDEO_LINKS = {
     id: 'homepage-comparison',
     title: 'Raw Listing vs. EstateMotion 4K Video',
     landscapeUrl: CLOUDINARY_VIDEOS.splitScreens,
-    verticalUrl: CLOUDINARY_VIDEOS.reelSeattle3241Agent,
+    verticalUrl: CLOUDINARY_VIDEOS.splitScreens,
     coverImage: getCloudinaryPosterUrl(
       CLOUDINARY_VIDEOS.splitScreens,
       LOCAL_ASSETS.luxuryVillaTwilight
@@ -84,7 +84,7 @@ export const VIDEO_LINKS = {
       id: 'demo-1',
       title: 'Bellevue Glass Residence',
       landscapeUrl: CLOUDINARY_VIDEOS.seattle3241,
-      verticalUrl: CLOUDINARY_VIDEOS.reelSeattle3241Agent,
+      verticalUrl: CLOUDINARY_VIDEOS.seattle3241,
       coverImage: getCloudinaryPosterUrl(
         CLOUDINARY_VIDEOS.seattle3241,
         LOCAL_ASSETS.luxuryVillaTwilight
@@ -95,7 +95,7 @@ export const VIDEO_LINKS = {
       id: 'demo-2',
       title: 'Tribeca Staged Residence',
       landscapeUrl: CLOUDINARY_VIDEOS.seattle7044,
-      verticalUrl: CLOUDINARY_VIDEOS.reelAgentSocial,
+      verticalUrl: CLOUDINARY_VIDEOS.seattle7044,
       coverImage: getCloudinaryPosterUrl(
         CLOUDINARY_VIDEOS.seattle7044,
         LOCAL_ASSETS.modernLivingStaged
@@ -106,7 +106,7 @@ export const VIDEO_LINKS = {
       id: 'demo-3',
       title: 'Malibu Coastal Oceanfront Villa',
       landscapeUrl: CLOUDINARY_VIDEOS.seattle121Lakeside,
-      verticalUrl: CLOUDINARY_VIDEOS.reelSeattle2775,
+      verticalUrl: CLOUDINARY_VIDEOS.seattle121Lakeside,
       coverImage: getCloudinaryPosterUrl(
         CLOUDINARY_VIDEOS.seattle121Lakeside,
         LOCAL_ASSETS.coastalAirbnbPool
@@ -117,7 +117,7 @@ export const VIDEO_LINKS = {
       id: 'demo-4',
       title: 'Aspen Ridge Ranch & Acreage',
       landscapeUrl: CLOUDINARY_VIDEOS.renton16604,
-      verticalUrl: CLOUDINARY_VIDEOS.reelAgentSocial,
+      verticalUrl: CLOUDINARY_VIDEOS.renton16604,
       coverImage: getCloudinaryPosterUrl(
         CLOUDINARY_VIDEOS.renton16604,
         LOCAL_ASSETS.aerialRanchLand
@@ -129,7 +129,7 @@ export const VIDEO_LINKS = {
     id: 'featured-1',
     title: 'Modern Luxury Residence',
     landscapeUrl: CLOUDINARY_VIDEOS.seattle3241,
-    verticalUrl: CLOUDINARY_VIDEOS.reelSeattle3241Agent,
+    verticalUrl: CLOUDINARY_VIDEOS.seattle3241,
     coverImage: getCloudinaryPosterUrl(
       CLOUDINARY_VIDEOS.seattle3241,
       LOCAL_ASSETS.luxuryVillaTwilight
@@ -141,7 +141,7 @@ export const VIDEO_LINKS = {
       id: 'featured-1',
       title: 'Modern Luxury Residence',
       landscapeUrl: CLOUDINARY_VIDEOS.seattle3241,
-      verticalUrl: CLOUDINARY_VIDEOS.reelSeattle3241Agent,
+      verticalUrl: CLOUDINARY_VIDEOS.seattle3241,
       coverImage: getCloudinaryPosterUrl(
         CLOUDINARY_VIDEOS.seattle3241,
         LOCAL_ASSETS.luxuryVillaTwilight
@@ -152,7 +152,7 @@ export const VIDEO_LINKS = {
       id: 'proj-2',
       title: 'Mountain Ridge Acreage',
       landscapeUrl: CLOUDINARY_VIDEOS.bothell24007,
-      verticalUrl: CLOUDINARY_VIDEOS.reelAgentSocial,
+      verticalUrl: CLOUDINARY_VIDEOS.bothell24007,
       coverImage: getCloudinaryPosterUrl(
         CLOUDINARY_VIDEOS.bothell24007,
         LOCAL_ASSETS.aerialRanchLand
@@ -163,7 +163,7 @@ export const VIDEO_LINKS = {
       id: 'proj-3',
       title: 'Coastal Oceanfront Villa',
       landscapeUrl: CLOUDINARY_VIDEOS.shoreline16310,
-      verticalUrl: CLOUDINARY_VIDEOS.reelSeattle2775,
+      verticalUrl: CLOUDINARY_VIDEOS.shoreline16310,
       coverImage: getCloudinaryPosterUrl(
         CLOUDINARY_VIDEOS.shoreline16310,
         LOCAL_ASSETS.coastalAirbnbPool
@@ -174,7 +174,7 @@ export const VIDEO_LINKS = {
       id: 'proj-4',
       title: 'Empty Modern Residence',
       landscapeUrl: CLOUDINARY_VIDEOS.lakeStevens1817,
-      verticalUrl: CLOUDINARY_VIDEOS.reelSeattle3241Agent,
+      verticalUrl: CLOUDINARY_VIDEOS.lakeStevens1817,
       coverImage: getCloudinaryPosterUrl(
         CLOUDINARY_VIDEOS.lakeStevens1817,
         LOCAL_ASSETS.modernLivingStaged
@@ -185,7 +185,7 @@ export const VIDEO_LINKS = {
       id: 'proj-5',
       title: 'Day-to-Dusk Contemporary Villa',
       landscapeUrl: CLOUDINARY_VIDEOS.colorGrading,
-      verticalUrl: CLOUDINARY_VIDEOS.reelAgentSocial,
+      verticalUrl: CLOUDINARY_VIDEOS.colorGrading,
       coverImage: getCloudinaryPosterUrl(
         CLOUDINARY_VIDEOS.colorGrading,
         LOCAL_ASSETS.luxuryVillaTwilight

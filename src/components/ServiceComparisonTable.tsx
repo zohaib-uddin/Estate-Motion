@@ -62,29 +62,61 @@ export const ServiceComparisonTable: React.FC<ServiceComparisonTableProps> = ({ 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4">
+        <div className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#161920] border border-[#D4AF37]/30 text-[#D4AF37] text-xs font-bold uppercase tracking-wider">
             <Table className="w-3.5 h-3.5" />
             <span>SERVICE MATRIX</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white font-serif">
+          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white font-serif">
             Service Comparison Overview
           </h2>
-          <p className="text-gray-300 text-base sm:text-lg">
+          <p className="text-gray-300 text-sm sm:text-lg">
             Compare all EstateMotion property media services side-by-side to choose the best visual format for your property.
           </p>
         </div>
 
-        {/* Comparison Table (Scrollable on Mobile) */}
-        <div className="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl bg-[#0B0D10]/90">
-          <table className="w-full text-left border-collapse min-w-[800px]">
+        {/* Mobile Stacked Cards (< 768px) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:hidden">
+          {COMPARISON_DATA.map((row, idx) => (
+            <div
+              key={idx}
+              className="bg-[#0B0D10]/90 rounded-2xl border border-white/10 p-4 space-y-3 flex flex-col justify-between"
+            >
+              <div className="space-y-2">
+                <h3 className="text-base font-bold text-white font-serif">{row.service}</h3>
+                <p className="text-xs text-gray-300 leading-relaxed">{row.bestFor}</p>
+                <div className="pt-2 border-t border-white/10 space-y-1 text-xs">
+                  <div>
+                    <span className="text-gray-400">Format: </span>
+                    <span className="font-mono text-[#D4AF37]">{row.format}</span>
+                  </div>
+                  <div>
+                    <span className="text-gray-400">Ideal For: </span>
+                    <span className="text-gray-200">{row.idealProperty}</span>
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => onRequestDemo(row.service)}
+                className="w-full py-2.5 rounded-xl bg-[#161920] hover:bg-[#D4AF37] hover:text-black text-white text-xs font-bold border border-white/10 hover:border-[#D4AF37] transition cursor-pointer"
+              >
+                Request Demo
+              </button>
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop Comparison Table (>= 768px) */}
+        <div className="hidden md:block overflow-x-auto rounded-2xl border border-white/10 shadow-2xl bg-[#0B0D10]/90">
+          <table className="w-full text-left border-collapse min-w-[740px]">
             <thead>
               <tr className="bg-[#161920] border-b border-white/10 text-xs font-bold text-[#D4AF37] uppercase tracking-wider">
-                <th className="py-4 px-6">Service</th>
-                <th className="py-4 px-6">Best For</th>
-                <th className="py-4 px-6">Primary Format</th>
-                <th className="py-4 px-6">Ideal Property Type</th>
-                <th className="py-4 px-6 text-right">Action</th>
+                <th className="py-4 px-5 lg:px-6">Service</th>
+                <th className="py-4 px-5 lg:px-6">Best For</th>
+                <th className="py-4 px-5 lg:px-6">Primary Format</th>
+                <th className="py-4 px-5 lg:px-6">Ideal Property Type</th>
+                <th className="py-4 px-5 lg:px-6 text-right">Action</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/5 text-sm text-gray-300">
@@ -93,20 +125,21 @@ export const ServiceComparisonTable: React.FC<ServiceComparisonTableProps> = ({ 
                   key={idx}
                   className="hover:bg-[#161920]/60 transition-colors group"
                 >
-                  <td className="py-4 px-6 font-bold text-white font-serif group-hover:text-[#D4AF37] transition-colors">
+                  <td className="py-4 px-5 lg:px-6 font-bold text-white font-serif group-hover:text-[#D4AF37] transition-colors">
                     {row.service}
                   </td>
-                  <td className="py-4 px-6 text-xs text-gray-300 leading-relaxed max-w-xs">
+                  <td className="py-4 px-5 lg:px-6 text-xs text-gray-300 leading-relaxed max-w-xs">
                     {row.bestFor}
                   </td>
-                  <td className="py-4 px-6 text-xs font-mono text-[#D4AF37]">
+                  <td className="py-4 px-5 lg:px-6 text-xs font-mono text-[#D4AF37]">
                     {row.format}
                   </td>
-                  <td className="py-4 px-6 text-xs text-gray-300">
+                  <td className="py-4 px-5 lg:px-6 text-xs text-gray-300">
                     {row.idealProperty}
                   </td>
-                  <td className="py-4 px-6 text-right">
+                  <td className="py-4 px-5 lg:px-6 text-right">
                     <button
+                      type="button"
                       onClick={() => onRequestDemo(row.service)}
                       className="px-4 py-2 rounded-full bg-[#161920] hover:bg-[#D4AF37] hover:text-black text-white text-xs font-bold border border-white/10 hover:border-[#D4AF37] transition cursor-pointer whitespace-nowrap shadow"
                     >
@@ -117,11 +150,6 @@ export const ServiceComparisonTable: React.FC<ServiceComparisonTableProps> = ({ 
               ))}
             </tbody>
           </table>
-        </div>
-
-        {/* Scroll hint indicator for mobile */}
-        <div className="text-center text-xs text-gray-400 sm:hidden">
-          ← Scroll horizontally to compare all services →
         </div>
 
       </div>

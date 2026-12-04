@@ -114,16 +114,13 @@ export const EstateMotionLogo: React.FC<EstateMotionLogoProps> = ({
             </svg>
           </div>
 
-          <div className="space-y-1">
+          <div>
             <div
               className={`font-extrabold tracking-[0.08em] text-white ${
                 isPortrait ? 'text-xl' : 'text-2xl sm:text-3xl'
               }`}
             >
               Estate<span className="text-[#D4AF37]">Motion</span>
-            </div>
-            <div className="text-[10px] sm:text-xs uppercase tracking-[0.3em] text-[#D4AF37]/90 font-semibold">
-              4K Property Walkthroughs &amp; Staging
             </div>
           </div>
         </div>

@@ -1,8 +1,9 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { LOCAL_ASSETS, MANSION_TOUR_FRAMES } from '../data/assets';
 import { VIDEO_LINKS } from '../data/videoConfig';
 import { getCachedVideoUrl } from '../utils/videoCache';
+import { announceVideoPlay, subscribeVideoPlay } from '../utils/videoPlaybackCoordinator';
 import { EstateMotionLogo } from './EstateMotionLogo';
 import {
   Sliders,
@@ -24,11 +25,12 @@ const COMPARISON_SLIDES = [
 ];
 
 export const BeforeAfterSlider: React.FC = () => {
+  const playerId = useId();
   const [sliderPosition, setSliderPosition] = useState(50);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(true);
   const [expandedOpen, setExpandedOpen] = useState(false);
-  const [videoDuration, setVideoDuration] = useState<number>(18);
+  const [videoDuration, setVideoDuration] = useState<number>(8);
   const [nativeFailed, setNativeFailed] = useState<boolean>(false);
   const [nativeReady, setNativeReady] = useState<boolean>(false);
   const [naturalAspectRatio, setNaturalAspectRatio] = useState<number>(16 / 9);
@@ -47,23 +49,100 @@ export const BeforeAfterSlider: React.FC = () => {
   );
   const hasNativeVideo = Boolean(resolvedVideoUrl) && !nativeFailed;
 
-  // Sync play/pause & sound across inline and expanded stages
+  // Pause this player whenever any other video card or modal begins playing
   useEffect(() => {
-    const vid = expandedOpen ? modalVideoRef.current : videoRef.current;
-    if (!vid || !hasNativeVideo) return;
-    vid.muted = isMuted;
-    if (isPlaying) {
-      vid.play().catch(() => {
-        if (!vid.muted) {
-          vid.muted = true;
-          setIsMuted(true);
-          vid.play().catch(() => {});
+    return subscribeVideoPlay((activeId) => {
+      if (activeId !== playerId) {
+        if (videoRef.current && !videoRef.current.paused) {
+          videoRef.current.pause();
         }
-      });
-    } else {
-      vid.pause();
+        if (modalVideoRef.current && !modalVideoRef.current.paused) {
+          modalVideoRef.current.pause();
+        }
+        setIsPlaying(false);
+      }
+    });
+  }, [playerId]);
+
+  // Sync play/pause & sound across inline and expanded stages cleanly (never leave inline playing behind modal)
+  useEffect(() => {
+    if (!hasNativeVideo) return;
+
+    const inlineVid = videoRef.current;
+    const modalVid = modalVideoRef.current;
+    const activeVid = expandedOpen ? modalVid : inlineVid;
+    const inactiveVid = expandedOpen ? inlineVid : modalVid;
+
+    if (inactiveVid && !inactiveVid.paused) {
+      inactiveVid.pause();
+    }
+
+    if (!activeVid) return;
+    activeVid.muted = isMuted;
+    activeVid.volume = 1;
+
+    if (isPlaying) {
+      if (activeVid.paused) {
+        const p = activeVid.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => {
+            if (!activeVid.muted) {
+              activeVid.muted = true;
+              setIsMuted(true);
+              activeVid.play().catch(() => {});
+            }
+          });
+        }
+      }
+    } else if (!activeVid.paused) {
+      activeVid.pause();
     }
   }, [isPlaying, isMuted, expandedOpen, hasNativeVideo]);
+
+  const handleTogglePlay = () => {
+    const activeVid = expandedOpen ? modalVideoRef.current : videoRef.current;
+    const nextPlaying = !isPlaying;
+    setIsPlaying(nextPlaying);
+
+    if (nextPlaying) {
+      announceVideoPlay(playerId);
+      if (activeVid) {
+        activeVid.muted = isMuted;
+        activeVid.volume = 1;
+        activeVid.play().catch(() => {});
+      }
+    } else if (activeVid) {
+      activeVid.pause();
+    }
+  };
+
+  const handleToggleSound = () => {
+    const activeVid = expandedOpen ? modalVideoRef.current : videoRef.current;
+    const nextMuted = !isMuted;
+    setIsMuted(nextMuted);
+
+    if (activeVid) {
+      activeVid.muted = nextMuted;
+      activeVid.volume = 1;
+      if (!nextMuted) {
+        announceVideoPlay(playerId);
+        if (activeVid.paused) {
+          activeVid.play().catch(() => {});
+          setIsPlaying(true);
+        }
+      }
+    }
+  };
+
+  const handleOpenExpanded = () => {
+    if (videoRef.current && !videoRef.current.paused) {
+      videoRef.current.pause();
+    }
+    announceVideoPlay(playerId);
+    setIsMuted(false);
+    setIsPlaying(true);
+    setExpandedOpen(true);
+  };
 
   // Smooth motion renderer fallback when Cloudinary link slot is not yet filled
   useEffect(() => {
@@ -195,7 +274,7 @@ export const BeforeAfterSlider: React.FC = () => {
               src={resolvedVideoUrl}
               poster={comparisonEntry.coverImage}
               preload="auto"
-              autoPlay
+              autoPlay={isPlaying}
               loop
               muted={isMuted}
               playsInline
@@ -207,6 +286,8 @@ export const BeforeAfterSlider: React.FC = () => {
               onLoadedData={() => setNativeReady(true)}
               onLoadedMetadata={(e) => {
                 const vid = e.currentTarget;
+                vid.muted = isMuted;
+                vid.volume = 1;
                 if (vid.duration && Number.isFinite(vid.duration)) {
                   setVideoDuration(vid.duration);
                 }
@@ -233,7 +314,7 @@ export const BeforeAfterSlider: React.FC = () => {
         )}
 
         {/* Embedded EstateMotion Watermark inside video */}
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 opacity-70 pointer-events-none">
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 opacity-75 pointer-events-none">
           <EstateMotionLogo
             variant="watermark"
             aspectRatio={isPortraitVideo ? '9:16' : '16:9'}
@@ -285,7 +366,10 @@ export const BeforeAfterSlider: React.FC = () => {
   };
 
   return (
-    <section className="py-16 sm:py-20 bg-[#0B0D10]/80 border-t border-white/10 relative">
+    <section
+      id="comparison-section"
+      className="py-16 sm:py-20 bg-[#0B0D10]/80 border-t border-white/10 relative"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -329,10 +413,10 @@ export const BeforeAfterSlider: React.FC = () => {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 shrink-0">
               <button
                 type="button"
-                onClick={() => setIsPlaying((p) => !p)}
+                onClick={handleTogglePlay}
                 className="px-3 py-1.5 rounded-lg bg-[#0B0D10] border border-white/15 hover:border-[#D4AF37]/50 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
               >
                 {isPlaying ? (
@@ -350,8 +434,12 @@ export const BeforeAfterSlider: React.FC = () => {
 
               <button
                 type="button"
-                onClick={() => setIsMuted((m) => !m)}
-                className="px-3 py-1.5 rounded-lg bg-[#0B0D10] border border-white/15 hover:border-[#D4AF37]/50 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+                onClick={handleToggleSound}
+                className={`px-3 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
+                  !isMuted
+                    ? 'bg-[#D4AF37]/15 border-[#D4AF37]/60 text-[#D4AF37]'
+                    : 'bg-[#0B0D10] border-white/15 hover:border-[#D4AF37]/50 text-white'
+                }`}
                 aria-label={isMuted ? 'Unmute video' : 'Mute video'}
               >
                 {isMuted ? (
@@ -367,16 +455,13 @@ export const BeforeAfterSlider: React.FC = () => {
                 )}
               </button>
 
-              <span ref={timeLabelRef} className="font-mono text-xs text-gray-400 tabular-nums px-2">
+              <span ref={timeLabelRef} className="font-mono text-xs text-gray-400 tabular-nums px-1.5">
                 00:00 / {formatTime(videoDuration)}
               </span>
 
               <button
                 type="button"
-                onClick={() => {
-                  setIsMuted(false);
-                  setExpandedOpen(true);
-                }}
+                onClick={handleOpenExpanded}
                 className="px-3 py-1.5 rounded-lg bg-[#D4AF37] hover:bg-[#E5C158] text-[#0B0D10] text-xs font-bold flex items-center gap-1.5 cursor-pointer"
               >
                 <Maximize2 className="w-3.5 h-3.5" />
@@ -395,7 +480,7 @@ export const BeforeAfterSlider: React.FC = () => {
       {/* Expanded Responsive Modal — Strictly Below Navbar & Above Footer */}
       {expandedOpen && (
         <div
-          className="fixed inset-0 z-[60] bg-[#0B0D10]/92 backdrop-blur-md flex items-center justify-center px-3 sm:px-6 pt-20 pb-20 md:pt-24 md:pb-12"
+          className="fixed inset-0 z-[60] bg-[#0B0D10]/92 backdrop-blur-md flex items-center justify-center px-3 sm:px-6 pt-16 pb-16 sm:pt-20 sm:pb-8"
           onClick={() => setExpandedOpen(false)}
           onContextMenu={(e) => e.preventDefault()}
         >
@@ -416,15 +501,19 @@ export const BeforeAfterSlider: React.FC = () => {
               <div className="flex items-center gap-2 shrink-0">
                 <button
                   type="button"
-                  onClick={() => setIsMuted((m) => !m)}
-                  className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white cursor-pointer"
+                  onClick={handleToggleSound}
+                  className={`p-2 rounded-lg cursor-pointer transition-colors ${
+                    !isMuted
+                      ? 'bg-[#D4AF37]/20 text-[#D4AF37] border border-[#D4AF37]/40'
+                      : 'bg-white/10 hover:bg-white/20 text-white'
+                  }`}
                   aria-label={isMuted ? 'Unmute video' : 'Mute video'}
                 >
                   {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4 text-[#D4AF37]" />}
                 </button>
                 <button
                   type="button"
-                  onClick={() => setIsPlaying((p) => !p)}
+                  onClick={handleTogglePlay}
                   className="px-3 py-1.5 rounded-lg bg-[#0B0D10] border border-white/15 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
                 >
                   {isPlaying ? (
@@ -445,7 +534,7 @@ export const BeforeAfterSlider: React.FC = () => {
               </div>
             </div>
 
-            {/* Scrollable Body with Custom Gold Scrollbar */}
+            {/* Body */}
             <div className="flex-1 overflow-y-auto em-modal-scroll p-3 sm:p-5 space-y-3">
               {renderSliderStage(true)}
               <div className="flex items-center justify-between text-xs text-gray-400 px-1">

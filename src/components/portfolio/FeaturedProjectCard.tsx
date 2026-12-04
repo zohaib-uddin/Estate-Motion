@@ -51,14 +51,14 @@ export const FeaturedProjectCard: React.FC<FeaturedProjectCardProps> = ({
             </div>
 
             {/* Right Content Details Column (5 cols) */}
-            <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-6 bg-gradient-to-b from-[#161920] to-[#0F1115]">
+            <div className="lg:col-span-5 p-5 sm:p-8 lg:p-10 flex flex-col justify-between space-y-5 sm:space-y-6 bg-gradient-to-b from-[#161920] to-[#0F1115]">
               <div className="space-y-4">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 text-xs text-[#D4AF37] font-semibold tracking-wide">
-                    <Film className="w-4 h-4" />
-                    <span>{project.serviceUsed}</span>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-xs text-[#D4AF37] font-semibold tracking-wide min-w-0">
+                    <Film className="w-4 h-4 shrink-0" />
+                    <span className="truncate">{project.serviceUsed}</span>
                   </div>
-                  <span className="px-2.5 py-1 rounded bg-black/60 border border-[#D4AF37]/40 text-[#D4AF37] text-[10px] font-bold uppercase tracking-wider flex items-center gap-1">
+                  <span className="px-2.5 py-1 rounded bg-black/60 border border-[#D4AF37]/40 text-[#D4AF37] text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 shrink-0">
                     <ShieldCheck className="w-3 h-3" />
                     {project.status}
                   </span>
@@ -68,7 +68,7 @@ export const FeaturedProjectCard: React.FC<FeaturedProjectCardProps> = ({
                   {project.title}
                 </h2>
 
-                <p className="text-gray-300 text-sm sm:text-base leading-relaxed">
+                <p className="text-gray-300 text-xs sm:text-base leading-relaxed">
                   {project.shortDesc}
                 </p>
 
@@ -77,11 +77,11 @@ export const FeaturedProjectCard: React.FC<FeaturedProjectCardProps> = ({
                   <span className="text-xs font-bold text-gray-400 uppercase tracking-wider block">
                     Deliverables Included:
                   </span>
-                  <div className="grid grid-cols-1 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
                     {project.exampleDeliverables.slice(0, 5).map((item, idx) => (
-                      <div key={idx} className="flex items-center gap-2 text-xs text-gray-200">
+                      <div key={idx} className="flex items-center gap-2 text-xs text-gray-200 min-w-0">
                         <CheckCircle2 className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
-                        <span>{item}</span>
+                        <span className="truncate">{item}</span>
                       </div>
                     ))}
                   </div>

@@ -29,11 +29,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenDemoModal }) =
   ];
 
   return (
-    <footer className="bg-[#0B0D10]/95 border-t border-white/10 text-gray-400 pt-14 pb-24 md:pb-10">
+    <footer className="bg-[#0B0D10]/95 border-t border-white/10 text-gray-400 pt-10 pb-16 md:pt-14 md:pb-10">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-white/10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 pb-7 md:pb-10 border-b border-white/10">
           {/* Brand Column */}
-          <div className="space-y-4">
+          <div className="lg:col-span-3 space-y-3 sm:space-y-4">
             <a
               href="/"
               onClick={(e) => {
@@ -45,7 +45,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenDemoModal }) =
               <EstateMotionLogo variant="footer" />
             </a>
 
-            <p className="text-xs sm:text-sm text-gray-400 leading-relaxed max-w-xs">
+            <p className="text-xs sm:text-sm text-gray-400 leading-relaxed max-w-sm">
               Cinematic 4K property walkthroughs, AI virtual staging, and aerial tours starting at $200 per property.
             </p>
 
@@ -58,86 +58,89 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenDemoModal }) =
             </button>
           </div>
 
-          {/* Pages & Legal */}
-          <div>
-            <h4 className="text-white text-xs font-bold uppercase tracking-wider mb-4">
-              Pages & Legal
-            </h4>
-            <ul className="space-y-2.5 text-xs font-medium">
-              {pageLinks.map((link) => (
-                <li key={link.id}>
-                  <a
-                    href={link.href}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate(link.id);
-                    }}
-                    className="hover:text-[#D4AF37] transition-colors cursor-pointer"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+          {/* Pages & Legal (Left) + Services (Right) side-by-side on all screens */}
+          <div className="lg:col-span-6 grid grid-cols-2 gap-5 sm:gap-8">
+            <div>
+              <h4 className="text-white text-xs font-bold uppercase tracking-wider mb-3 sm:mb-4">
+                Pages &amp; Legal
+              </h4>
+              <ul className="space-y-2 text-xs font-medium">
+                {pageLinks.map((link) => (
+                  <li key={link.id}>
+                    <a
+                      href={link.href}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate(link.id);
+                      }}
+                      className="hover:text-[#D4AF37] transition-colors cursor-pointer inline-block py-0.5"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="text-white text-xs font-bold uppercase tracking-wider mb-3 sm:mb-4">
+                Services
+              </h4>
+              <ul className="space-y-2 text-xs font-medium">
+                {serviceSubLinks.map((item) => (
+                  <li key={item.slug}>
+                    <a
+                      href={`/services/${item.slug}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate('service-detail', item.slug);
+                      }}
+                      className="hover:text-[#D4AF37] transition-colors cursor-pointer text-left inline-block py-0.5"
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
-          {/* Services */}
-          <div>
-            <h4 className="text-white text-xs font-bold uppercase tracking-wider mb-4">
-              Services
-            </h4>
-            <ul className="space-y-2.5 text-xs font-medium">
-              {serviceSubLinks.map((item) => (
-                <li key={item.slug}>
-                  <a
-                    href={`/services/${item.slug}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate('service-detail', item.slug);
-                    }}
-                    className="hover:text-[#D4AF37] transition-colors cursor-pointer text-left"
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact & Resources */}
-          <div className="space-y-3 text-xs">
-            <h4 className="text-white text-xs font-bold uppercase tracking-wider mb-4">
+          {/* Direct Contact — Centered flex-wrap row on mobile, stacked column on desktop */}
+          <div className="lg:col-span-3 pt-4 border-t border-white/10 lg:border-t-0 lg:pt-0 text-xs">
+            <h4 className="text-white text-xs font-bold uppercase tracking-wider mb-3 sm:mb-4 text-center lg:text-left">
               Direct Contact
             </h4>
-            <p>
-              <span className="text-gray-500 block">Email</span>
-              <a
-                href="mailto:contact@estatemotion.com"
-                className="text-gray-200 hover:text-[#D4AF37] transition-colors font-medium"
-              >
-                contact@estatemotion.com
-              </a>
-            </p>
-            <p>
-              <span className="text-gray-500 block">Turnaround</span>
-              <span className="text-gray-200 font-medium">24–48 Hours Nationwide</span>
-            </p>
-            <p>
-              <span className="text-gray-500 block">XML Sitemap</span>
-              <a
-                href="/sitemap.xml"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-200 hover:text-[#D4AF37] transition-colors font-medium"
-              >
-                /sitemap.xml
-              </a>
-            </p>
+            <div className="flex flex-wrap items-start justify-center lg:flex-col lg:items-start gap-x-6 gap-y-3 text-center lg:text-left">
+              <div>
+                <span className="text-gray-500 block">Email</span>
+                <a
+                  href="mailto:contact@estatemotion.com"
+                  className="text-gray-200 hover:text-[#D4AF37] transition-colors font-medium break-all"
+                >
+                  contact@estatemotion.com
+                </a>
+              </div>
+              <div>
+                <span className="text-gray-500 block">Turnaround</span>
+                <span className="text-gray-200 font-medium">24–48 Hours Nationwide</span>
+              </div>
+              <div>
+                <span className="text-gray-500 block">XML Sitemap</span>
+                <a
+                  href="/sitemap.xml"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-200 hover:text-[#D4AF37] transition-colors font-medium"
+                >
+                  /sitemap.xml
+                </a>
+              </div>
+            </div>
           </div>
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+        <div className="pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 text-[11px] sm:text-xs text-gray-500 text-center sm:text-left">
           <div>© 2026 EstateMotion. All rights reserved.</div>
           <div>Real Estate Visual Media &amp; AI Property Visualization</div>
         </div>

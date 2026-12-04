@@ -14,14 +14,30 @@ export const Navbar: React.FC<NavbarProps> = ({
   setActiveTab,
   onOpenDemoModal,
 }) => {
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [hasSolidBg, setHasSolidBg] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    const updateNavbarState = () => {
+      if (activeTab === 'home') {
+        const comparisonEl = document.getElementById('comparison-section');
+        if (comparisonEl) {
+          const rect = comparisonEl.getBoundingClientRect();
+          setHasSolidBg(rect.top <= 72);
+          return;
+        }
+      }
+      setHasSolidBg(window.scrollY > 20);
+    };
+
+    updateNavbarState();
+    window.addEventListener('scroll', updateNavbarState, { passive: true });
+    window.addEventListener('resize', updateNavbarState, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateNavbarState);
+      window.removeEventListener('resize', updateNavbarState);
+    };
+  }, [activeTab]);
 
   const navLinks: { id: NavTab; label: string; href: string }[] = [
     { id: 'home', label: 'Home', href: '/' },
@@ -38,12 +54,16 @@ export const Navbar: React.FC<NavbarProps> = ({
     setMobileMenuOpen(false);
   };
 
+  const showBlackBar = hasSolidBg || mobileMenuOpen;
+
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
-        isScrolled
-          ? 'bg-[#0B0D10]/94 border-b border-white/10 py-3.5'
-          : 'bg-gradient-to-b from-[#0B0D10]/85 via-[#0B0D10]/45 to-transparent py-4'
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        showBlackBar
+          ? 'bg-[#0B0D10]/96 border-b border-white/10 py-3.5 backdrop-blur-md'
+          : activeTab === 'home'
+          ? 'bg-transparent border-b border-transparent py-4'
+          : 'bg-[#0B0D10]/85 border-b border-white/10 py-3.5 backdrop-blur-md'
       }`}
     >
       <div className="w-full px-4 sm:px-6 lg:px-8 flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr] gap-4">

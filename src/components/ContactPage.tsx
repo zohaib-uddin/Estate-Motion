@@ -187,25 +187,25 @@ export const ContactPage: React.FC<ContactPageProps> = ({
       />
 
       {/* HERO */}
-      <section className="relative px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pt-10 pb-12 text-center">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#13161C] border border-[#D4AF37]/30 text-[#D4AF37] text-xs font-semibold uppercase tracking-widest mb-6">
+      <section className="relative px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pt-6 sm:pt-10 pb-8 sm:pb-12 text-center">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#13161C] border border-[#D4AF37]/30 text-[#D4AF37] text-xs font-semibold uppercase tracking-widest mb-5 sm:mb-6">
           <Sparkles className="w-3.5 h-3.5" />
           <span>Let's Talk Property Media</span>
         </div>
 
-        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-6 max-w-4xl mx-auto leading-tight">
+        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-4 sm:mb-6 max-w-4xl mx-auto leading-tight">
           Tell Us About Your <span className="text-[#D4AF37]">Property.</span>
         </h1>
 
-        <p className="text-lg text-[#9CA3AF] max-w-2xl mx-auto leading-relaxed">
+        <p className="text-sm sm:text-lg text-[#9CA3AF] max-w-2xl mx-auto leading-relaxed">
           Share your listing details below and our production team will reply within 24 business hours.
         </p>
       </section>
 
       {/* FORM OR SUCCESS */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto mb-20">
+      <section className="px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto mb-14 sm:mb-20">
         {submittedRecord ? (
-          <div className="bg-[#13161C] rounded-3xl p-10 sm:p-14 border border-[#D4AF37]/40 text-center space-y-6 shadow-2xl">
+          <div className="bg-[#13161C] rounded-2xl sm:rounded-3xl p-6 sm:p-14 border border-[#D4AF37]/40 text-center space-y-6 shadow-2xl">
             <div className="w-16 h-16 bg-[#D4AF37]/15 rounded-full flex items-center justify-center text-[#D4AF37] mx-auto border border-[#D4AF37]">
               <CheckCircle2 className="w-8 h-8" />
             </div>
@@ -250,7 +250,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             </div>
           </div>
         ) : (
-          <div className="bg-[#13161C] rounded-3xl p-8 sm:p-12 border border-white/10 shadow-2xl">
+          <div className="bg-[#13161C] rounded-2xl sm:rounded-3xl p-5 sm:p-10 lg:p-12 border border-white/10 shadow-2xl">
             <form onSubmit={handleSubmit} noValidate className="space-y-8">
               <input
                 type="text"
@@ -543,45 +543,45 @@ export const ContactPage: React.FC<ContactPageProps> = ({
 
       {/* CONTACT CARDS */}
       <section className="px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-[#13161C] p-6 rounded-2xl border border-white/10 flex items-center gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+          <div className="bg-[#13161C] p-5 sm:p-6 rounded-2xl border border-white/10 flex items-center gap-4 min-w-0">
             <div className="w-11 h-11 rounded-xl bg-[#0B0D10] border border-white/10 flex items-center justify-center text-[#D4AF37] shrink-0">
               <Mail className="w-5 h-5" />
             </div>
-            <div>
+            <div className="min-w-0">
               <span className="text-xs font-semibold text-[#9CA3AF] uppercase tracking-wider block">
                 Email
               </span>
               <a
                 href="mailto:contact@estatemotion.com"
-                className="text-white font-semibold text-sm hover:text-[#D4AF37] transition-colors"
+                className="text-white font-semibold text-xs sm:text-sm hover:text-[#D4AF37] transition-colors break-all"
               >
                 contact@estatemotion.com
               </a>
             </div>
           </div>
 
-          <div className="bg-[#13161C] p-6 rounded-2xl border border-white/10 flex items-center gap-4">
+          <div className="bg-[#13161C] p-5 sm:p-6 rounded-2xl border border-white/10 flex items-center gap-4 min-w-0">
             <div className="w-11 h-11 rounded-xl bg-[#0B0D10] border border-white/10 flex items-center justify-center text-[#D4AF37] shrink-0">
               <MessageSquare className="w-5 h-5" />
             </div>
-            <div>
+            <div className="min-w-0">
               <span className="text-xs font-semibold text-[#9CA3AF] uppercase tracking-wider block">
                 Social
               </span>
-              <span className="text-white font-semibold text-sm">@EstateMotionMedia</span>
+              <span className="text-white font-semibold text-xs sm:text-sm truncate block">@EstateMotionMedia</span>
             </div>
           </div>
 
-          <div className="bg-[#13161C] p-6 rounded-2xl border border-white/10 flex items-center gap-4">
+          <div className="bg-[#13161C] p-5 sm:p-6 rounded-2xl border border-white/10 flex items-center gap-4 min-w-0 sm:col-span-2 lg:col-span-1">
             <div className="w-11 h-11 rounded-xl bg-[#0B0D10] border border-white/10 flex items-center justify-center text-[#D4AF37] shrink-0">
               <Clock className="w-5 h-5" />
             </div>
-            <div>
+            <div className="min-w-0">
               <span className="text-xs font-semibold text-[#9CA3AF] uppercase tracking-wider block">
                 Turnaround
               </span>
-              <span className="text-white font-semibold text-sm">24–48 Business Hours</span>
+              <span className="text-white font-semibold text-xs sm:text-sm">24–48 Business Hours</span>
             </div>
           </div>
         </div>
