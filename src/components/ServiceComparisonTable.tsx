@@ -58,34 +58,34 @@ const COMPARISON_DATA = [
 
 export const ServiceComparisonTable: React.FC<ServiceComparisonTableProps> = ({ onRequestDemo }) => {
   return (
-    <section className="py-20 bg-[#0F1115] border-t border-white/10 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    <section className="py-10 sm:py-20 bg-[#0F1115] border-t border-white/10 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#161920] border border-[#D4AF37]/30 text-[#D4AF37] text-xs font-bold uppercase tracking-wider">
-            <Table className="w-3.5 h-3.5" />
+        <div className="text-center max-w-3xl mx-auto space-y-2 sm:space-y-4">
+          <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-[#161920] border border-[#D4AF37]/30 text-[#D4AF37] text-[11px] sm:text-xs font-bold uppercase tracking-wider">
+            <Table className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
             <span>SERVICE MATRIX</span>
           </div>
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white font-serif">
+          <h2 className="text-xl sm:text-4xl lg:text-5xl font-extrabold text-white font-serif">
             Service Comparison Overview
           </h2>
-          <p className="text-gray-300 text-sm sm:text-lg">
+          <p className="text-gray-300 text-xs sm:text-lg">
             Compare all EstateMotion property media services side-by-side to choose the best visual format for your property.
           </p>
         </div>
 
         {/* Mobile Stacked Cards (< 768px) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:hidden">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 md:hidden">
           {COMPARISON_DATA.map((row, idx) => (
             <div
               key={idx}
-              className="bg-[#0B0D10]/90 rounded-2xl border border-white/10 p-4 space-y-3 flex flex-col justify-between"
+              className="bg-[#0B0D10]/90 rounded-xl sm:rounded-2xl border border-white/10 p-3.5 sm:p-4 space-y-2.5 sm:space-y-3 flex flex-col justify-between"
             >
-              <div className="space-y-2">
-                <h3 className="text-base font-bold text-white font-serif">{row.service}</h3>
-                <p className="text-xs text-gray-300 leading-relaxed">{row.bestFor}</p>
-                <div className="pt-2 border-t border-white/10 space-y-1 text-xs">
+              <div className="space-y-1.5 sm:space-y-2">
+                <h3 className="text-sm sm:text-base font-bold text-white font-serif">{row.service}</h3>
+                <p className="text-[11px] sm:text-xs text-gray-300 leading-relaxed">{row.bestFor}</p>
+                <div className="pt-2 border-t border-white/10 space-y-1 text-[11px] sm:text-xs">
                   <div>
                     <span className="text-gray-400">Format: </span>
                     <span className="font-mono text-[#D4AF37]">{row.format}</span>
@@ -99,7 +99,7 @@ export const ServiceComparisonTable: React.FC<ServiceComparisonTableProps> = ({ 
               <button
                 type="button"
                 onClick={() => onRequestDemo(row.service)}
-                className="w-full py-2.5 rounded-xl bg-[#161920] hover:bg-[#D4AF37] hover:text-black text-white text-xs font-bold border border-white/10 hover:border-[#D4AF37] transition cursor-pointer"
+                className="w-full py-2 rounded-lg sm:rounded-xl bg-[#161920] hover:bg-[#D4AF37] hover:text-black text-white text-xs font-bold border border-white/10 hover:border-[#D4AF37] transition cursor-pointer"
               >
                 Request Demo
               </button>

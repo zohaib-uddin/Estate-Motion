@@ -29,31 +29,31 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
   };
 
   return (
-    <section id="services" className="py-16 sm:py-20 lg:py-24 bg-[#0B0D10]/80 relative border-t border-white/10">
+    <section id="services" className="py-12 sm:py-20 lg:py-24 bg-[#0B0D10]/80 relative border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 space-y-3"
+          className="text-center max-w-3xl mx-auto mb-7 sm:mb-14 space-y-2 sm:space-y-3"
         >
-          <span className="text-xs font-semibold uppercase tracking-widest text-[#D4AF37] block">
+          <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-[#D4AF37] block">
             Agency Solutions
           </span>
           <h2
-            className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight"
+            className="text-xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight"
             style={{ textWrap: 'balance' }}
           >
             Cinematic Media &amp; <span className="text-[#D4AF37]">AI Property</span> Services
           </h2>
-          <p className="text-gray-300 text-sm sm:text-base lg:text-lg">
+          <p className="text-gray-300 text-xs sm:text-base lg:text-lg">
             Purpose-built visual production for residential listings, luxury estates, land acreage, and short-term rentals.
           </p>
         </motion.div>
 
         <MobilePeekCarousel
-          initialIndex={1}
+          initialIndex={2}
           desktopGridClassName="grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
           itemLabel="Swipe or tap arrows for services"
         >

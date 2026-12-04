@@ -235,7 +235,7 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
 
   // Synthetic 60fps walkthrough engine only when no native Cloudinary/local video URL exists
   useEffect(() => {
-    if (hasNativeVideo || !isPlaying || showingEndLogo) return;
+    if (hasNativeVideo || !isPlaying) return;
     let lastTime = performance.now();
     let rafId = 0;
 
@@ -244,21 +244,16 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
       lastTime = now;
       setProgress((prev) => {
         const next = prev + (dt / durationSec) * 100;
+        const currSec = (next / 100) * durationSec;
+        const inEndWindow =
+          currSec > 0.5 &&
+          (durationSec > 4 ? currSec >= durationSec - 3.5 : currSec >= durationSec * 0.8);
+        setShowingEndLogo(inEndWindow);
+
         if (next >= 100) {
-          if (rangeRef.current) rangeRef.current.value = '100';
-          if (timeTextRef.current) {
-            timeTextRef.current.textContent = `${formatTime(durationSec)} / ${formatTime(durationSec)}`;
-          }
-          endLogoActiveRef.current = true;
-          setShowingEndLogo(true);
-          clearEndTimer();
-          endHoldTimerRef.current = window.setTimeout(() => {
-            endLogoActiveRef.current = false;
-            setShowingEndLogo(false);
-            if (rangeRef.current) rangeRef.current.value = '0';
-            setProgress(0);
-          }, 2000);
-          return 100;
+          if (rangeRef.current) rangeRef.current.value = '0';
+          setShowingEndLogo(false);
+          return 0;
         }
         if (rangeRef.current) rangeRef.current.value = String(next);
         return next;
@@ -268,7 +263,7 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [hasNativeVideo, isPlaying, durationSec, showingEndLogo, clearEndTimer]);
+  }, [hasNativeVideo, isPlaying, durationSec]);
 
   const togglePlay = () => {
     clearEndTimer();
@@ -372,23 +367,15 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
   };
 
   const handleNativeEnded = () => {
-    if (videoRef.current && videoRef.current.duration) {
-      syncDomTimeline(videoRef.current.duration, videoRef.current.duration);
-    }
-    endLogoActiveRef.current = true;
-    setShowingEndLogo(true);
-    clearEndTimer();
-    endHoldTimerRef.current = window.setTimeout(() => {
-      endLogoActiveRef.current = false;
-      setShowingEndLogo(false);
-      if (videoRef.current) {
-        videoRef.current.currentTime = 0;
-        syncDomTimeline(0, videoRef.current.duration || durationSec);
-        if (isPlaying) {
-          videoRef.current.play().catch(() => {});
-        }
+    endLogoActiveRef.current = false;
+    setShowingEndLogo(false);
+    if (videoRef.current) {
+      videoRef.current.currentTime = 0;
+      syncDomTimeline(0, videoRef.current.duration || durationSec);
+      if (isPlaying) {
+        videoRef.current.play().catch(() => {});
       }
-    }, 2000);
+    }
   };
 
   // Current slide math for zero-404 motion preview fallback
@@ -401,7 +388,7 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
   const currentTranslateX = (slideIndex % 2 === 0 ? -1 : 1) * (slideLocalProgress - 0.5) * 3;
   const currentSeconds = (progress / 100) * durationSec;
 
-  const showEndOverlay = showingEndLogo;
+  const showEndOverlay = showingEndLogo && isPlaying;
 
   // Aspect-ratio-aware video fit:
   // - 9:16 mode: always fill edge-to-edge from mid-center (`object-cover object-center`), zero top/bottom black bars.
@@ -478,12 +465,20 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
             onWaiting={() => setIsBuffering(true)}
             onTimeUpdate={(e) => {
               const vid = e.currentTarget;
-              if (vid.duration) {
+              if (vid.duration && Number.isFinite(vid.duration)) {
                 syncDomTimeline(vid.currentTime, vid.duration);
+                const inEndWindow =
+                  !vid.paused &&
+                  vid.currentTime > 0.5 &&
+                  (vid.duration > 4
+                    ? vid.currentTime >= vid.duration - 3.5
+                    : vid.currentTime >= vid.duration * 0.8);
+                setShowingEndLogo(inEndWindow);
               }
             }}
             onEnded={handleNativeEnded}
             onPause={() => {
+              setShowingEndLogo(false);
               if (!endLogoActiveRef.current) setIsPlaying(false);
             }}
             onError={() => {
@@ -520,20 +515,9 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
         aria-label={isPlaying ? 'Pause video' : 'Play video'}
       />
 
-      {/* Embedded Realistic Studio Watermark — Identical Size & Position Across All Aspect Ratios */}
+      {/* End-of-Video Black Fade Branded Outro Slate (Strictly last 3-4 seconds while playing) */}
       <div
-        className={`absolute ${
-          compactCardMode ? 'bottom-12' : 'bottom-14 sm:bottom-16'
-        } left-1/2 -translate-x-1/2 z-15 pointer-events-none transition-opacity duration-300 ${
-          showEndOverlay ? 'opacity-0' : 'opacity-75'
-        }`}
-      >
-        <EstateMotionLogo variant="watermark" aspectRatio={aspectRatio} />
-      </div>
-
-      {/* End-of-Video Black Fade Branded Outro Slate (Triggers strictly after 0:00 end) */}
-      <div
-        className={`absolute inset-0 z-15 pointer-events-none flex items-center justify-center bg-black/88 transition-opacity duration-500 ${
+        className={`absolute inset-0 z-15 pointer-events-none flex items-center justify-center bg-black/82 transition-opacity duration-500 ${
           showEndOverlay ? 'opacity-100' : 'opacity-0'
         }`}
       >
@@ -542,7 +526,11 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
             showEndOverlay ? 'scale-100 opacity-100' : 'scale-90 opacity-0'
           }`}
         >
-          <EstateMotionLogo variant="endcard" aspectRatio={aspectRatio} />
+          <EstateMotionLogo
+            variant="endcard"
+            aspectRatio={aspectRatio}
+            compact={compactCardMode}
+          />
         </div>
       </div>
 

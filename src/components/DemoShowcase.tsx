@@ -59,7 +59,7 @@ export const DemoShowcase: React.FC<DemoShowcaseProps> = ({ onSelectProjectForDe
         className="group bg-[#13161C]/95 rounded-xl overflow-hidden border border-white/10 hover:border-[#D4AF37]/50 transition-colors flex flex-col protected-media"
       >
         {/* Video Cover / Inline Player (Click cover plays inline inside card; Expand opens modal) */}
-        <div className="relative aspect-[4/3] w-full overflow-hidden bg-black">
+        <div className="relative aspect-video w-full overflow-hidden bg-black">
           {isPlayingInline ? (
             <div className="w-full h-full flex items-center justify-center bg-black">
               <CinematicVideoPlayer
@@ -107,10 +107,10 @@ export const DemoShowcase: React.FC<DemoShowcaseProps> = ({ onSelectProjectForDe
         </div>
 
         {/* Card Body with Expanded Deliverables */}
-        <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-4">
+        <div className="p-3.5 sm:p-5 flex-1 flex flex-col justify-between space-y-3 sm:space-y-4">
           <div>
-            <div className="flex items-center gap-1.5 text-xs text-gray-400 mb-1.5">
-              <MapPin className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
+            <div className="flex items-center gap-1.5 text-[11px] sm:text-xs text-gray-400 mb-1">
+              <MapPin className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#D4AF37] shrink-0" />
               <span className="truncate">{project.location}</span>
               {project.sqft && (
                 <>
@@ -120,19 +120,19 @@ export const DemoShowcase: React.FC<DemoShowcaseProps> = ({ onSelectProjectForDe
               )}
             </div>
 
-            <h3 className="text-base font-bold text-white group-hover:text-[#D4AF37] transition-colors leading-snug">
+            <h3 className="text-sm sm:text-base font-bold text-white group-hover:text-[#D4AF37] transition-colors leading-snug">
               {project.title}
             </h3>
 
-            <p className="text-xs text-gray-400 mt-1">
+            <p className="text-[11px] sm:text-xs text-gray-400 mt-0.5 sm:mt-1">
               {project.propertyType} · {project.serviceUsed}
             </p>
           </div>
 
-          <ul className="space-y-1.5 border-t border-white/10 pt-3">
+          <ul className="space-y-1 sm:space-y-1.5 border-t border-white/10 pt-2.5 sm:pt-3">
             {project.highlights.map((item, i) => (
-              <li key={i} className="flex items-start gap-2 text-xs text-gray-300">
-                <Check className="w-3.5 h-3.5 text-[#D4AF37] shrink-0 mt-0.5" />
+              <li key={i} className="flex items-start gap-2 text-[11px] sm:text-xs text-gray-300">
+                <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#D4AF37] shrink-0 mt-0.5" />
                 <span className="leading-snug">{item}</span>
               </li>
             ))}
@@ -158,7 +158,7 @@ export const DemoShowcase: React.FC<DemoShowcaseProps> = ({ onSelectProjectForDe
     <section
       id="portfolio"
       onContextMenu={(e) => e.preventDefault()}
-      className="py-16 sm:py-20 bg-[#0B0D10]/78 border-t border-white/10 relative"
+      className="py-12 sm:py-20 bg-[#0B0D10]/78 border-t border-white/10 relative"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
@@ -167,19 +167,19 @@ export const DemoShowcase: React.FC<DemoShowcaseProps> = ({ onSelectProjectForDe
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-8 sm:mb-10 space-y-2"
+          className="mb-6 sm:mb-10 space-y-1.5 sm:space-y-2"
         >
-          <span className="text-xs font-semibold uppercase tracking-widest text-[#D4AF37] block">
+          <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-[#D4AF37] block">
             Property Showcase
           </span>
           <h2
-            className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight"
+            className="text-xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight"
             style={{ textWrap: 'balance' }}
           >
             See What <span className="text-[#D4AF37]">EstateMotion</span> Produces
           </h2>
-          <p className="text-gray-300 text-sm sm:text-base">
-            Click any property to learn.
+          <p className="text-gray-300 text-xs sm:text-base">
+            Click any property to play inline or expand.
           </p>
         </motion.div>
 

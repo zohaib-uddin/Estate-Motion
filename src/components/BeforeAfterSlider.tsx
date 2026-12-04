@@ -313,14 +313,6 @@ export const BeforeAfterSlider: React.FC = () => {
           />
         )}
 
-        {/* Embedded EstateMotion Watermark inside video */}
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 opacity-75 pointer-events-none">
-          <EstateMotionLogo
-            variant="watermark"
-            aspectRatio={isPortraitVideo ? '9:16' : '16:9'}
-          />
-        </div>
-
         <div className="absolute top-3 right-3 z-20 px-3 py-1 rounded bg-[#0B0D10]/85 border border-[#D4AF37]/40 text-[#D4AF37] text-[11px] sm:text-xs font-semibold pointer-events-none">
           EstateMotion 4K Video
         </div>
@@ -368,7 +360,7 @@ export const BeforeAfterSlider: React.FC = () => {
   return (
     <section
       id="comparison-section"
-      className="py-16 sm:py-20 bg-[#0B0D10]/80 border-t border-white/10 relative"
+      className="py-10 sm:py-20 bg-[#0B0D10]/80 border-t border-white/10 relative"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -376,19 +368,19 @@ export const BeforeAfterSlider: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-10"
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 mb-5 sm:mb-10"
         >
-          <div className="space-y-2">
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#D4AF37] block">
+          <div className="space-y-1.5 sm:space-y-2">
+            <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-[#D4AF37] block">
               Cinematic Video Transformation
             </span>
             <h2
-              className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight"
+              className="text-xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight"
               style={{ textWrap: 'balance' }}
             >
               Raw Listing vs. <span className="text-[#D4AF37]">EstateMotion</span> 4K Video
             </h2>
-            <p className="text-gray-300 text-sm sm:text-base max-w-2xl">
+            <p className="text-gray-300 text-xs sm:text-base max-w-2xl">
               Drag left or right to compare a flat original listing shot against the finished EstateMotion 4K walkthrough video.
             </p>
           </div>
@@ -399,34 +391,34 @@ export const BeforeAfterSlider: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-          className="rounded-2xl overflow-hidden bg-[#13161C]/95 border border-white/10 p-3 sm:p-4"
+          className="rounded-xl sm:rounded-2xl overflow-hidden bg-[#13161C]/95 border border-white/10 p-2 sm:p-4"
         >
           {renderSliderStage(false)}
 
-          <div className="mt-4 pt-3 flex flex-col lg:flex-row lg:items-center justify-between gap-4 px-1">
+          <div className="mt-3 sm:mt-4 pt-2 sm:pt-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4 px-1">
             <div>
-              <h3 className="text-white text-sm sm:text-base font-bold">
+              <h3 className="text-white text-xs sm:text-base font-bold">
                 Single Raw Exterior Shot to Complete 4K Cinematic Property Video
               </h3>
-              <p className="text-gray-400 text-xs sm:text-sm mt-0.5">
+              <p className="text-gray-400 text-[11px] sm:text-sm mt-0.5">
                 Stabilized motion grading, twilight illumination, and licensed spatial soundtrack.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 shrink-0">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2.5 shrink-0">
               <button
                 type="button"
                 onClick={handleTogglePlay}
-                className="px-3 py-1.5 rounded-lg bg-[#0B0D10] border border-white/15 hover:border-[#D4AF37]/50 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+                className="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg bg-[#0B0D10] border border-white/15 hover:border-[#D4AF37]/50 text-white text-[11px] sm:text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
               >
                 {isPlaying ? (
                   <>
-                    <Pause className="w-3.5 h-3.5 text-[#D4AF37]" />
+                    <Pause className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#D4AF37]" />
                     <span>Pause</span>
                   </>
                 ) : (
                   <>
-                    <Play className="w-3.5 h-3.5 text-[#D4AF37] fill-[#D4AF37]" />
+                    <Play className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#D4AF37] fill-[#D4AF37]" />
                     <span>Play</span>
                   </>
                 )}
@@ -435,7 +427,7 @@ export const BeforeAfterSlider: React.FC = () => {
               <button
                 type="button"
                 onClick={handleToggleSound}
-                className={`px-3 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
+                className={`px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg border text-[11px] sm:text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
                   !isMuted
                     ? 'bg-[#D4AF37]/15 border-[#D4AF37]/60 text-[#D4AF37]'
                     : 'bg-[#0B0D10] border-white/15 hover:border-[#D4AF37]/50 text-white'
@@ -444,32 +436,32 @@ export const BeforeAfterSlider: React.FC = () => {
               >
                 {isMuted ? (
                   <>
-                    <VolumeX className="w-3.5 h-3.5 text-gray-400" />
+                    <VolumeX className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-gray-400" />
                     <span>Unmute</span>
                   </>
                 ) : (
                   <>
-                    <Volume2 className="w-3.5 h-3.5 text-[#D4AF37]" />
+                    <Volume2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#D4AF37]" />
                     <span>Sound On</span>
                   </>
                 )}
               </button>
 
-              <span ref={timeLabelRef} className="font-mono text-xs text-gray-400 tabular-nums px-1.5">
+              <span ref={timeLabelRef} className="font-mono text-[11px] sm:text-xs text-gray-400 tabular-nums px-1">
                 00:00 / {formatTime(videoDuration)}
               </span>
 
               <button
                 type="button"
                 onClick={handleOpenExpanded}
-                className="px-3 py-1.5 rounded-lg bg-[#D4AF37] hover:bg-[#E5C158] text-[#0B0D10] text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                className="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg bg-[#D4AF37] hover:bg-[#E5C158] text-[#0B0D10] text-[11px] sm:text-xs font-bold flex items-center gap-1.5 cursor-pointer"
               >
-                <Maximize2 className="w-3.5 h-3.5" />
+                <Maximize2 className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 <span>Expand</span>
               </button>
 
-              <div className="flex items-center gap-1.5 text-[#D4AF37] text-xs font-semibold tabular-nums">
-                <TrendingUp className="w-4 h-4" />
+              <div className="flex items-center gap-1.5 text-[#D4AF37] text-[11px] sm:text-xs font-semibold tabular-nums">
+                <TrendingUp className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 <span>3.2x longer buyer engagement</span>
               </div>
             </div>

@@ -124,17 +124,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenDemoModal }) =
                 <span className="text-gray-500 block">Turnaround</span>
                 <span className="text-gray-200 font-medium">24–48 Hours Nationwide</span>
               </div>
-              <div>
-                <span className="text-gray-500 block">XML Sitemap</span>
-                <a
-                  href="/sitemap.xml"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-200 hover:text-[#D4AF37] transition-colors font-medium"
-                >
-                  /sitemap.xml
-                </a>
-              </div>
             </div>
           </div>
         </div>

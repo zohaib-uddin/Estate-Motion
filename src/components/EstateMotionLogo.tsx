@@ -3,79 +3,30 @@ import React from 'react';
 interface EstateMotionLogoProps {
   variant?: 'navbar' | 'footer' | 'watermark' | 'endcard';
   aspectRatio?: '16:9' | '9:16';
+  compact?: boolean;
   className?: string;
 }
 
 export const EstateMotionLogo: React.FC<EstateMotionLogoProps> = ({
   variant = 'navbar',
-  aspectRatio = '16:9',
+  compact = false,
   className = '',
 }) => {
   if (variant === 'watermark') {
-    return (
-      <div
-        className={`pointer-events-none select-none flex flex-col items-center justify-center ${className}`}
-        style={{
-          filter: 'drop-shadow(0 2px 10px rgba(0, 0, 0, 0.72))',
-        }}
-        aria-hidden="true"
-      >
-        <div className="flex items-center gap-2">
-          <svg
-            viewBox="0 0 44 44"
-            className="w-7 h-7 sm:w-8 sm:h-8 shrink-0 opacity-85"
-            fill="none"
-          >
-            <defs>
-              <linearGradient id="emGoldWm" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#FFF3C4" stopOpacity="0.95" />
-                <stop offset="55%" stopColor="#D4AF37" stopOpacity="0.9" />
-                <stop offset="100%" stopColor="#9E7B16" stopOpacity="0.85" />
-              </linearGradient>
-            </defs>
-            {/* Outer architectural frame */}
-            <path
-              d="M6 20L22 7L38 20V36C38 37.1046 37.1046 38 36 38H8C6.89543 38 6 37.1046 6 36V20Z"
-              stroke="url(#emGoldWm)"
-              strokeWidth="2.2"
-              strokeLinejoin="round"
-            />
-            {/* Inner roof chevron */}
-            <path
-              d="M12.5 22.5L22 14.5L31.5 22.5"
-              stroke="white"
-              strokeOpacity="0.82"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            {/* Motion play prism */}
-            <path
-              d="M19 22.5L27 27L19 31.5V22.5Z"
-              fill="url(#emGoldWm)"
-            />
-          </svg>
-
-          <span className="font-bold tracking-[0.06em] text-white/85 text-sm sm:text-base leading-none">
-            Estate<span className="text-[#E5C158]">Motion</span>
-          </span>
-        </div>
-      </div>
-    );
+    return null;
   }
 
   if (variant === 'endcard') {
-    const isPortrait = aspectRatio === '9:16';
     return (
       <div
-        className={`pointer-events-none select-none flex flex-col items-center justify-center text-center px-6 ${className}`}
+        className={`pointer-events-none select-none flex flex-col items-center justify-center text-center px-4 ${className}`}
       >
-        <div className="relative flex flex-col items-center gap-3">
+        <div className="relative flex flex-col items-center gap-2.5">
           <div className="relative">
             <div className="absolute -inset-3 rounded-full bg-[#D4AF37]/20 blur-xl" />
             <svg
               viewBox="0 0 64 64"
-              className={`relative ${isPortrait ? 'w-12 h-12' : 'w-14 h-14 sm:w-16 sm:h-16'}`}
+              className={`relative ${compact ? 'w-11 h-11' : 'w-14 h-14'}`}
               fill="none"
             >
               <defs>
@@ -114,14 +65,12 @@ export const EstateMotionLogo: React.FC<EstateMotionLogoProps> = ({
             </svg>
           </div>
 
-          <div>
-            <div
-              className={`font-extrabold tracking-[0.08em] text-white ${
-                isPortrait ? 'text-xl' : 'text-2xl sm:text-3xl'
-              }`}
-            >
-              Estate<span className="text-[#D4AF37]">Motion</span>
-            </div>
+          <div
+            className={`font-extrabold tracking-[0.08em] text-white ${
+              compact ? 'text-lg sm:text-xl' : 'text-2xl'
+            }`}
+          >
+            Estate<span className="text-[#D4AF37]">Motion</span>
           </div>
         </div>
       </div>

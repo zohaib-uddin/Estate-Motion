@@ -71,7 +71,7 @@ export const TestimonialSection: React.FC<TestimonialSectionProps> = ({ onReques
     <section
       id="reviews"
       onContextMenu={(e) => e.preventDefault()}
-      className="py-16 sm:py-20 lg:py-24 bg-[#0B0D10]/82 text-white relative border-t border-white/10"
+      className="py-10 sm:py-20 lg:py-24 bg-[#0B0D10]/82 text-white relative border-t border-white/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
@@ -80,18 +80,18 @@ export const TestimonialSection: React.FC<TestimonialSectionProps> = ({ onReques
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="text-center max-w-3xl mx-auto space-y-3 mb-10 sm:mb-14"
+          className="text-center max-w-3xl mx-auto space-y-2 sm:space-y-3 mb-6 sm:mb-14"
         >
-          <span className="text-xs font-semibold uppercase tracking-widest text-[#D4AF37] block">
+          <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-[#D4AF37] block">
             Client Reviews
           </span>
           <h2
-            className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight"
+            className="text-xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight"
             style={{ textWrap: 'balance' }}
           >
             Trusted by Agents, <span className="text-[#D4AF37]">Sellers &amp; Buyers</span>
           </h2>
-          <p className="text-gray-300 text-sm sm:text-base">
+          <p className="text-gray-300 text-xs sm:text-base">
             Real feedback from real estate agents, junior agents, homeowners, and buyers using EstateMotion property walkthroughs and staging.
           </p>
         </motion.div>
@@ -110,39 +110,39 @@ export const TestimonialSection: React.FC<TestimonialSectionProps> = ({ onReques
               viewport={{ once: true, amount: 0.12 }}
               transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
               whileHover={{ y: -4 }}
-              className="bg-[#13161C]/95 border border-white/10 hover:border-[#D4AF37]/45 p-5 sm:p-6 rounded-2xl flex flex-col justify-between space-y-5 transition-colors"
+              className="bg-[#13161C]/95 border border-white/10 hover:border-[#D4AF37]/45 p-4 sm:p-6 rounded-xl sm:rounded-2xl flex flex-col justify-between space-y-4 sm:space-y-5 transition-colors"
             >
-              <div className="space-y-3.5">
+              <div className="space-y-2.5 sm:space-y-3.5">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1 text-[#D4AF37]" aria-label={`${review.rating} out of 5 stars`}>
                     {[...Array(review.rating)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-[#D4AF37]" />
+                      <Star key={i} className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-[#D4AF37]" />
                     ))}
                   </div>
-                  <Quote className="w-4 h-4 text-[#D4AF37]/45" />
+                  <Quote className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#D4AF37]/45" />
                 </div>
 
-                <h3 className="text-sm sm:text-base font-bold text-white leading-snug">
-                  "{review.headline}"
+                <h3 className="text-xs sm:text-base font-bold text-white leading-snug">
+                  &ldquo;{review.headline}&rdquo;
                 </h3>
 
-                <p className="text-gray-300 text-xs sm:text-sm leading-relaxed">
+                <p className="text-gray-300 text-[11px] sm:text-sm leading-relaxed">
                   {review.message}
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-white/10 flex items-center gap-3">
+              <div className="pt-3 sm:pt-4 border-t border-white/10 flex items-center gap-2.5 sm:gap-3">
                 <img
                   src={review.avatar}
                   alt={review.name}
                   draggable={false}
-                  className="w-11 h-11 rounded-full object-cover border border-[#D4AF37]/40 shrink-0"
+                  className="w-9 h-9 sm:w-11 sm:h-11 rounded-full object-cover border border-[#D4AF37]/40 shrink-0"
                 />
                 <div className="min-w-0">
                   <strong className="text-white text-xs sm:text-sm font-bold block truncate">
                     {review.name}
                   </strong>
-                  <span className="text-[11px] font-semibold text-[#D4AF37] block">
+                  <span className="text-[10px] sm:text-[11px] font-semibold text-[#D4AF37] block">
                     {review.role}
                   </span>
                   <span className="text-[10px] text-gray-400 block truncate">
@@ -160,14 +160,14 @@ export const TestimonialSection: React.FC<TestimonialSectionProps> = ({ onReques
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-8 sm:mt-12 p-6 sm:p-8 rounded-2xl bg-[#13161C]/95 border border-[#D4AF37]/25 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+          className="mt-6 sm:mt-12 p-4 sm:p-8 rounded-xl sm:rounded-2xl bg-[#13161C]/95 border border-[#D4AF37]/25 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 sm:gap-6"
         >
-          <div className="flex items-start sm:items-center gap-4">
-            <div className="p-3 rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-[#D4AF37] shrink-0">
-              <ShieldCheck className="w-7 h-7" />
+          <div className="flex items-start sm:items-center gap-3 sm:gap-4">
+            <div className="p-2 sm:p-3 rounded-lg sm:rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-[#D4AF37] shrink-0">
+              <ShieldCheck className="w-5 h-5 sm:w-7 sm:h-7" />
             </div>
             <div>
-              <h4 className="text-base sm:text-lg font-bold text-white">
+              <h4 className="text-sm sm:text-lg font-bold text-white">
                 100% Satisfaction &amp; Revision Guarantee
               </h4>
               <p className="text-xs sm:text-sm text-gray-400 mt-0.5">
@@ -179,7 +179,7 @@ export const TestimonialSection: React.FC<TestimonialSectionProps> = ({ onReques
           <button
             type="button"
             onClick={onRequestDemo}
-            className="w-full md:w-auto px-6 py-3 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] text-[#0B0D10] font-bold transition-colors flex items-center justify-center gap-2 text-xs uppercase tracking-wider shrink-0 cursor-pointer"
+            className="w-full md:w-auto px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] text-[#0B0D10] font-bold transition-colors flex items-center justify-center gap-2 text-xs uppercase tracking-wider shrink-0 cursor-pointer"
           >
             <span>Start Your Listing Project</span>
             <ArrowRight className="w-4 h-4" />

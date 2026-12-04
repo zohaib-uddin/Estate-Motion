@@ -202,16 +202,16 @@ export const PackageEstimatorModal: React.FC<PackageEstimatorModalProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Sticky Header */}
-        <div className="shrink-0 p-3.5 sm:p-6 bg-[#0B0D10] border-b border-white/10 flex items-center justify-between gap-2.5">
-          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center text-[#D4AF37] shrink-0">
+        <div className="shrink-0 p-3 sm:p-6 bg-[#0B0D10] border-b border-white/10 flex items-center justify-between gap-2.5">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center text-[#D4AF37] shrink-0">
               <Sparkles className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div className="min-w-0">
-              <h3 className="text-white text-sm sm:text-xl font-bold truncate">
+              <h3 className="text-white text-xs sm:text-xl font-bold truncate">
                 Book Property Media &amp; Custom Demo
               </h3>
-              <p className="text-[#9CA3AF] text-[11px] sm:text-xs truncate">
+              <p className="text-[#9CA3AF] text-[10px] sm:text-xs truncate">
                 Flat per-property pricing starting at $200 — 24–48h turnaround.
               </p>
             </div>
@@ -260,21 +260,21 @@ export const PackageEstimatorModal: React.FC<PackageEstimatorModalProps> = ({
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} noValidate className="flex-1 overflow-y-auto em-modal-scroll p-4 sm:p-7 space-y-5 sm:space-y-6">
+          <form onSubmit={handleSubmit} noValidate className="flex-1 overflow-y-auto em-modal-scroll p-3.5 sm:p-7 space-y-4 sm:space-y-6">
             {submitError && (
-              <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/40 text-red-300 text-xs flex items-center gap-2">
+              <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/40 text-red-300 text-[11px] sm:text-xs flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{submitError}</span>
               </div>
             )}
 
             {/* Step 1: Contact & Role */}
-            <div className="space-y-4">
-              <div className="text-xs font-bold text-[#D4AF37] uppercase tracking-wider">
+            <div className="space-y-3 sm:space-y-4">
+              <div className="text-[11px] sm:text-xs font-bold text-[#D4AF37] uppercase tracking-wider">
                 1. Contact & Role
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-[#F3F4F6] mb-1">
                     Full Name <span className="text-[#D4AF37]">*</span>
@@ -349,14 +349,14 @@ export const PackageEstimatorModal: React.FC<PackageEstimatorModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#F3F4F6] mb-1.5">I am a...</label>
-                <div className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 gap-2">
+                <label className="block text-[11px] sm:text-xs font-semibold text-[#F3F4F6] mb-1.5">I am a...</label>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 sm:gap-2">
                   {roles.map((r) => (
                     <button
                       type="button"
                       key={r}
                       onClick={() => setFormData({ ...formData, role: r })}
-                      className={`px-3 py-2.5 rounded-xl text-xs font-medium text-left transition-all border cursor-pointer ${
+                      className={`px-2.5 py-2 sm:px-3 sm:py-2.5 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-medium text-left transition-all border cursor-pointer leading-tight ${
                         formData.role === r
                           ? 'bg-[#D4AF37] text-[#0B0D10] font-bold border-[#D4AF37]'
                           : 'bg-[#0B0D10] text-[#9CA3AF] border-white/10 hover:border-white/25 hover:text-white'
@@ -370,8 +370,8 @@ export const PackageEstimatorModal: React.FC<PackageEstimatorModalProps> = ({
             </div>
 
             {/* Step 2: Property Details */}
-            <div className="space-y-4 pt-4 border-t border-white/10">
-              <div className="text-xs font-bold text-[#D4AF37] uppercase tracking-wider">
+            <div className="space-y-3 sm:space-y-4 pt-3.5 sm:pt-4 border-t border-white/10">
+              <div className="text-[11px] sm:text-xs font-bold text-[#D4AF37] uppercase tracking-wider">
                 2. Property Details
               </div>
 
@@ -446,15 +446,15 @@ export const PackageEstimatorModal: React.FC<PackageEstimatorModalProps> = ({
             </div>
 
             {/* Step 3: Services */}
-            <div className="space-y-3 pt-4 border-t border-white/10">
+            <div className="space-y-2.5 sm:space-y-3 pt-3.5 sm:pt-4 border-t border-white/10">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-[#D4AF37] uppercase tracking-wider">
+                <span className="text-[11px] sm:text-xs font-bold text-[#D4AF37] uppercase tracking-wider">
                   3. Select Per-Property Media Services
                 </span>
-                <span className="text-[11px] text-[#9CA3AF]">Select all that apply</span>
+                <span className="text-[10px] sm:text-[11px] text-[#9CA3AF]">Select all that apply</span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2">
                 {availableServices.map((srv) => {
                   const selected = formData.selectedServices.includes(srv);
                   return (
@@ -462,7 +462,7 @@ export const PackageEstimatorModal: React.FC<PackageEstimatorModalProps> = ({
                       type="button"
                       key={srv}
                       onClick={() => toggleService(srv)}
-                      className={`p-3 rounded-xl text-left text-xs font-medium transition-all border flex items-center justify-between cursor-pointer ${
+                      className={`p-2.5 sm:p-3 rounded-lg sm:rounded-xl text-left text-[11px] sm:text-xs font-medium transition-all border flex items-center justify-between gap-2 cursor-pointer ${
                         selected
                           ? 'bg-[#D4AF37]/15 border-[#D4AF37] text-white font-semibold'
                           : 'bg-[#0B0D10] border-white/10 text-[#9CA3AF] hover:text-white'
@@ -483,16 +483,16 @@ export const PackageEstimatorModal: React.FC<PackageEstimatorModalProps> = ({
             </div>
 
             {/* Estimate & Submit */}
-            <div className="p-4 rounded-2xl bg-[#0B0D10] border border-[#D4AF37]/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-[#0B0D10] border border-[#D4AF37]/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
               <div>
-                <span className="text-[11px] font-bold text-[#D4AF37] uppercase tracking-wider block">
+                <span className="text-[10px] sm:text-[11px] font-bold text-[#D4AF37] uppercase tracking-wider block">
                   Estimated Per-Property Rate
                 </span>
-                <div className="text-2xl font-extrabold text-white mt-0.5 tabular-nums">
+                <div className="text-xl sm:text-2xl font-extrabold text-white mt-0.5 tabular-nums">
                   ${estimatedPerProperty}{' '}
-                  <span className="text-xs font-normal text-[#9CA3AF]">/ property</span>
+                  <span className="text-[11px] sm:text-xs font-normal text-[#9CA3AF]">/ property</span>
                 </div>
-                <p className="text-[11px] text-[#9CA3AF]">24–48h delivery & full commercial rights.</p>
+                <p className="text-[10px] sm:text-[11px] text-[#9CA3AF]">24–48h delivery & full commercial rights.</p>
               </div>
 
               <button

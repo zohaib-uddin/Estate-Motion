@@ -57,15 +57,25 @@ export const Navbar: React.FC<NavbarProps> = ({
   const showBlackBar = hasSolidBg || mobileMenuOpen;
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        showBlackBar
-          ? 'bg-[#0B0D10]/96 border-b border-white/10 py-3.5 backdrop-blur-md'
-          : activeTab === 'home'
-          ? 'bg-transparent border-b border-transparent py-4'
-          : 'bg-[#0B0D10]/85 border-b border-white/10 py-3.5 backdrop-blur-md'
-      }`}
-    >
+    <>
+      {mobileMenuOpen && (
+        <div
+          onClick={() => setMobileMenuOpen(false)}
+          onTouchStart={() => setMobileMenuOpen(false)}
+          className="fixed inset-0 z-40 md:hidden bg-black/45"
+          aria-hidden="true"
+        />
+      )}
+
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          showBlackBar
+            ? 'bg-[#0B0D10]/96 border-b border-white/10 py-3.5 backdrop-blur-md'
+            : activeTab === 'home'
+            ? 'bg-transparent border-b border-transparent py-4'
+            : 'bg-[#0B0D10]/85 border-b border-white/10 py-3.5 backdrop-blur-md'
+        }`}
+      >
       <div className="w-full px-4 sm:px-6 lg:px-8 flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr] gap-4">
         {/* Zone 1: Brand Wordmark pinned at far-left corner */}
         <a
@@ -115,13 +125,15 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Mobile Controls */}
         <div className="flex items-center gap-2 md:hidden shrink-0">
-          <button
-            type="button"
-            onClick={() => onOpenDemoModal()}
-            className="px-3.5 py-2 rounded-lg bg-[#D4AF37] text-[#0B0D10] text-xs font-bold whitespace-nowrap cursor-pointer min-h-[40px]"
-          >
-            Get Demo
-          </button>
+          {!mobileMenuOpen && (
+            <button
+              type="button"
+              onClick={() => onOpenDemoModal()}
+              className="px-3.5 py-2 rounded-lg bg-[#D4AF37] text-[#0B0D10] text-xs font-bold whitespace-nowrap cursor-pointer min-h-[40px]"
+            >
+              Get Demo
+            </button>
+          )}
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -165,6 +177,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
         </div>
       )}
-    </header>
+      </header>
+    </>
   );
 };

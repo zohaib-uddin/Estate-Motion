@@ -6,6 +6,7 @@ import { getCachedVideoUrl } from '../../utils/videoCache';
 import { SocialReelItem } from '../../types';
 import { CinematicVideoPlayer } from '../CinematicVideoPlayer';
 import { LOCAL_ASSETS } from '../../data/assets';
+import { MobilePeekCarousel } from '../MobilePeekCarousel';
 
 interface SocialReelsShowcaseProps {
   onRequestDemo: (serviceName?: string) => void;
@@ -36,33 +37,38 @@ export const SocialReelsShowcase: React.FC<SocialReelsShowcaseProps> = ({ onRequ
   return (
     <section
       onContextMenu={(e) => e.preventDefault()}
-      className="py-16 sm:py-20 bg-[#0B0D10]/74 border-t border-white/10 relative"
+      className="py-12 sm:py-20 bg-[#0B0D10]/74 border-t border-white/10 relative"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
-        <div className="text-center space-y-3 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#13161C] border border-[#D4AF37]/30 text-[#D4AF37] text-xs font-bold uppercase tracking-wider">
-            <Smartphone className="w-3.5 h-3.5" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7 sm:space-y-12">
+        <div className="text-center space-y-2 sm:space-y-3 max-w-3xl mx-auto">
+          <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-[#13161C] border border-[#D4AF37]/30 text-[#D4AF37] text-[11px] sm:text-xs font-bold uppercase tracking-wider">
+            <Smartphone className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
             <span>Built for Vertical Feeds</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white">
+          <h2 className="text-xl sm:text-3xl lg:text-4xl font-extrabold text-white">
             Short-Form Property Reels (9:16)
           </h2>
-          <p className="text-[#9CA3AF] text-sm sm:text-base">
+          <p className="text-[#9CA3AF] text-xs sm:text-base">
             Every walkthrough package includes a 9:16 vertical reel ready for Instagram, TikTok, and Shorts. Click Play inside any card or expand to 9:16 view.
           </p>
         </div>
 
-        {/* Wider, balanced Reels/Shorts portrait cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 max-w-6xl mx-auto">
-          {SOCIAL_REELS_DATA.map((reel) => {
-            const isPlayingInline = Boolean(inlinePlayingIds[reel.id]);
-            const reelUrl = getReelUrl(reel);
+        {/* Wider, balanced Reels/Shorts portrait cards (Mobile horizontal peek centered on 30-Sec Guided Property Tour) */}
+        <div className="max-w-6xl mx-auto">
+          <MobilePeekCarousel
+            initialIndex={1}
+            desktopGridClassName="grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7"
+            itemLabel="Swipe or tap arrows for reels"
+          >
+            {SOCIAL_REELS_DATA.map((reel) => {
+              const isPlayingInline = Boolean(inlinePlayingIds[reel.id]);
+              const reelUrl = getReelUrl(reel);
 
-            return (
-              <div
-                key={reel.id}
-                className="group bg-[#13161C] rounded-2xl overflow-hidden border border-white/10 hover:border-[#D4AF37]/50 transition-all duration-300 flex flex-col w-full max-w-[380px] mx-auto sm:max-w-none protected-media"
-              >
+              return (
+                <div
+                  key={reel.id}
+                  className="group bg-[#13161C] rounded-2xl overflow-hidden border border-white/10 hover:border-[#D4AF37]/50 transition-all duration-300 flex flex-col w-full protected-media"
+                >
                 {/* Compact Reels/Shorts Portrait Stage — Wider & Shorter, Inline Video Playback */}
                 <div className="relative aspect-[9/13] max-h-[430px] w-full bg-black overflow-hidden">
                   {isPlayingInline ? (
@@ -138,9 +144,10 @@ export const SocialReelsShowcase: React.FC<SocialReelsShowcaseProps> = ({ onRequ
                     <span>Expand 9:16 Reel</span>
                   </button>
                 </div>
-              </div>
-            );
-          })}
+                </div>
+              );
+            })}
+          </MobilePeekCarousel>
         </div>
       </div>
 

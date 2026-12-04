@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface MobilePeekCarouselProps {
@@ -10,47 +10,101 @@ interface MobilePeekCarouselProps {
 
 export const MobilePeekCarousel: React.FC<MobilePeekCarouselProps> = ({
   children,
-  initialIndex = 1,
+  initialIndex,
   desktopGridClassName,
   itemLabel = 'Swipe or tap arrows to browse',
 }) => {
   const count = children.length;
-  const safeInitial = Math.max(0, Math.min(initialIndex, count - 1));
+  const computedMid = Math.max(0, Math.floor((count - 1) / 2));
+  const safeInitial =
+    typeof initialIndex === 'number'
+      ? Math.max(0, Math.min(initialIndex, count - 1))
+      : computedMid;
+
   const trackRef = useRef<HTMLDivElement | null>(null);
   const slideRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const hasInteractedRef = useRef<boolean>(false);
+  const suppressScrollSyncRef = useRef<boolean>(false);
+  const suppressTimerRef = useRef<number | null>(null);
+
   const [activeIndex, setActiveIndex] = useState<number>(safeInitial);
   const [hasInteracted, setHasInteracted] = useState<boolean>(false);
 
-  const centerIndexHorizontally = (index: number, smooth: boolean) => {
+  const centerIndexHorizontally = useCallback((index: number, smooth: boolean) => {
     const track = trackRef.current;
     const slide = slideRefs.current[index];
     if (!track || !slide) return;
-    const targetLeft = slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2;
-    track.scrollTo({
-      left: Math.max(0, targetLeft),
-      behavior: smooth ? 'smooth' : 'auto',
-    });
-  };
+    // Skip horizontal centering when desktop grid mode is active (>= 768px)
+    if (window.innerWidth >= 768) return;
+
+    const targetLeft = Math.max(
+      0,
+      slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2
+    );
+
+    if (suppressTimerRef.current !== null) {
+      window.clearTimeout(suppressTimerRef.current);
+    }
+    suppressScrollSyncRef.current = true;
+    suppressTimerRef.current = window.setTimeout(() => {
+      suppressScrollSyncRef.current = false;
+    }, smooth ? 380 : 120);
+
+    if (!smooth) {
+      const prevSnap = track.style.scrollSnapType;
+      track.style.scrollSnapType = 'none';
+      track.scrollLeft = targetLeft;
+      requestAnimationFrame(() => {
+        if (trackRef.current) {
+          trackRef.current.scrollLeft = targetLeft;
+          trackRef.current.style.scrollSnapType = prevSnap;
+        }
+      });
+    } else {
+      track.scrollTo({ left: targetLeft, behavior: 'smooth' });
+    }
+  }, []);
 
   useEffect(() => {
-    // Center the initial middle card horizontally without scrolling the page vertically
-    const raf1 = requestAnimationFrame(() => {
-      centerIndexHorizontally(safeInitial, false);
-    });
-    const timer = window.setTimeout(() => {
-      centerIndexHorizontally(safeInitial, false);
-    }, 120);
+    setActiveIndex(safeInitial);
+
+    const alignInitial = () => {
+      if (!hasInteractedRef.current && window.innerWidth < 768) {
+        centerIndexHorizontally(safeInitial, false);
+        setActiveIndex(safeInitial);
+      }
+    };
+
+    const raf1 = requestAnimationFrame(alignInitial);
+    const t1 = window.setTimeout(alignInitial, 100);
+    const t2 = window.setTimeout(alignInitial, 320);
+
+    let observer: ResizeObserver | null = null;
+    if (trackRef.current && typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(() => {
+        alignInitial();
+      });
+      observer.observe(trackRef.current);
+    }
+
     return () => {
       cancelAnimationFrame(raf1);
-      window.clearTimeout(timer);
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      if (suppressTimerRef.current !== null) {
+        window.clearTimeout(suppressTimerRef.current);
+      }
+      observer?.disconnect();
     };
-  }, [safeInitial, count]);
+  }, [safeInitial, count, centerIndexHorizontally]);
 
   const handleTrackScroll = () => {
+    if (suppressScrollSyncRef.current || window.innerWidth >= 768) return;
     const track = trackRef.current;
     if (!track) return;
+
     const trackCenter = track.scrollLeft + track.clientWidth / 2;
-    let closestIdx = 0;
+    let closestIdx = activeIndex;
     let minDist = Infinity;
 
     slideRefs.current.forEach((slide, idx) => {
@@ -70,89 +124,87 @@ export const MobilePeekCarousel: React.FC<MobilePeekCarouselProps> = ({
 
   const stepTo = (nextIdx: number) => {
     const clamped = Math.max(0, Math.min(nextIdx, count - 1));
+    hasInteractedRef.current = true;
     setHasInteracted(true);
     setActiveIndex(clamped);
     centerIndexHorizontally(clamped, true);
   };
 
   return (
-    <>
-      {/* Mobile / Small Tablet Horizontal Peek Row (< 768px) */}
-      <div className="md:hidden space-y-4">
-        <div className="relative -mx-4 sm:-mx-6">
-          <div
-            ref={trackRef}
-            onScroll={handleTrackScroll}
-            onTouchStart={() => setHasInteracted(true)}
-            className="relative flex items-stretch gap-3.5 overflow-x-auto snap-x snap-mandatory no-scrollbar px-[13vw] sm:px-[19vw] py-1"
-          >
-            {children.map((child, idx) => (
-              <div
-                key={idx}
-                ref={(el) => {
-                  slideRefs.current[idx] = el;
-                }}
-                className="shrink-0 w-[74vw] sm:w-[62vw] max-w-[330px] snap-center flex flex-col [&>*]:w-full [&>*]:h-full"
-              >
-                {child}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Left/Right Navigation Controls & Indicator */}
+    <div className="space-y-3">
+      {/* Track Wrapper (Arrows are centered strictly along the card height!) */}
+      <div className="relative md:static">
         {count > 1 && (
-          <div className="flex items-center justify-between gap-3 px-1">
+          <>
             <button
               type="button"
               onClick={() => stepTo(activeIndex - 1)}
               disabled={activeIndex === 0}
-              className="w-9 h-9 rounded-full bg-[#13161C] border border-white/15 hover:border-[#D4AF37]/60 text-white disabled:opacity-35 flex items-center justify-center cursor-pointer transition-colors shrink-0"
+              className="md:hidden absolute left-1 top-1/2 -translate-y-1/2 z-30 w-8 h-8 rounded-full bg-[#0B0D10]/88 backdrop-blur-md border border-[#D4AF37]/55 text-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0B0D10] disabled:opacity-25 disabled:pointer-events-none flex items-center justify-center shadow-xl cursor-pointer transition-colors"
               aria-label="Previous card"
             >
-              <ChevronLeft className="w-4 h-4 text-[#D4AF37]" />
+              <ChevronLeft className="w-4 h-4" />
             </button>
-
-            <div className="flex flex-col items-center gap-1.5 min-w-0">
-              <div className="flex items-center gap-1.5">
-                {children.map((_, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => stepTo(idx)}
-                    className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                      idx === activeIndex
-                        ? 'w-5 bg-[#D4AF37]'
-                        : 'w-1.5 bg-white/25 hover:bg-white/45'
-                    }`}
-                    aria-label={`Go to card ${idx + 1}`}
-                  />
-                ))}
-              </div>
-              {!hasInteracted && (
-                <span className="text-[11px] text-gray-400 flex items-center gap-1 truncate">
-                  <ChevronLeft className="w-3 h-3 text-[#D4AF37]" />
-                  <span>{itemLabel}</span>
-                  <ChevronRight className="w-3 h-3 text-[#D4AF37]" />
-                </span>
-              )}
-            </div>
 
             <button
               type="button"
               onClick={() => stepTo(activeIndex + 1)}
               disabled={activeIndex === count - 1}
-              className="w-9 h-9 rounded-full bg-[#13161C] border border-white/15 hover:border-[#D4AF37]/60 text-white disabled:opacity-35 flex items-center justify-center cursor-pointer transition-colors shrink-0"
+              className="md:hidden absolute right-1 top-1/2 -translate-y-1/2 z-30 w-8 h-8 rounded-full bg-[#0B0D10]/88 backdrop-blur-md border border-[#D4AF37]/55 text-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0B0D10] disabled:opacity-25 disabled:pointer-events-none flex items-center justify-center shadow-xl cursor-pointer transition-colors"
               aria-label="Next card"
             >
-              <ChevronRight className="w-4 h-4 text-[#D4AF37]" />
+              <ChevronRight className="w-4 h-4" />
             </button>
-          </div>
+          </>
         )}
+
+        {/* Single DOM List (Mobile Horizontal Peek Row -> Desktop Grid; NEVER duplicates children) */}
+        <div
+          ref={trackRef}
+          onScroll={handleTrackScroll}
+          onTouchStart={() => {
+            hasInteractedRef.current = true;
+            setHasInteracted(true);
+          }}
+          className={`-mx-4 sm:-mx-6 px-[13vw] sm:px-[19vw] pt-4 pb-2 flex items-stretch gap-3 overflow-x-auto snap-x snap-mandatory no-scrollbar md:mx-0 md:px-0 md:py-0 md:overflow-visible md:snap-none md:grid ${desktopGridClassName}`}
+        >
+          {children.map((child, idx) => (
+            <div
+              key={idx}
+              ref={(el) => {
+                slideRefs.current[idx] = el;
+              }}
+              className="shrink-0 w-[74vw] sm:w-[62vw] max-w-[330px] snap-center flex flex-col [&>*]:w-full [&>*]:h-full md:shrink md:w-auto md:max-w-none md:snap-align-none"
+            >
+              {child}
+            </div>
+          ))}
+        </div>
       </div>
 
-      {/* Tablet / Desktop Grid (>= 768px) — Unchanged */}
-      <div className={`hidden md:grid ${desktopGridClassName}`}>{children}</div>
-    </>
+      {/* Pagination Dots Centered Below Cards on Mobile */}
+      {count > 1 && (
+        <div className="md:hidden flex flex-col items-center gap-1 pt-0.5">
+          <div className="flex items-center justify-center gap-1.5">
+            {children.map((_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => stepTo(idx)}
+                className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                  idx === activeIndex
+                    ? 'w-5 bg-[#D4AF37]'
+                    : 'w-1.5 bg-white/25 hover:bg-white/45'
+                }`}
+                aria-label={`Go to card ${idx + 1}`}
+              />
+            ))}
+          </div>
+          {!hasInteracted && itemLabel && (
+            <span className="text-[10px] text-gray-400 tracking-wide">{itemLabel}</span>
+          )}
+        </div>
+      )}
+    </div>
   );
 };
