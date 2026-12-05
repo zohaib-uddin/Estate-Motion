@@ -1,8 +1,15 @@
 node_modules/
-build/
-dist/
 coverage/
 .DS_Store
 *.log
-.env*
+
+# Environment variables
+
 !.env.example
+
+# Build output
+dist/
+dist.zip
+
+# Large video files
+*.mp4
