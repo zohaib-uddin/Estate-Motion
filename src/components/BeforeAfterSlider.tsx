@@ -317,6 +317,10 @@ export const BeforeAfterSlider: React.FC = () => {
           EstateMotion 4K Video
         </div>
 
+        <div className="pointer-events-none absolute bottom-3.5 left-1/2 -translate-x-1/2 z-20">
+          <EstateMotionLogo variant="watermark" aspectRatio={isPortraitVideo ? '9:16' : '16:9'} />
+        </div>
+
         {/* Left Clipped Before Raw Listing Image */}
         <div
           className="absolute inset-0 pointer-events-none"

@@ -17,7 +17,7 @@ export interface DemoProject {
   id: string;
   title: string;
   location: string;
-  propertyType: 'Luxury Home' | 'Airbnb / Short-Term' | 'Land & Acreage' | 'Condo / Apartment' | 'Commercial';
+  propertyType: 'Luxury Home' | 'Airbnb / Short-Term' | 'Land & Acreage' | 'Condo / Apartment' | 'Condo' | 'Commercial';
   serviceUsed: string;
   thumbnail: string;
   videoUrl?: string;

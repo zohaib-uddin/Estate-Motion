@@ -7,6 +7,7 @@ import { getCachedVideoUrl } from '../utils/videoCache';
 import { DemoProject } from '../types';
 import { Play, X, MapPin, Check, ArrowRight, Maximize2 } from 'lucide-react';
 import { CinematicVideoPlayer } from './CinematicVideoPlayer';
+import { EstateMotionLogo } from './EstateMotionLogo';
 import { MobilePeekCarousel } from './MobilePeekCarousel';
 
 interface DemoShowcaseProps {
@@ -90,6 +91,11 @@ export const DemoShowcase: React.FC<DemoShowcaseProps> = ({ onSelectProjectForDe
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#13161C] via-transparent to-black/35" />
+
+              {/* Persistent Centered Brand Watermark over Cover Thumbnail */}
+              <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 z-10">
+                <EstateMotionLogo variant="watermark" aspectRatio="16:9" compact />
+              </div>
 
               <button
                 type="button"
@@ -214,7 +220,7 @@ export const DemoShowcase: React.FC<DemoShowcaseProps> = ({ onSelectProjectForDe
             <div className="shrink-0 px-3.5 sm:px-5 py-2.5 sm:py-3 bg-[#0B0D10] border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
               <div className="min-w-0 flex-1">
                 <span className="text-[10px] sm:text-[11px] uppercase tracking-wider text-[#D4AF37] font-semibold block truncate">
-                  {activeVideoModal.propertyType} · {activeVideoModal.location}
+                  {activeVideoModal.location}
                 </span>
                 <h3 className="text-white text-sm sm:text-base font-bold truncate">
                   {activeVideoModal.title}

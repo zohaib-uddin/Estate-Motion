@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { PortfolioProject } from '../../data/portfolioData';
 import { getCachedVideoUrl } from '../../utils/videoCache';
 import { CinematicVideoPlayer } from '../CinematicVideoPlayer';
+import { EstateMotionLogo } from '../EstateMotionLogo';
 import { Play, ArrowRight, ShieldCheck, CheckCircle2, Maximize2 } from 'lucide-react';
 
 interface PortfolioGridCardProps {
@@ -24,6 +25,8 @@ export const PortfolioGridCard: React.FC<PortfolioGridCardProps> = ({
     setInlinePlaying(false);
     onViewProject(project);
   };
+
+  const cardDeliverables = project.cardDeliverables || project.exampleDeliverables.slice(0, 4);
 
   return (
     <div
@@ -63,6 +66,11 @@ export const PortfolioGridCard: React.FC<PortfolioGridCardProps> = ({
               <span>{project.status}</span>
             </div>
 
+            {/* Persistent Centered Brand Watermark over Cover Thumbnail */}
+            <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 z-10">
+              <EstateMotionLogo variant="watermark" aspectRatio="16:9" compact />
+            </div>
+
             {/* Central Play Icon Button */}
             <button
               type="button"
@@ -91,7 +99,7 @@ export const PortfolioGridCard: React.FC<PortfolioGridCardProps> = ({
             {project.title}
           </h3>
 
-          <p className="text-xs text-gray-300 mt-2 line-clamp-2 leading-relaxed">
+          <p className="text-xs text-gray-300 mt-2 leading-relaxed">
             {project.shortDesc}
           </p>
         </div>
@@ -101,7 +109,7 @@ export const PortfolioGridCard: React.FC<PortfolioGridCardProps> = ({
           <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 block">
             Deliverables Included
           </span>
-          {project.exampleDeliverables.slice(0, 4).map((item, idx) => (
+          {cardDeliverables.map((item, idx) => (
             <div key={idx} className="flex items-center gap-1.5 text-xs text-gray-300 min-w-0">
               <CheckCircle2 className="w-3 h-3 text-[#D4AF37] shrink-0" />
               <span className="truncate">{item}</span>

@@ -515,6 +515,17 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
         aria-label={isPlaying ? 'Pause video' : 'Play video'}
       />
 
+      {/* Persistent Centered Branded Watermark (Stays visible across 16:9 & 9:16 playback; fades out for endcard) */}
+      {!showEndOverlay && (
+        <div className="pointer-events-none absolute bottom-14 sm:bottom-16 left-1/2 -translate-x-1/2 z-[12]">
+          <EstateMotionLogo
+            variant="watermark"
+            aspectRatio={aspectRatio}
+            compact={compactCardMode}
+          />
+        </div>
+      )}
+
       {/* End-of-Video Black Fade Branded Outro Slate (Strictly last 3-4 seconds while playing) */}
       <div
         className={`absolute inset-0 z-15 pointer-events-none flex items-center justify-center bg-black/82 transition-opacity duration-500 ${

@@ -13,7 +13,39 @@ export const EstateMotionLogo: React.FC<EstateMotionLogoProps> = ({
   className = '',
 }) => {
   if (variant === 'watermark') {
-    return null;
+    return (
+      <span
+        className={`pointer-events-none select-none inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-1 rounded-lg bg-[#0B0D10]/45 backdrop-blur-[2px] border border-white/15 shadow-lg ${className}`}
+      >
+        <svg viewBox="0 0 36 36" className="w-4 h-4 sm:w-[18px] sm:h-[18px] shrink-0" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="emGoldWatermark" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#FFF3C4" />
+              <stop offset="50%" stopColor="#D4AF37" />
+              <stop offset="100%" stopColor="#AA820A" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M5 16.5L18 6L31 16.5V29C31 29.5523 30.5523 30 30 30H6C5.44772 30 5 29.5523 5 29V16.5Z"
+            stroke="url(#emGoldWatermark)"
+            strokeWidth="2.3"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M10.5 18L18 12L25.5 18"
+            stroke="#FFFFFF"
+            strokeOpacity="0.9"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path d="M15.5 18.5L22.5 22.5L15.5 26.5V18.5Z" fill="url(#emGoldWatermark)" />
+        </svg>
+        <span className="text-[11px] sm:text-xs font-bold tracking-tight text-white/95 whitespace-nowrap">
+          Estate<span className="text-[#D4AF37]">Motion</span>
+        </span>
+      </span>
+    );
   }
 
   if (variant === 'endcard') {

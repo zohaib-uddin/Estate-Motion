@@ -5,6 +5,7 @@ import { VIDEO_LINKS } from '../../data/videoConfig';
 import { getCachedVideoUrl } from '../../utils/videoCache';
 import { SocialReelItem } from '../../types';
 import { CinematicVideoPlayer } from '../CinematicVideoPlayer';
+import { EstateMotionLogo } from '../EstateMotionLogo';
 import { LOCAL_ASSETS } from '../../data/assets';
 import { MobilePeekCarousel } from '../MobilePeekCarousel';
 
@@ -106,6 +107,11 @@ export const SocialReelsShowcase: React.FC<SocialReelsShowcaseProps> = ({ onRequ
                         </span>
                       </div>
 
+                      {/* Persistent Centered Brand Watermark over 9:16 Thumbnail */}
+                      <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 z-10">
+                        <EstateMotionLogo variant="watermark" aspectRatio="9:16" compact />
+                      </div>
+
                       <button
                         type="button"
                         onClick={(e) => {
@@ -129,7 +135,7 @@ export const SocialReelsShowcase: React.FC<SocialReelsShowcaseProps> = ({ onRequ
                     <h3 className="text-base font-bold text-white group-hover:text-[#D4AF37] transition mt-0.5">
                       {reel.title}
                     </h3>
-                    <p className="text-xs text-[#9CA3AF] mt-1 line-clamp-2">{reel.description}</p>
+                    <p className="text-xs text-[#9CA3AF] mt-1 leading-relaxed">{reel.description}</p>
                   </div>
 
                   <button

@@ -121,7 +121,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                   Category
                 </span>
                 <span className="text-xs sm:text-sm font-bold text-white mt-1 block break-words">
-                  {project.categoryGroup}
+                  {project.category}
                 </span>
               </div>
               <div className="min-w-0">
@@ -148,12 +148,22 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                   {project.sqft || '4K Package'}
                 </span>
               </div>
+              {project.propertyType && (
+                <div className="min-w-0 col-span-2 sm:col-span-4 pt-2 border-t border-white/5">
+                  <span className="text-[10px] sm:text-[11px] font-bold text-[#9CA3AF] uppercase tracking-wider block">
+                    Property Type
+                  </span>
+                  <span className="text-xs sm:text-sm font-bold text-white mt-1 block break-words">
+                    {project.propertyType}
+                  </span>
+                </div>
+              )}
             </div>
 
             <div className="space-y-2">
               <h2 className="text-lg sm:text-2xl font-bold text-white">{project.title}</h2>
               <p className="text-[#9CA3AF] text-xs sm:text-base leading-relaxed">
-                {project.shortDesc}
+                {project.fullDesc || project.shortDesc}
               </p>
             </div>
 
@@ -172,13 +182,31 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                 </ul>
               </div>
 
-              <div className="p-4 sm:p-5 rounded-2xl bg-[#0B0D10] border border-white/10 space-y-3">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-[#D4AF37]">
-                  Production Approach
-                </h4>
-                <p className="text-xs sm:text-sm text-[#9CA3AF] leading-relaxed">
-                  {project.approach}
-                </p>
+              <div className="space-y-4">
+                {project.specifications && project.specifications.length > 0 && (
+                  <div className="p-4 sm:p-5 rounded-2xl bg-[#0B0D10] border border-white/10 space-y-3">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#D4AF37]">
+                      Specifications
+                    </h4>
+                    <ul className="space-y-2">
+                      {project.specifications.map((spec, idx) => (
+                        <li key={idx} className="flex items-start gap-2 text-xs text-[#F3F4F6]">
+                          <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
+                          <span>{spec}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                <div className="p-4 sm:p-5 rounded-2xl bg-[#0B0D10] border border-white/10 space-y-3">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#D4AF37]">
+                    Production Approach
+                  </h4>
+                  <p className="text-xs sm:text-sm text-[#9CA3AF] leading-relaxed">
+                    {project.approach}
+                  </p>
+                </div>
               </div>
             </div>
 

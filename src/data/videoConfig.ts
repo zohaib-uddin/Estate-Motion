@@ -82,7 +82,7 @@ export const VIDEO_LINKS = {
   homeDemos: {
     'demo-1': {
       id: 'demo-1',
-      title: 'Bellevue Glass Residence',
+      title: 'Magnolia Craftsman Residence',
       landscapeUrl: CLOUDINARY_VIDEOS.seattle3241,
       verticalUrl: CLOUDINARY_VIDEOS.seattle3241,
       coverImage: getCloudinaryPosterUrl(
@@ -93,7 +93,7 @@ export const VIDEO_LINKS = {
     },
     'demo-2': {
       id: 'demo-2',
-      title: 'Tribeca Staged Residence',
+      title: 'View Ridge Cape Cod Residence',
       landscapeUrl: CLOUDINARY_VIDEOS.seattle7044,
       verticalUrl: CLOUDINARY_VIDEOS.seattle7044,
       coverImage: getCloudinaryPosterUrl(
@@ -104,7 +104,7 @@ export const VIDEO_LINKS = {
     },
     'demo-3': {
       id: 'demo-3',
-      title: 'Malibu Coastal Oceanfront Villa',
+      title: 'Lakeside Terrace Condo',
       landscapeUrl: CLOUDINARY_VIDEOS.seattle121Lakeside,
       verticalUrl: CLOUDINARY_VIDEOS.seattle121Lakeside,
       coverImage: getCloudinaryPosterUrl(
@@ -115,7 +115,7 @@ export const VIDEO_LINKS = {
     },
     'demo-4': {
       id: 'demo-4',
-      title: 'Aspen Ridge Ranch & Acreage',
+      title: 'Fairwood View Residence',
       landscapeUrl: CLOUDINARY_VIDEOS.renton16604,
       verticalUrl: CLOUDINARY_VIDEOS.renton16604,
       coverImage: getCloudinaryPosterUrl(
@@ -127,7 +127,7 @@ export const VIDEO_LINKS = {
   },
   portfolioFeatured: {
     id: 'featured-1',
-    title: 'Modern Luxury Residence',
+    title: 'Magnolia Craftsman Residence',
     landscapeUrl: CLOUDINARY_VIDEOS.seattle3241,
     verticalUrl: CLOUDINARY_VIDEOS.seattle3241,
     coverImage: getCloudinaryPosterUrl(
@@ -139,7 +139,7 @@ export const VIDEO_LINKS = {
   portfolioProjects: {
     'featured-1': {
       id: 'featured-1',
-      title: 'Modern Luxury Residence',
+      title: 'Magnolia Craftsman Residence',
       landscapeUrl: CLOUDINARY_VIDEOS.seattle3241,
       verticalUrl: CLOUDINARY_VIDEOS.seattle3241,
       coverImage: getCloudinaryPosterUrl(
@@ -150,7 +150,7 @@ export const VIDEO_LINKS = {
     },
     'proj-2': {
       id: 'proj-2',
-      title: 'Mountain Ridge Acreage',
+      title: 'Woodridge North Residence',
       landscapeUrl: CLOUDINARY_VIDEOS.bothell24007,
       verticalUrl: CLOUDINARY_VIDEOS.bothell24007,
       coverImage: getCloudinaryPosterUrl(
@@ -161,7 +161,7 @@ export const VIDEO_LINKS = {
     },
     'proj-3': {
       id: 'proj-3',
-      title: 'Coastal Oceanfront Villa',
+      title: 'Shoreline Wooded Rambler',
       landscapeUrl: CLOUDINARY_VIDEOS.shoreline16310,
       verticalUrl: CLOUDINARY_VIDEOS.shoreline16310,
       coverImage: getCloudinaryPosterUrl(
@@ -172,7 +172,7 @@ export const VIDEO_LINKS = {
     },
     'proj-4': {
       id: 'proj-4',
-      title: 'Empty Modern Residence',
+      title: 'Lake Stevens Tri-Level Home',
       landscapeUrl: CLOUDINARY_VIDEOS.lakeStevens1817,
       verticalUrl: CLOUDINARY_VIDEOS.lakeStevens1817,
       coverImage: getCloudinaryPosterUrl(
@@ -183,7 +183,7 @@ export const VIDEO_LINKS = {
     },
     'proj-5': {
       id: 'proj-5',
-      title: 'Day-to-Dusk Contemporary Villa',
+      title: 'Modern Interior Color Grading',
       landscapeUrl: CLOUDINARY_VIDEOS.colorGrading,
       verticalUrl: CLOUDINARY_VIDEOS.colorGrading,
       coverImage: getCloudinaryPosterUrl(
@@ -204,9 +204,9 @@ export const VIDEO_LINKS = {
   portfolioWorkflows: {
     'demo-wf-1': {
       id: 'demo-wf-1',
-      title: 'Residential 4K Walkthrough Production',
+      title: 'Residential Walkthrough Production',
       landscapeUrl: CLOUDINARY_VIDEOS.kirkland10273,
-      verticalUrl: CLOUDINARY_VIDEOS.reelSeattle3241Agent,
+      verticalUrl: CLOUDINARY_VIDEOS.kirkland10273,
       coverImage: getCloudinaryPosterUrl(
         CLOUDINARY_VIDEOS.kirkland10273,
         LOCAL_ASSETS.luxuryVillaTwilight
@@ -215,9 +215,9 @@ export const VIDEO_LINKS = {
     },
     'demo-wf-2': {
       id: 'demo-wf-2',
-      title: 'Architectural Twilight & Staging Motion',
+      title: 'Professional Color Grading Production',
       landscapeUrl: CLOUDINARY_VIDEOS.colorGrading,
-      verticalUrl: CLOUDINARY_VIDEOS.reelAgentSocial,
+      verticalUrl: CLOUDINARY_VIDEOS.colorGrading,
       coverImage: getCloudinaryPosterUrl(
         CLOUDINARY_VIDEOS.colorGrading,
         LOCAL_ASSETS.modernLivingStaged
@@ -226,9 +226,9 @@ export const VIDEO_LINKS = {
     },
     'demo-wf-3': {
       id: 'demo-wf-3',
-      title: 'Aerial Acreage & Boundary Production',
+      title: 'Split-Screen Detail Showcase Production',
       landscapeUrl: CLOUDINARY_VIDEOS.splitScreens,
-      verticalUrl: CLOUDINARY_VIDEOS.reelSeattle2775,
+      verticalUrl: CLOUDINARY_VIDEOS.splitScreens,
       coverImage: getCloudinaryPosterUrl(
         CLOUDINARY_VIDEOS.splitScreens,
         LOCAL_ASSETS.aerialRanchLand
@@ -239,7 +239,7 @@ export const VIDEO_LINKS = {
   socialReels: {
     'reel-1': {
       id: 'reel-1',
-      title: '15-Sec High-Impact Listing Reel',
+      title: 'Agent-Led Aerial Property Reel',
       landscapeUrl: CLOUDINARY_VIDEOS.reelAgentSocial,
       verticalUrl: CLOUDINARY_VIDEOS.reelAgentSocial,
       coverImage: getCloudinaryPosterUrl(
@@ -250,7 +250,7 @@ export const VIDEO_LINKS = {
     },
     'reel-2': {
       id: 'reel-2',
-      title: '30-Sec Guided Property Tour',
+      title: 'Modern Home Social Tour Reel',
       landscapeUrl: CLOUDINARY_VIDEOS.reelSeattle2775,
       verticalUrl: CLOUDINARY_VIDEOS.reelSeattle2775,
       coverImage: getCloudinaryPosterUrl(
@@ -261,7 +261,7 @@ export const VIDEO_LINKS = {
     },
     'reel-3': {
       id: 'reel-3',
-      title: 'Amenity & Pool Showcase',
+      title: 'Guided Agent Property Tour',
       landscapeUrl: CLOUDINARY_VIDEOS.reelSeattle3241Agent,
       verticalUrl: CLOUDINARY_VIDEOS.reelSeattle3241Agent,
       coverImage: getCloudinaryPosterUrl(
