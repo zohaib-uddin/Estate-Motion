@@ -32,7 +32,7 @@ export const FinalCtaBanner: React.FC<FinalCtaBannerProps> = ({ onRequestDemo, o
         </h2>
 
         <p className="text-slate-300 text-lg max-w-2xl mx-auto leading-relaxed">
-          Join leading US real estate agents, luxury brokers, and short-term rental hosts who trust EstateMotion for cinema-grade property videos and high-converting visual media kits.
+          Join leading real estate agents, luxury brokers, and short-term rental hosts who trust EstateMotion for cinema-grade property videos and high-converting visual media kits.
         </p>
 
         {/* Dual CTAs */}
@@ -58,7 +58,7 @@ export const FinalCtaBanner: React.FC<FinalCtaBannerProps> = ({ onRequestDemo, o
         <div className="pt-6 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-400">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-400" />
-            <span>Fast 24–48 Hour Turnaround</span>
+            <span>Fast 12–15 Hour Turnaround</span>
           </div>
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-amber-400" />

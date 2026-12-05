@@ -198,7 +198,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
         </h1>
 
         <p className="text-xs sm:text-lg text-[#9CA3AF] max-w-2xl mx-auto leading-relaxed">
-          Share your listing details below and our production team will reply within 24 business hours.
+          Share your listing details below and our production team will deliver or reply within 12 to 15 hours.
         </p>
       </section>
 
@@ -584,7 +584,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 Turnaround
               </span>
               <span className="text-white font-semibold text-xs lg:text-[13px] whitespace-nowrap block">
-                24–48 Business Hours
+                12 to 15 Hours
               </span>
             </div>
           </div>

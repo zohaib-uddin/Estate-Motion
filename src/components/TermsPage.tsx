@@ -36,7 +36,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onNavigate }) => {
           <div className="space-y-1.5 sm:space-y-2 pb-4 sm:pb-5 border-b border-white/10">
             <h2 className="text-sm sm:text-lg font-bold text-white">2. Delivery Turnaround &amp; Revisions</h2>
             <p>
-              Standard production turnaround is 24 to 48 hours after EstateMotion receives complete, usable source listing photography, video footage, floor plans, and creative notes. Delivery timelines for oversized luxury estates or multi-acreage custom visualizations may extend by mutual agreement. Each package includes reasonable pacing, title-card, music balance, and color-grading adjustments requested within seven (7) days of initial delivery; structural re-shoots or newly supplied photo sets may incur an incremental editing fee.
+              Standard production turnaround is 12 to 15 hours after EstateMotion receives complete, usable source listing photography, video footage, floor plans, and creative notes. Delivery timelines for oversized luxury estates or multi-acreage custom visualizations may extend by mutual agreement. Each package includes reasonable pacing, title-card, music balance, and color-grading adjustments requested within seven (7) days of initial delivery; structural re-shoots or newly supplied photo sets may incur an incremental editing fee.
             </p>
           </div>
 

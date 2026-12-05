@@ -27,7 +27,7 @@ export const FaqSection: React.FC = () => {
             Clear Answers Before You Book
           </h2>
           <p className="text-gray-300 text-xs sm:text-base">
-            Everything about per-property pricing, 24–48h turnaround times, and commercial licensing.
+            Everything about per-property pricing, 12–15h turnaround times, and commercial licensing.
           </p>
         </motion.div>
 

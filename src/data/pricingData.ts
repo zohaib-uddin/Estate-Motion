@@ -36,7 +36,7 @@ export const MAIN_PACKAGES: PackageItem[] = [
       '1x Vertical Social Reel (9:16) for Instagram/TikTok',
       'Sky replacement & color grading polish',
       'Licensed cinematic background soundtrack',
-      'Branded & unbranded MLS delivery (24h)',
+      'Branded & unbranded MLS delivery (12–15h)',
     ],
     ctaText: 'Book Walkthrough ($200)',
   },
@@ -54,7 +54,7 @@ export const MAIN_PACKAGES: PackageItem[] = [
       'Up to 5x AI Virtually Staged / Enhanced Images',
       '1x Day-to-Dusk Twilight Exterior Conversion',
       '3D Isometric Floor Plan Render',
-      '24–48h priority delivery + 2 revision rounds',
+      '12–15h priority delivery + 2 revision rounds',
     ],
     ctaText: 'Book Cinematic Pro ($350)',
   },
@@ -114,9 +114,9 @@ export const COMPARISON_TABLE_DATA: ComparisonRow[] = [
   },
   {
     feature: 'Turnaround Time',
-    walkthrough: '24 Hours',
-    cinematic: '24–48 Hours',
-    estate: '48 Hours',
+    walkthrough: '12–15 Hours',
+    cinematic: '12–15 Hours',
+    estate: '12–15 Hours',
     custom: 'Express Available',
   },
 ];
@@ -140,6 +140,6 @@ export const PRICING_FAQS: PricingFAQItem[] = [
   {
     id: 'pfaq-4',
     question: 'What is included in the $200 Property Walkthrough package?',
-    answer: 'You receive a 60-second 4K widescreen walkthrough (16:9), a 9:16 vertical reel for social media, sky/color polish, licensed music, and both branded and unbranded MLS versions within 24 hours.',
+    answer: 'You receive a 60-second 4K widescreen walkthrough (16:9), a 9:16 vertical reel for social media, sky/color polish, licensed music, and both branded and unbranded MLS versions within 12 to 15 hours.',
   },
 ];

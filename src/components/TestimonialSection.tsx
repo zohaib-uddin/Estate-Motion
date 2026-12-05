@@ -26,9 +26,9 @@ const CLIENT_REVIEWS: ClientReview[] = [
     role: 'Real Estate Agent',
     location: 'Seattle, WA',
     rating: 5,
-    headline: '24-Hour Walkthrough Helped Win & Sell a $1.4M Listing',
+    headline: '15-Hour Walkthrough Helped Win & Sell a $1.4M Listing',
     message:
-      'EstateMotion turned our standard listing photos into a smooth 4K walkthrough with licensed sound in under 24 hours. Showings doubled during the very first weekend.',
+      'EstateMotion turned our standard listing photos into a smooth 4K walkthrough with licensed sound in 12 to 15 hours. Showings doubled during the very first weekend.',
     avatar: LOCAL_ASSETS.reviewerAgentMarcus,
   },
   {

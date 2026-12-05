@@ -194,7 +194,7 @@ export const VIDEO_LINKS = {
     },
     'proj-6': {
       id: 'proj-6',
-      title: 'Architectural 3D Layout Concept',
+      title: 'Upper Preston Riverfront Residence',
       landscapeUrl: LAST_PORTFOLIO_VIDEO_IMPORT,
       verticalUrl: LAST_PORTFOLIO_VIDEO_IMPORT,
       coverImage: LOCAL_ASSETS.modernLivingStaged,

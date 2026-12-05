@@ -42,7 +42,7 @@ export const HowItWorks: React.FC<HowItWorksProps> = ({ onRequestDemo }) => {
             From Raw Assets to <span className="text-[#D4AF37]">Market-Ready Video</span>
           </h2>
           <p className="text-gray-300 text-xs sm:text-base lg:text-lg">
-            Four clear steps with 24–48 hour turnaround and transparent per-property rates.
+            Four clear steps with 12 to 15 hour turnaround and transparent per-property rates.
           </p>
         </motion.div>
 

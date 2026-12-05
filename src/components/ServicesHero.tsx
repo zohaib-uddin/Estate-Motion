@@ -25,7 +25,7 @@ export const ServicesHero: React.FC<ServicesHeroProps> = ({ onRequestDemo, onVie
         </h1>
 
         <p className="text-[#9CA3AF] text-xs sm:text-lg lg:text-xl max-w-3xl mx-auto leading-relaxed">
-          From 4K property walkthroughs starting at $200/property to virtual staging, 3D floor plans, and aerial land tours—crafted in 24 to 48 hours.
+          From 4K property walkthroughs starting at $200/property to virtual staging, 3D floor plans, and aerial land tours—crafted in 12 to 15 hours.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-4 pt-1 sm:pt-2">

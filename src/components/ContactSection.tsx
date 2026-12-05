@@ -105,7 +105,7 @@ export const ContactSection: React.FC = () => {
                 </div>
                 <div>
                   <span className="text-[11px] sm:text-xs text-gray-400 block font-semibold">Turnaround Guarantee</span>
-                  <span className="text-xs sm:text-sm font-bold text-white">24 to 48 Hours Nationwide</span>
+                  <span className="text-xs sm:text-sm font-bold text-white">12 to 15 Hours Delivery</span>
                 </div>
               </div>
 

@@ -27,7 +27,7 @@ export const FinalPortfolioCta: React.FC<FinalPortfolioCtaProps> = ({
         </h2>
 
         <p className="text-[#9CA3AF] text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-          Packages start at $200 per property with 24–48 hour delivery and full commercial rights.
+          Packages start at $200 per property with 12–15 hour delivery and full commercial rights.
         </p>
 
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">

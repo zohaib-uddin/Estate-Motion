@@ -154,7 +154,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
                   <span className="text-[#9CA3AF]">Location</span>
                   <span className="font-semibold text-white flex items-center gap-1">
                     <MapPin className="w-3.5 h-3.5 text-[#D4AF37]" />
-                    {project.location || 'US Nationwide'}
+                    {project.location || 'Remote Delivery'}
                   </span>
                 </div>
                 {project.sqft && (

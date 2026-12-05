@@ -86,19 +86,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenDemoModal }) =
               <h4 className="text-white text-xs font-bold uppercase tracking-wider mb-3 sm:mb-4">
                 Services
               </h4>
-              <ul className="space-y-2 text-xs font-medium">
+              <ul className="space-y-2 text-xs font-medium text-gray-400">
                 {serviceSubLinks.map((item) => (
                   <li key={item.slug}>
-                    <a
-                      href={`/services/${item.slug}`}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        onNavigate('service-detail', item.slug);
-                      }}
-                      className="hover:text-[#D4AF37] transition-colors cursor-pointer text-left inline-block py-0.5"
-                    >
-                      {item.label}
-                    </a>
+                    <span className="text-left inline-block py-0.5">{item.label}</span>
                   </li>
                 ))}
               </ul>
@@ -122,7 +113,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenDemoModal }) =
               </div>
               <div>
                 <span className="text-gray-500 block">Turnaround</span>
-                <span className="text-gray-200 font-medium">24–48 Hours Nationwide</span>
+                <span className="text-gray-200 font-medium">12–15 Hours Delivery</span>
               </div>
             </div>
           </div>

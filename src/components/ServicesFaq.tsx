@@ -24,7 +24,7 @@ const SERVICES_FAQS = [
   },
   {
     q: 'What is the standard turnaround time for deliverables?',
-    a: 'Our standard turnaround for most media assets—including AI Property Walkthroughs, Virtual Staging, and Social Reels—is 24 to 48 hours from receiving your property imagery and project specifications.'
+    a: 'Our standard turnaround for most media assets—including AI Property Walkthroughs, Virtual Staging, and Social Reels—is 12 to 15 hours from receiving your property imagery and project specifications.'
   },
   {
     q: 'How do I request a demo or get a custom quote for my property?',

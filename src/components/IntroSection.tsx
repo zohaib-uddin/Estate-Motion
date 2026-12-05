@@ -118,7 +118,7 @@ export const IntroSection: React.FC<IntroSectionProps> = ({ onRequestDemo, onExp
                 </p>
                 <div className="pt-1 flex items-center gap-2 text-xs text-slate-400">
                   <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                  <span>24-Hour Express Delivery Guarantee</span>
+                  <span>12–15 Hour Express Delivery Guarantee</span>
                 </div>
               </div>
             </div>

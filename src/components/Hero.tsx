@@ -74,7 +74,7 @@ const TOUR_CHAPTERS: TourChapter[] = [
     end: 1.01,
     headline: 'Terrace Exit',
     accent: '& Skyline View',
-    caption: 'Full-estate 4K tours & social reels ready in 24–48h',
+    caption: 'Full-estate 4K tours & social reels ready in 12–15h',
     showSecondaryCta: true,
   },
 ];

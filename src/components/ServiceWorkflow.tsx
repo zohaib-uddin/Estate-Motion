@@ -52,7 +52,7 @@ export const ServiceWorkflow: React.FC<ServiceWorkflowProps> = ({ onRequestDemo 
             FROM PROPERTY TO PRESENTATION
           </h2>
           <p className="text-gray-300 text-base sm:text-lg">
-            Our streamlined workflow turns raw property photos and specifications into cinema-ready visual media within 24–48 hours.
+            Our streamlined workflow turns raw property photos and specifications into cinema-ready visual media within 12 to 15 hours.
           </p>
         </div>
 

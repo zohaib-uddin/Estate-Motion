@@ -34,8 +34,8 @@ export const AboutSection: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
               {[
                 { title: 'Cinematic Precision', desc: '4K color grading & spatial motion smooth as a steadicam.' },
-                { title: 'AI-Powered Speed', desc: 'Delivering virtual staging & video in as fast as 24 hours.' },
-                { title: 'US Market Focus', desc: 'Visual styles tailored for American residential & luxury buyers.' },
+                { title: 'AI-Powered Speed', desc: 'Delivering virtual staging & video in 12 to 15 hours.' },
+                { title: 'Global Market Quality', desc: 'Visual styles crafted for modern residential & luxury buyers.' },
                 { title: 'No Subscription Lock', desc: 'Transparent pay-per-property or custom brokerage billing.' }
               ].map((val, idx) => (
                 <div key={idx} className="p-4 rounded-xl bg-[#161920] border border-white/5">

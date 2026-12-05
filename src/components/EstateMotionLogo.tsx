@@ -15,7 +15,7 @@ export const EstateMotionLogo: React.FC<EstateMotionLogoProps> = ({
   if (variant === 'watermark') {
     return (
       <span
-        className={`pointer-events-none select-none inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-1 rounded-lg bg-[#0B0D10]/45 backdrop-blur-[2px] border border-white/15 shadow-lg ${className}`}
+        className={`pointer-events-none select-none inline-flex items-center gap-1.5 sm:gap-2 opacity-90 drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)] ${className}`}
       >
         <svg viewBox="0 0 36 36" className="w-4 h-4 sm:w-[18px] sm:h-[18px] shrink-0" fill="none" aria-hidden="true">
           <defs>

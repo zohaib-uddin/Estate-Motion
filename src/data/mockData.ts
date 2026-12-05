@@ -68,7 +68,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     iconName: 'Video',
     deliverables: ['4K Ultra HD Walkthrough (16:9)', 'Social Media Reel Version (9:16)', 'Licensed Cinematic Soundtrack', 'Custom Agent Branding & Lower Thirds'],
     idealFor: 'Residential Listings, Luxury Homes, Model Residences',
-    turnaround: '24 to 48 Hours',
+    turnaround: '12 to 15 Hours',
     image: LOCAL_ASSETS.luxuryVillaTwilight,
     badge: 'Most Popular',
   },
@@ -80,7 +80,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     iconName: 'Sparkles',
     deliverables: ['High-Res Virtually Staged Images', 'Day-to-Dusk Twilight Conversions', 'HDR Sky Replacement & Lawn Touch-up', 'Multiple Style Options'],
     idealFor: 'Empty Homes, Fixer-Uppers, New Construction',
-    turnaround: '24 Hours',
+    turnaround: '12 to 15 Hours',
     image: LOCAL_ASSETS.modernLivingStaged,
     badge: 'High ROI',
   },
@@ -92,7 +92,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     iconName: 'Clapperboard',
     deliverables: ['Full Feature Property Film (2–3 mins)', 'Teaser Reel (30–60 secs)', '4K Color-Graded Footage', 'Custom Narrative Audio Track'],
     idealFor: 'Luxury Estates, Architectural Landmarks, Resort Properties',
-    turnaround: '48 Hours',
+    turnaround: '12 to 15 Hours',
     image: LOCAL_ASSETS.coastalAirbnbPool,
   },
   {
@@ -103,7 +103,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     iconName: 'Box',
     deliverables: ['3D Isometric Floor Plan Renders', '2D Dimensioned Floor Plan PDF', 'Interactive Web Viewer Link', 'High-Res Print Export Files'],
     idealFor: 'Out-of-state buyers, Complex layouts, Multi-level properties',
-    turnaround: '24 to 48 Hours',
+    turnaround: '12 to 15 Hours',
     image: LOCAL_ASSETS.modernLivingStaged,
   },
   {
@@ -114,7 +114,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     iconName: 'Compass',
     deliverables: ['Aerial Property Video with Property Line Graphics', 'Topographical & Viewpoint Callouts', 'High-Res Drone Still Photography', 'Social Reel Crop'],
     idealFor: 'Ranches, Vacant Land, Development Sites, Waterfront Lots',
-    turnaround: '48 Hours',
+    turnaround: '12 to 15 Hours',
     image: LOCAL_ASSETS.aerialRanchLand,
   },
   {
@@ -125,7 +125,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     iconName: 'Smartphone',
     deliverables: ['9:16 High-Impact Vertical Video', 'Animated Subtitles & Caption Files', 'Audio Beat Syncing', 'Agent Bio & Contact Endscreen'],
     idealFor: 'Social-first Realtors, Airbnb Hosts, TikTok Tours',
-    turnaround: '24 Hours',
+    turnaround: '12 to 15 Hours',
     image: LOCAL_ASSETS.coastalAirbnbPool,
     badge: 'Viral Format',
   },
@@ -190,7 +190,7 @@ export const HOW_IT_WORKS_STEPS: HowItWorksStep[] = [
   {
     stepNumber: '03',
     title: 'AI + Creative Production',
-    subtitle: '24–48h turnaround',
+    subtitle: '12–15h turnaround',
     description: 'Our motion engine and editors grade color, lighting, pacing, and licensed audio.',
     actionText: 'Motion Synthesis',
     iconName: 'Wand2',
@@ -382,7 +382,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     name: 'Property Walkthrough',
     subtitle: 'Ideal for individual listings needing a smooth 4K walkthrough and social reel.',
     price: '$200',
-    turnaround: '24 Hour Delivery',
+    turnaround: '12–15 Hour Delivery',
     features: [
       '1x 60s 4K Property Walkthrough Video (16:9)',
       '1x Vertical Social Reel (9:16) for Reels/TikTok',
@@ -397,7 +397,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     name: 'Cinematic Showcase',
     subtitle: 'Best value per property for active realtors, modern homes & Airbnb hosts.',
     price: '$350',
-    turnaround: '24–48 Hour Delivery',
+    turnaround: '12–15 Hour Delivery',
     popular: true,
     features: [
       '1x 2-Min 4K Cinematic Property Film (16:9)',
@@ -414,7 +414,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     name: 'Full Estate Suite',
     subtitle: 'Complete visual production per property for luxury estates, ranches & developments.',
     price: '$550',
-    turnaround: '48 Hour Delivery',
+    turnaround: '12–15 Hour Delivery',
     features: [
       '1x Full Feature 4K Property Film (2–3 mins)',
       '4x Tailored Vertical Reels (Instagram/Shorts)',
@@ -443,7 +443,7 @@ export const FAQ_DATA: FAQItem[] = [
   {
     id: 'faq-3',
     question: 'What is the turnaround time for deliverables?',
-    answer: 'Walkthrough packages are typically delivered within 24 hours. Full Cinematic Pro and Estate Suite packages are delivered within 24 to 48 hours.',
+    answer: 'Walkthrough, Cinematic Pro, and Estate Suite packages are typically delivered within 12 to 15 hours.',
     category: 'Process & Delivery',
   },
   {

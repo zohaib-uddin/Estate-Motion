@@ -49,7 +49,7 @@ export const SERVICE_DETAILS_MAP: Record<string, ServiceDetailConfig> = {
     subtitle: 'Motion-Synthesized 4K Walkthroughs Starting at $200 / Property',
     heroImage: LOCAL_ASSETS.luxuryVillaTwilight,
     icon: Video,
-    turnaround: '24 Hours',
+    turnaround: '12–15 Hours',
     idealFor: 'Residential Listings, Luxury Estates, Model Homes, New Construction',
     deliverables: [
       '1x 60s 4K Ultra HD Widescreen Walkthrough (16:9)',
@@ -64,7 +64,7 @@ export const SERVICE_DETAILS_MAP: Record<string, ServiceDetailConfig> = {
       'We apply spatial depth mapping, lighting temperature stabilization, and rhythmic editing synchronized to licensed instrumental soundtracks.',
     whyChooseUs: [
       'Flat $200 per property starting price with zero hidden subscriptions',
-      '24-hour delivery formatted for MLS and social feeds',
+      '12–15 hour delivery formatted for MLS and social feeds',
       'Includes both 16:9 widescreen and 9:16 vertical social formats',
     ],
     faqs: [
@@ -88,7 +88,7 @@ export const SERVICE_DETAILS_MAP: Record<string, ServiceDetailConfig> = {
     subtitle: 'AI-Generated Motion Visuals for Instant Listing Impact',
     heroImage: LOCAL_ASSETS.modernLivingStaged,
     icon: Sparkles,
-    turnaround: '24 Hours',
+    turnaround: '12–15 Hours',
     idealFor: 'Realtors, Remote Listings, Fast Market Turnarounds',
     deliverables: [
       '1x AI Motion Video Showcase (4K 16:9)',
@@ -101,7 +101,7 @@ export const SERVICE_DETAILS_MAP: Record<string, ServiceDetailConfig> = {
     approach:
       'Depth-aware models estimate room geometry and synthesize smooth camera dollies and atmospheric light transitions.',
     whyChooseUs: [
-      'Fast 24-hour turnaround starting at $200/property',
+      'Fast 12–15 hour turnaround starting at $200/property',
       'Zero reshoots required when using existing photos',
       'Higher click-through rates across social feeds and listing portals',
     ],
@@ -122,7 +122,7 @@ export const SERVICE_DETAILS_MAP: Record<string, ServiceDetailConfig> = {
     subtitle: 'Digital Boundary Line Graphics & Topographical Aerial Flyovers',
     heroImage: LOCAL_ASSETS.aerialRanchLand,
     icon: Compass,
-    turnaround: '48 Hours',
+    turnaround: '12–15 Hours',
     idealFor: 'Land Brokers, Ranches, Acreage Parcels, Development Sites',
     deliverables: [
       '1x Aerial Flyover Video with Digital Property Line Overlays',
@@ -136,7 +136,7 @@ export const SERVICE_DETAILS_MAP: Record<string, ServiceDetailConfig> = {
       'We align county GIS parcel boundaries with aerial perspectives for clear graphic overlays that track smoothly with flight motion.',
     whyChooseUs: [
       'Eliminates buyer confusion on parcel dimensions',
-      'Ideal for out-of-state land investors',
+      'Ideal for remote land investors',
       'Crisp vector graphics and elevation callouts',
     ],
     faqs: [
@@ -156,7 +156,7 @@ export const SERVICE_DETAILS_MAP: Record<string, ServiceDetailConfig> = {
     subtitle: 'Interactive 3D Dimensional Renders & Spatial Floor Plans',
     heroImage: LOCAL_ASSETS.modernLivingStaged,
     icon: Box,
-    turnaround: '24–48 Hours',
+    turnaround: '12–15 Hours',
     idealFor: 'Unbuilt Developments, Multi-Level Homes, Out-of-State Buyers',
     deliverables: [
       '3D Isometric Floor Plan Renders',
@@ -171,7 +171,7 @@ export const SERVICE_DETAILS_MAP: Record<string, ServiceDetailConfig> = {
     whyChooseUs: [
       'Clarifies floor flow before physical showings',
       'Print and web ready formats included',
-      'Fast 24–48h production turnaround',
+      'Fast 12–15h production turnaround',
     ],
     faqs: [
       {
@@ -190,7 +190,7 @@ export const SERVICE_DETAILS_MAP: Record<string, ServiceDetailConfig> = {
     subtitle: 'Generative Interior Staging & Day-to-Dusk Conversions',
     heroImage: LOCAL_ASSETS.modernLivingStaged,
     icon: Sliders,
-    turnaround: '24 Hours',
+    turnaround: '12–15 Hours',
     idealFor: 'Vacant Homes, Fixer-Uppers, Model Units, Rental Listings',
     deliverables: [
       'High-Res Virtually Staged Room Images',
@@ -204,7 +204,7 @@ export const SERVICE_DETAILS_MAP: Record<string, ServiceDetailConfig> = {
       'Architectural fidelity preservation combined with matched directional lighting ensures natural, trustworthy staging results.',
     whyChooseUs: [
       'Fraction of the cost of physical furniture staging',
-      'Delivered in 24 hours',
+      'Delivered in 12 to 15 hours',
       'Increases buyer inquiries on vacant listings',
     ],
     faqs: [
@@ -224,7 +224,7 @@ export const SERVICE_DETAILS_MAP: Record<string, ServiceDetailConfig> = {
     subtitle: 'Virtual Twilight Conversions & HDR Light Enhancements',
     heroImage: LOCAL_ASSETS.luxuryVillaTwilight,
     icon: Moon,
-    turnaround: '24 Hours',
+    turnaround: '12–15 Hours',
     idealFor: 'MLS Hero Cover Photos, Marketing Materials, Social Carousels',
     deliverables: [
       'Virtual Twilight Day-to-Dusk Conversions',
@@ -238,7 +238,7 @@ export const SERVICE_DETAILS_MAP: Record<string, ServiceDetailConfig> = {
       'Balanced dusk sky gradients, accurate exterior window glow, and natural reflection grading.',
     whyChooseUs: [
       'Boosts primary cover thumbnail click-through rate',
-      'Fast 24-hour delivery',
+      'Fast 12–15 hour delivery',
       'Natural, architectural color balance',
     ],
     faqs: [
@@ -258,7 +258,7 @@ export const SERVICE_DETAILS_MAP: Record<string, ServiceDetailConfig> = {
     subtitle: 'Fast-Paced Vertical 9:16 Reels for Instagram, TikTok & Shorts',
     heroImage: LOCAL_ASSETS.coastalAirbnbPool,
     icon: Smartphone,
-    turnaround: '24 Hours',
+    turnaround: '12–15 Hours',
     idealFor: 'Social-First Realtors, Airbnb Hosts, Viral Property Teasers',
     deliverables: [
       '1x 15–30s Vertical Reel (9:16)',
@@ -318,7 +318,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
     },
     description: config.metaDesc,
     serviceType: config.title,
-    areaServed: 'US',
+    areaServed: 'International',
   };
 
   return (

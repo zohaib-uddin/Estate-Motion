@@ -100,7 +100,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenDemoModa
             </span>
             <h2 className="text-xl sm:text-4xl font-bold text-white">Why EstateMotion Exists</h2>
             <p className="text-[#9CA3AF] leading-relaxed text-xs sm:text-base">
-              Buyers and renters evaluate listings on screens before ever booking a showing. Static photos rarely show spatial flow, pool ambiance, or acreage scale. EstateMotion bridges that gap in 24 to 48 hours without costly multi-day production crews.
+              Buyers and renters evaluate listings on screens before ever booking a showing. Static photos rarely show spatial flow, pool ambiance, or acreage scale. EstateMotion bridges that gap in 12 to 15 hours without costly multi-day production crews.
             </p>
             <div className="grid grid-cols-2 gap-2.5 sm:gap-4 pt-1 sm:pt-2">
               <div className="bg-[#0B0D10] p-3 sm:p-4 rounded-xl border border-white/10">
@@ -108,7 +108,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenDemoModa
                 <span className="text-[10px] sm:text-xs text-[#9CA3AF]">Starting walkthrough per property</span>
               </div>
               <div className="bg-[#0B0D10] p-3 sm:p-4 rounded-xl border border-white/10">
-                <span className="text-lg sm:text-2xl font-bold text-[#D4AF37] block tabular-nums">24–48h</span>
+                <span className="text-lg sm:text-2xl font-bold text-[#D4AF37] block tabular-nums">12–15h</span>
                 <span className="text-[10px] sm:text-xs text-[#9CA3AF]">Guaranteed turnaround</span>
               </div>
             </div>

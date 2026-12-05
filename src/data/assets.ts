@@ -4,6 +4,7 @@ import vacantLivingBefore from '../assets/images/vacant_living_before_1795792413
 import daylightVillaBefore from '../assets/images/daylight_villa_before_1795792415095.jpg';
 import aerialRanchLand from '../assets/images/aerial_ranch_land_1795792415078.jpg';
 import coastalAirbnbPool from '../assets/images/coastal_airbnb_pool_1795792416317.jpg';
+import residentialListingExterior from '../assets/images/residential_listing_exterior_1796435444893.jpg';
 
 import mansionAerialApproach from '../assets/images/mansion_aerial_approach_1796068425598.jpg';
 import mansionPoolSweep from '../assets/images/mansion_pool_sweep_1796068426097.jpg';
@@ -23,6 +24,7 @@ export const LOCAL_ASSETS = {
   daylightVillaBefore,
   aerialRanchLand,
   coastalAirbnbPool,
+  residentialListingExterior,
   mansionAerialApproach,
   mansionPoolSweep,
   mansionGrandInterior,

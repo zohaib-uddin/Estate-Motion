@@ -58,6 +58,7 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
   const [nativeReady, setNativeReady] = useState<boolean>(false);
   const [isBuffering, setIsBuffering] = useState<boolean>(false);
   const [isPlaying, setIsPlaying] = useState<boolean>(autoPlay);
+  const [hasPlayedOnce, setHasPlayedOnce] = useState<boolean>(autoPlay);
   const [isMuted, setIsMuted] = useState<boolean>(initialMuted);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
   const [naturalIsPortrait, setNaturalIsPortrait] = useState<boolean>(false);
@@ -130,6 +131,7 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
     setProgress(0);
     setShowingEndLogo(false);
     setIsPlaying(autoPlay);
+    setHasPlayedOnce(autoPlay);
     if (rangeRef.current) rangeRef.current.value = '0';
   }, [activeSource, autoPlay, clearEndTimer]);
 
@@ -276,6 +278,7 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
         videoRef.current.volume = 1;
         announceVideoPlay(playerId);
         videoRef.current.play().catch(() => {});
+        setHasPlayedOnce(true);
         setIsPlaying(true);
         return;
       }
@@ -284,6 +287,7 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
         videoRef.current.volume = 1;
         announceVideoPlay(playerId);
         videoRef.current.play().catch(() => {});
+        setHasPlayedOnce(true);
         setIsPlaying(true);
       } else {
         videoRef.current.pause();
@@ -292,7 +296,10 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
     } else {
       setIsPlaying((prev) => {
         const next = !prev;
-        if (next) announceVideoPlay(playerId);
+        if (next) {
+          setHasPlayedOnce(true);
+          announceVideoPlay(playerId);
+        }
         return next;
       });
     }
@@ -326,6 +333,7 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
       videoRef.current.play().catch(() => {});
       syncDomTimeline(0, videoRef.current.duration || durationSec);
     }
+    setHasPlayedOnce(true);
     setIsPlaying(true);
   };
 
@@ -389,6 +397,8 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
   const currentSeconds = (progress / 100) * durationSec;
 
   const showEndOverlay = showingEndLogo && isPlaying;
+  const showWatermark =
+    !showEndOverlay && (isPlaying || (!hasPlayedOnce && !isExpandedModal));
 
   // Aspect-ratio-aware video fit:
   // - 9:16 mode: always fill edge-to-edge from mid-center (`object-cover object-center`), zero top/bottom black bars.
@@ -460,6 +470,7 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
             onPlaying={() => {
               setNativeReady(true);
               setIsBuffering(false);
+              setHasPlayedOnce(true);
               setIsPlaying(true);
             }}
             onWaiting={() => setIsBuffering(true)}
@@ -515,9 +526,15 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
         aria-label={isPlaying ? 'Pause video' : 'Play video'}
       />
 
-      {/* Persistent Centered Branded Watermark (Stays visible across 16:9 & 9:16 playback; fades out for endcard) */}
-      {!showEndOverlay && (
-        <div className="pointer-events-none absolute bottom-14 sm:bottom-16 left-1/2 -translate-x-1/2 z-[12]">
+      {/* Branded Watermark: visible when playing (or on unclicked inline cover), hidden when paused; behind timeline on inline cards and above timeline on expanded modals */}
+      {showWatermark && (
+        <div
+          className={`pointer-events-none absolute left-1/2 -translate-x-1/2 z-[12] ${
+            isExpandedModal
+              ? 'bottom-[62px] sm:bottom-[68px]'
+              : 'bottom-9 sm:bottom-10'
+          }`}
+        >
           <EstateMotionLogo
             variant="watermark"
             aspectRatio={aspectRatio}
@@ -571,7 +588,7 @@ export const CinematicVideoPlayer: React.FC<CinematicVideoPlayerProps> = ({
 
       {/* Bottom Controls Bar */}
       <div
-        className={`relative z-20 mt-auto bg-gradient-to-t from-[#0B0D10]/95 via-[#0B0D10]/80 to-transparent ${
+        className={`relative z-20 mt-auto bg-gradient-to-t from-[#0B0D10]/88 via-[#0B0D10]/35 to-transparent ${
           compactCardMode ? 'px-2.5 sm:px-3 pt-4 pb-2 space-y-1.5' : 'px-2.5 sm:px-4 pt-5 pb-2.5 sm:pb-3 space-y-1.5 sm:space-y-2'
         }`}
         onClick={(e) => e.stopPropagation()}

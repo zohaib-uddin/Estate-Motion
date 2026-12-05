@@ -33,12 +33,12 @@ export const AudienceShowcases: React.FC<AudienceShowcasesProps> = ({ onRequestD
               </div>
               <h3 className="text-xl font-bold text-white font-serif">For Real Estate Agents</h3>
               <p className="text-xs text-gray-300 leading-relaxed">
-                Win more listing presentations with repeatable 24-hour video walkthrough packages, custom lower-third agent branding, and social reel cuts for Instagram lead gen.
+                Win more listing presentations with repeatable 12–15 hour video walkthrough packages, custom lower-third agent branding, and social reel cuts for Instagram lead gen.
               </p>
               <ul className="space-y-2 text-xs text-gray-300 pt-2 border-t border-white/10">
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#D4AF37]" />
-                  <span>24-Hour Express MLS Media Turnaround</span>
+                  <span>12–15 Hour Express MLS Media Turnaround</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#D4AF37]" />
@@ -116,7 +116,7 @@ export const AudienceShowcases: React.FC<AudienceShowcasesProps> = ({ onRequestD
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#D4AF37]" />
-                  <span>Out-of-state Buyer Video Presentations</span>
+                  <span>Remote Buyer Video Presentations</span>
                 </li>
               </ul>
             </div>

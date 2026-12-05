@@ -30,7 +30,7 @@ export const PackageEstimatorModal: React.FC<PackageEstimatorModalProps> = ({
     listingUrl: '',
     sqft: 'Under 3,000 sq ft',
     selectedServices: ['Property Walkthrough ($200/property)'],
-    timeline: 'Standard (24–48 Hours)',
+    timeline: 'Standard (12–15 Hours)',
     notes: '',
   });
 
@@ -212,7 +212,7 @@ export const PackageEstimatorModal: React.FC<PackageEstimatorModalProps> = ({
                 Book Property Media &amp; Custom Demo
               </h3>
               <p className="text-[#9CA3AF] text-[10px] sm:text-xs truncate">
-                Flat per-property pricing starting at $200 — 24–48h turnaround.
+                Flat per-property pricing starting at $200 — 12–15h turnaround.
               </p>
             </div>
           </div>
@@ -492,7 +492,7 @@ export const PackageEstimatorModal: React.FC<PackageEstimatorModalProps> = ({
                   ${estimatedPerProperty}{' '}
                   <span className="text-[11px] sm:text-xs font-normal text-[#9CA3AF]">/ property</span>
                 </div>
-                <p className="text-[10px] sm:text-[11px] text-[#9CA3AF]">24–48h delivery & full commercial rights.</p>
+                <p className="text-[10px] sm:text-[11px] text-[#9CA3AF]">12–15h delivery & full commercial rights.</p>
               </div>
 
               <button

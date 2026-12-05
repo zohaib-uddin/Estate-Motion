@@ -137,7 +137,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                   Location
                 </span>
                 <span className="text-xs sm:text-sm font-bold text-white mt-1 block break-words">
-                  {project.location || 'US Nationwide'}
+                  {project.location || 'Remote Delivery'}
                 </span>
               </div>
               <div className="min-w-0">
@@ -216,7 +216,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                   Want This Style for Your Property?
                 </h3>
                 <p className="text-xs text-[#9CA3AF]">
-                  Packages start at $200 per property with 24–48h delivery.
+                  Packages start at $200 per property with 12–15h delivery.
                 </p>
               </div>
               <button
