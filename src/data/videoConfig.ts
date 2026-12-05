@@ -1,5 +1,8 @@
 import { LOCAL_ASSETS } from './assets';
-import { LAST_PORTFOLIO_VIDEO_IMPORT } from '../assets/videos/portfolioLastProjectVideo';
+import {
+  LAST_PORTFOLIO_VIDEO_IMPORT,
+  LAST_PORTFOLIO_COVER_IMPORT,
+} from '../assets/videos/portfolioLastProjectVideo';
 
 export interface VideoSourceEntry {
   id: string;
@@ -197,7 +200,7 @@ export const VIDEO_LINKS = {
       title: 'Upper Preston Riverfront Residence',
       landscapeUrl: LAST_PORTFOLIO_VIDEO_IMPORT,
       verticalUrl: LAST_PORTFOLIO_VIDEO_IMPORT,
-      coverImage: LOCAL_ASSETS.modernLivingStaged,
+      coverImage: LAST_PORTFOLIO_COVER_IMPORT || LOCAL_ASSETS.modernLivingStaged,
       sourceType: 'local-import' as const,
     },
   },

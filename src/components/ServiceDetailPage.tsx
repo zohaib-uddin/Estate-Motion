@@ -20,6 +20,7 @@ import { PORTFOLIO_PROJECTS } from '../data/portfolioData';
 import { BeforeAfterSlider } from './BeforeAfterSlider';
 import { LOCAL_ASSETS } from '../data/assets';
 import { CinematicVideoPlayer } from './CinematicVideoPlayer';
+import { ProjectCoverMedia } from './portfolio/ProjectCoverMedia';
 
 export interface ServiceDetailConfig {
   slug: string;
@@ -463,10 +464,12 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
                   className="bg-[#13161C] rounded-2xl overflow-hidden border border-white/10 hover:border-[#D4AF37]/50 transition-all cursor-pointer group"
                 >
                   <div className="aspect-video relative overflow-hidden bg-black">
-                    <img
-                      src={p.thumbnail}
+                    <ProjectCoverMedia
+                      thumbnail={p.thumbnail}
+                      videoUrl={p.videoUrl}
+                      videoSourceType={p.videoSourceType}
                       alt={p.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
                   <div className="p-5 space-y-1.5">

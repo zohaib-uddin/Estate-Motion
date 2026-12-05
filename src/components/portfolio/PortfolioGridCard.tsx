@@ -3,6 +3,7 @@ import { PortfolioProject } from '../../data/portfolioData';
 import { getCachedVideoUrl } from '../../utils/videoCache';
 import { CinematicVideoPlayer } from '../CinematicVideoPlayer';
 import { EstateMotionLogo } from '../EstateMotionLogo';
+import { ProjectCoverMedia } from './ProjectCoverMedia';
 import { Play, ArrowRight, ShieldCheck, CheckCircle2, Maximize2 } from 'lucide-react';
 
 interface PortfolioGridCardProps {
@@ -52,12 +53,15 @@ export const PortfolioGridCard: React.FC<PortfolioGridCardProps> = ({
             onClick={() => setInlinePlaying(true)}
             className="relative w-full h-full cursor-pointer"
           >
-            <img
-              src={project.thumbnail}
-              alt={project.title}
-              draggable={false}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
-            />
+            <div className="w-full h-full opacity-90 group-hover:opacity-100 transition-opacity duration-300">
+              <ProjectCoverMedia
+                thumbnail={project.thumbnail}
+                videoUrl={resolvedVideoUrl}
+                videoSourceType={project.videoSourceType}
+                alt={project.title}
+                className="group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
             <div className="absolute inset-0 bg-gradient-to-t from-[#161920] via-transparent to-black/40" />
 
             {/* Our Project Badge */}

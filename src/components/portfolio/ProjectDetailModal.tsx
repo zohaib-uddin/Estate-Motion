@@ -3,6 +3,7 @@ import { PortfolioProject, PORTFOLIO_PROJECTS } from '../../data/portfolioData';
 import { getCachedVideoUrl } from '../../utils/videoCache';
 import { X, ShieldCheck, CheckCircle2, ArrowRight, Sparkles } from 'lucide-react';
 import { CinematicVideoPlayer } from '../CinematicVideoPlayer';
+import { ProjectCoverMedia } from './ProjectCoverMedia';
 
 interface ProjectDetailModalProps {
   project: PortfolioProject | null;
@@ -246,11 +247,12 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                       className="p-3 bg-[#0B0D10] rounded-xl border border-white/10 hover:border-[#D4AF37]/40 transition cursor-pointer group"
                     >
                       <div className="aspect-video rounded-lg overflow-hidden mb-2 bg-black">
-                        <img
-                          src={rel.thumbnail}
+                        <ProjectCoverMedia
+                          thumbnail={rel.thumbnail}
+                          videoUrl={rel.videoUrl}
+                          videoSourceType={rel.videoSourceType}
                           alt={rel.title}
-                          draggable={false}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                          className="group-hover:scale-105 transition-transform"
                         />
                       </div>
                       <span className="text-[10px] text-[#D4AF37] font-semibold uppercase">
