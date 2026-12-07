@@ -42,23 +42,23 @@ function getSheetTargetConfig(formType: string) {
     case 'demo_request':
       return {
         envVar: 'SHEET_URL_DEMO_REQUEST',
-        url: process.env.SHEET_URL_DEMO_REQUEST || '',
+        url: process.env.SHEET_URL_DEMO_REQUEST || process.env.VITE_SHEET_URL_DEMO_REQUEST || '',
       };
     case 'video_booking':
       return {
         envVar: 'SHEET_URL_VIDEO_BOOKING',
-        url: process.env.SHEET_URL_VIDEO_BOOKING || '',
+        url: process.env.SHEET_URL_VIDEO_BOOKING || process.env.VITE_SHEET_URL_VIDEO_BOOKING || '',
       };
     case 'quick_quote':
       return {
         envVar: 'SHEET_URL_QUICK_QUOTE',
-        url: process.env.SHEET_URL_QUICK_QUOTE || '',
+        url: process.env.SHEET_URL_QUICK_QUOTE || process.env.VITE_SHEET_URL_QUICK_QUOTE || '',
       };
     case 'contact_inquiry':
     default:
       return {
         envVar: 'SHEET_URL_CONTACT',
-        url: process.env.SHEET_URL_CONTACT || '',
+        url: process.env.SHEET_URL_CONTACT || process.env.VITE_SHEET_URL_CONTACT || '',
       };
   }
 }
@@ -72,10 +72,10 @@ async function startServer() {
     res.json({
       status: 'ok',
       sheetsConfigured: {
-        contact: Boolean(process.env.SHEET_URL_CONTACT),
-        demoRequest: Boolean(process.env.SHEET_URL_DEMO_REQUEST),
-        videoBooking: Boolean(process.env.SHEET_URL_VIDEO_BOOKING),
-        quickQuote: Boolean(process.env.SHEET_URL_QUICK_QUOTE),
+        contact: Boolean(process.env.SHEET_URL_CONTACT || process.env.VITE_SHEET_URL_CONTACT),
+        demoRequest: Boolean(process.env.SHEET_URL_DEMO_REQUEST || process.env.VITE_SHEET_URL_DEMO_REQUEST),
+        videoBooking: Boolean(process.env.SHEET_URL_VIDEO_BOOKING || process.env.VITE_SHEET_URL_VIDEO_BOOKING),
+        quickQuote: Boolean(process.env.SHEET_URL_QUICK_QUOTE || process.env.VITE_SHEET_URL_QUICK_QUOTE),
       },
     });
   });

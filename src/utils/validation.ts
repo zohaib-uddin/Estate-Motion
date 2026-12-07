@@ -94,9 +94,21 @@ export async function submitLeadToServer(payload: LeadSubmissionPayload): Promis
     body: JSON.stringify(payload),
   });
 
-  const data = await response.json();
-  if (!response.ok || !data.success) {
-    throw new Error(data.error || 'Failed to submit inquiry. Please try again.');
+  const rawText = await response.text();
+  let data: (LeadSubmissionResponse & { error?: string }) | null = null;
+  try {
+    data = rawText ? (JSON.parse(rawText) as LeadSubmissionResponse & { error?: string }) : null;
+  } catch {
+    data = null;
+  }
+
+  if (!response.ok || !data?.success) {
+    throw new Error(
+      data?.error ||
+        (response.status === 404
+          ? 'Form submission endpoint (/api/submit-lead) was not found on the server.'
+          : `Failed to submit inquiry (HTTP ${response.status}). Please try again.`)
+    );
   }
   return data;
 }
