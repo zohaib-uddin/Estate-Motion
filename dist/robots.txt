@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-
-# EstateMotion Public XML Sitemap
-Sitemap: https://estatemotion.com/sitemap.xml
