@@ -21,7 +21,7 @@ export interface PortfolioProject {
   thumbnail: string;
   videoUrl?: string;
   verticalVideoUrl?: string;
-  videoSourceType: 'cloudinary' | 'local-import';
+  videoSourceType: 'cloudinary' | 'bunny' | 'local-import';
   sqft?: string;
   location?: string;
   propertyType?: string;
@@ -354,7 +354,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     thumbnail: VIDEO_LINKS.portfolioProjects['proj-6'].coverImage,
     videoUrl: VIDEO_LINKS.portfolioProjects['proj-6'].landscapeUrl,
     verticalVideoUrl: VIDEO_LINKS.portfolioProjects['proj-6'].verticalUrl,
-    videoSourceType: 'local-import',
+    videoSourceType: 'bunny',
     sqft: '3,890 sq ft',
     location: 'Issaquah, WA',
     propertyType: 'Single Family Residence',

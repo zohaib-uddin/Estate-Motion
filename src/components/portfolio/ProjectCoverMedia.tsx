@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
-import { LAST_PORTFOLIO_COVER_IMPORT } from '../../assets/videos/portfolioLastProjectVideo';
 
 interface ProjectCoverMediaProps {
   thumbnail: string;
   videoUrl?: string;
-  videoSourceType?: 'cloudinary' | 'local-import';
+  videoSourceType?: 'cloudinary' | 'bunny' | 'local-import';
   alt: string;
   className?: string;
 }
@@ -19,9 +18,8 @@ export const ProjectCoverMedia: React.FC<ProjectCoverMediaProps> = ({
   const [videoCoverReady, setVideoCoverReady] = useState(false);
 
   const shouldUseVideoFrame =
-    videoSourceType === 'local-import' &&
-    Boolean(videoUrl) &&
-    !LAST_PORTFOLIO_COVER_IMPORT;
+    (videoSourceType === 'bunny' || videoSourceType === 'local-import') &&
+    Boolean(videoUrl);
 
   return (
     <div className="relative w-full h-full overflow-hidden bg-black">
@@ -37,7 +35,7 @@ export const ProjectCoverMedia: React.FC<ProjectCoverMediaProps> = ({
           src={videoUrl}
           muted
           playsInline
-          preload="auto"
+          preload="metadata"
           aria-hidden="true"
           onContextMenu={(e) => e.preventDefault()}
           onLoadedMetadata={(e) => {

@@ -1,8 +1,4 @@
 import { LOCAL_ASSETS } from './assets';
-import {
-  LAST_PORTFOLIO_VIDEO_IMPORT,
-  LAST_PORTFOLIO_COVER_IMPORT,
-} from '../assets/videos/portfolioLastProjectVideo';
 
 export interface VideoSourceEntry {
   id: string;
@@ -10,8 +6,13 @@ export interface VideoSourceEntry {
   landscapeUrl: string;
   verticalUrl?: string;
   coverImage: string;
-  sourceType: 'cloudinary' | 'local-import';
+  sourceType: 'cloudinary' | 'bunny' | 'local-import';
 }
+
+const BUNNY_VIDEOS = {
+  issaquah32511:
+    'https://Videono6EstateMotion.b-cdn.net/32511_se_111th_pl%2C_issaquah%2C_wa%20(1080p).mp4',
+};
 
 const CLOUDINARY_VIDEOS = {
   seattle3241:
@@ -66,9 +67,9 @@ export function getCloudinaryPosterUrl(videoUrl: string, fallbackCover: string):
 }
 
 /**
- * Central Cloudinary Video Links Registry.
- * All Homepage & Portfolio videos load via Cloudinary link,
- * EXCEPT `proj-6` (the last card on the Portfolio page), which uses the local VS Code import.
+ * Central Video Links Registry.
+ * Homepage & Portfolio videos load via Cloudinary CDN links,
+ * and `proj-6` (card #6 on the Portfolio page) streams via Bunny.net CDN.
  */
 export const VIDEO_LINKS = {
   homepageComparison: {
@@ -198,10 +199,10 @@ export const VIDEO_LINKS = {
     'proj-6': {
       id: 'proj-6',
       title: 'Upper Preston Riverfront Residence',
-      landscapeUrl: LAST_PORTFOLIO_VIDEO_IMPORT,
-      verticalUrl: LAST_PORTFOLIO_VIDEO_IMPORT,
-      coverImage: LAST_PORTFOLIO_COVER_IMPORT || LOCAL_ASSETS.modernLivingStaged,
-      sourceType: 'local-import' as const,
+      landscapeUrl: BUNNY_VIDEOS.issaquah32511,
+      verticalUrl: BUNNY_VIDEOS.issaquah32511,
+      coverImage: LOCAL_ASSETS.modernLivingStaged,
+      sourceType: 'bunny' as const,
     },
   },
   portfolioWorkflows: {
